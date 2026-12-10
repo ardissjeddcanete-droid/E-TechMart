@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import organizationsData from '../data/organizations.json';
 import usersData from '../data/users.json';
 import productsData from '../data/products.json';
@@ -25,6 +26,130 @@ export function AppProvider({ children }) {
   const [promotions, setPromotions] = useState(operationsData.promotions);
   const [notifications, setNotifications] = useState(operationsData.notifications);
   const [auditLogs, setAuditLogs] = useState(operationsData.auditLogs);
+  const [dbStatus, setDbStatus] = useState(isSupabaseConfigured ? 'connecting' : 'local-demo');
+
+  // Sync initial data from Supabase when configured
+  useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) return;
+    let cancelled = false;
+
+    async function loadFromSupabase() {
+      try {
+        const [orgsRes, prodsRes, varsRes, ordersRes, itemsRes] = await Promise.all([
+          supabase.from('organizations').select('*'),
+          supabase.from('products').select('*'),
+          supabase.from('product_variants').select('*'),
+          supabase.from('orders').select('*').order('created_at', { ascending: false }),
+          supabase.from('order_items').select('*'),
+        ]);
+
+        if (cancelled) return;
+        if (orgsRes.error || prodsRes.error) {
+          setDbStatus('local-demo');
+          return;
+        }
+
+        if (orgsRes.data?.length) {
+          setOrganizations(
+            orgsRes.data.map((o) => ({
+              id: o.id,
+              name: o.name,
+              shortName: o.short_name,
+              manager: o.manager,
+              accent: o.accent,
+              hex: o.hex,
+              description: o.description,
+              dbNode: o.db_node,
+              lastSynced: o.last_synced?.slice(0, 19).replace('T', ' ') || '',
+            }))
+          );
+        }
+
+        if (prodsRes.data?.length) {
+          const varsByProduct = {};
+          (varsRes.data || []).forEach((v) => {
+            if (!varsByProduct[v.product_id]) varsByProduct[v.product_id] = [];
+            varsByProduct[v.product_id].push({
+              colorName: v.color_name,
+              hex: v.hex,
+              sku: v.sku,
+              image: v.image,
+              stock: v.stock,
+              sold: v.sold,
+            });
+          });
+
+          setProducts(
+            prodsRes.data.map((p) => ({
+              id: p.id,
+              sku: p.sku,
+              organizationId: p.organization_id,
+              name: p.name,
+              category: p.category,
+              brand: p.brand,
+              model: p.model,
+              releaseOrder: p.release_order,
+              price: Number(p.price),
+              originalPrice: p.original_price ? Number(p.original_price) : undefined,
+              discountPct: p.discount_pct || 0,
+              stock: p.stock,
+              sold: p.sold,
+              restockLevel: p.restock_level,
+              rating: Number(p.rating),
+              reviews: p.reviews,
+              status: p.status,
+              featured: p.featured,
+              isNew: p.is_new,
+              warranty: p.warranty,
+              description: p.description,
+              specs: p.specs || {},
+              variants: varsByProduct[p.id] || [],
+            }))
+          );
+        }
+
+        if (ordersRes.data?.length) {
+          const itemsByOrder = {};
+          (itemsRes.data || []).forEach((it) => {
+            if (!itemsByOrder[it.order_id]) itemsByOrder[it.order_id] = [];
+            itemsByOrder[it.order_id].push({
+              productId: it.product_id,
+              sku: it.variant_sku,
+              name: it.product_name,
+              colorName: it.color_name,
+              hex: it.hex,
+              qty: it.qty,
+              price: Number(it.unit_price),
+            });
+          });
+          setOrders(
+            ordersRes.data.map((o) => ({
+              id: o.id,
+              organizationId: o.organization_id,
+              customerId: o.customer_id,
+              customerName: o.customer_name,
+              total: Number(o.total),
+              paymentMethod: o.payment_method,
+              status: o.status,
+              address: o.address,
+              phone: o.phone,
+              date: o.order_date,
+              items: itemsByOrder[o.id] || [],
+            }))
+          );
+        }
+
+        setDbStatus('live');
+      } catch {
+        if (!cancelled) setDbStatus('local-demo');
+      }
+    }
+
+    loadFromSupabase();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Customer-specific state
   const [cart, setCart] = useState([]);
@@ -343,6 +468,7 @@ export function AppProvider({ children }) {
   return (
     <AppContext.Provider
       value={{
+        dbStatus,
         theme,
         toggleTheme,
         organizations,

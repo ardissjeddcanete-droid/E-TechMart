@@ -56,6 +56,7 @@ export function SuperAdminPortal() {
     toggleUserStatus,
     auditLogs,
     addAuditLog,
+    dbStatus,
   } = useApp();
 
   const [tab, setTab] = useState('dashboard');
@@ -676,6 +677,7 @@ export function SuperAdminPortal() {
             <div className="text-xs space-y-2 pt-2">
               <div><strong>Company Owner:</strong> Saldo, Gabriel</div>
               <div><strong>Connected Organizations:</strong> 4 Active Nodes</div>
+              <div><strong>Database Mode:</strong> <span className={dbStatus === 'live' ? 'text-emerald-400 font-semibold' : 'text-amber-400 font-semibold'}>{dbStatus === 'live' ? 'Live Supabase PostgreSQL' : 'Local JSON Demo (Add .env to connect Supabase)'}</span></div>
               <div><strong>Currency:</strong> Philippine Peso (₱ / PHP)</div>
             </div>
           </div>
