@@ -114,8 +114,8 @@ export function AuthPages({ onLoginSuccess }) {
             Your centralized all-gadgets marketplace and business intelligence hub—connecting Smartphones, Laptops, Accessories, and Home Electronics in one live waterfall stream.
           </p>
 
-          {/* Collapsible One-Click Demo Accounts */}
-          <div className="pt-2">
+          {/* Demo account shortcuts appear only when demo accounts are configured. */}
+          {users.length > 0 && <div className="pt-2">
             <button
               type="button"
               onClick={() => setShowDemos((v) => !v)}
@@ -151,7 +151,7 @@ export function AuthPages({ onLoginSuccess }) {
                 ))}
               </motion.div>
             )}
-          </div>
+          </div>}
         </motion.div>
 
         {/* Right: Clean Sign In Form */}
