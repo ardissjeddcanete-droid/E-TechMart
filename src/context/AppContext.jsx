@@ -273,11 +273,18 @@ export function AppProvider({ children }) {
     return { ok: true, user };
   };
 
-  const login = async (email, password) => {
-    const normalizedEmail = email.trim().toLowerCase();
-    const demoUser = usersData.find((u) => u.email.toLowerCase() === normalizedEmail);
+  const toAuthEmail = (identifier) => {
+    const value = identifier.trim().toLowerCase();
+    // Keep compatibility with accounts created before username-only registration.
+    if (value.includes('@')) return value;
+    return `${value}@accounts.etechmart.invalid`;
+  };
+
+  const login = async (username, password) => {
+    const normalizedUsername = username.trim().toLowerCase();
+    const demoUser = usersData.find((u) => u.email.toLowerCase() === normalizedUsername);
     if (demoUser) {
-      if (demoUser.password !== password) return { ok: false, error: 'Invalid email or password.' };
+      if (demoUser.password !== password) return { ok: false, error: 'Invalid username or password.' };
       if (demoUser.status !== 'Active') return { ok: false, error: 'Account is deactivated.' };
       setCurrentUser(demoUser);
       return { ok: true, user: demoUser, demo: true };
@@ -288,34 +295,46 @@ export function AppProvider({ children }) {
     }
 
     const { data, error } = await supabase.auth.signInWithPassword({
-      email: normalizedEmail,
+      email: toAuthEmail(normalizedUsername),
       password,
     });
-    if (error) return { ok: false, error: error.message };
+    if (error) return { ok: false, error: 'Invalid username or password.' };
     if (!data.user) return { ok: false, error: 'Sign in could not be completed.' };
     return loadAuthenticatedProfile(data.user);
   };
 
-  const registerCustomer = async ({ name, email, password, phone, address }) => {
+  const registerCustomer = async ({ name, username, email, password, phone, address }) => {
     if (!isSupabaseConfigured || !supabase) {
       return { ok: false, error: 'Registration is unavailable because the database connection is not configured.' };
     }
 
+    const normalizedUsername = (username || email || '').trim().toLowerCase();
+    if (!/^[a-z0-9._-]{3,30}$/.test(normalizedUsername)) {
+      return { ok: false, error: 'Username must be 3–30 characters and use only letters, numbers, dots, underscores, or hyphens.' };
+    }
+
+    const authEmail = toAuthEmail(normalizedUsername);
     const { data, error } = await supabase.auth.signUp({
-      email: email.trim().toLowerCase(),
+      email: authEmail,
       password,
       options: {
         data: {
           name: name.trim(),
+          username: normalizedUsername,
           phone: phone.trim(),
           address: address.trim(),
         },
       },
     });
 
-    if (error) return { ok: false, error: error.message };
+    if (error) {
+      const message = error.message.toLowerCase().includes('already')
+        ? 'That username is already taken.'
+        : error.message;
+      return { ok: false, error: message };
+    }
     if (!data.session || !data.user) {
-      return { ok: true, needsEmailConfirmation: true };
+      return { ok: false, error: 'Instant account creation is not enabled yet. Please disable email confirmation in Supabase Authentication settings, then try again.' };
     }
 
     return loadAuthenticatedProfile(data.user);
