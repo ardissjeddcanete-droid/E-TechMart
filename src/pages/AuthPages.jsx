@@ -140,7 +140,7 @@ export function AuthPages({ onLoginSuccess }) {
                     <div className="text-xs font-semibold text-white truncate">{u.name}</div>
                     <div className="text-[10px] text-cyan-300 capitalize">
                       {u.role === 'super_admin'
-                        ? 'Super Admin (Owner)'
+                        ? 'Admin (Owner)'
                         : u.role === 'org_admin'
                         ? u.organizationId.replace('-', ' ')
                         : 'Customer'}
