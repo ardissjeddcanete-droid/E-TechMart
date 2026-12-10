@@ -313,16 +313,14 @@ export function ProductVisual({ organizationId, category = '', name = '', varian
           transition={{ duration: 0.22 }}
           className="flex flex-col items-center justify-center w-full h-full"
         >
-          {productImage ? (
+          {productImage && !imageFailed ? (
             <img
               src={productImage}
               alt={name || category || 'Product photo'}
               loading="lazy"
               referrerPolicy="no-referrer"
               className="w-full h-full object-contain drop-shadow-xl"
-              onError={(event) => {
-                event.currentTarget.style.display = 'none';
-              }}
+              onError={() => setImageFailed(true)}
             />
           ) : renderDeviceSVG()}
         </motion.div>
