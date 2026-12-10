@@ -214,12 +214,17 @@ const CATEGORY_IMAGES = {
 };
 
 export function ProductVisual({ organizationId, category = '', name = '', variant = null, className = 'h-40' }) {
+  const [imageFailed, setImageFailed] = useState(false);
   const hex = variant?.hex || '#22D3EE';
   const colorName = variant?.colorName || '';
   const catLower = category.toLowerCase();
   const productImage = typeof variant?.image === 'string' && (variant.image.startsWith('https://') || variant.image.startsWith('http://'))
     ? variant.image
     : null;
+
+  useEffect(() => {
+    setImageFailed(false);
+  }, [productImage]);
 
   const renderDeviceSVG = () => {
     // Tablet / iPad
