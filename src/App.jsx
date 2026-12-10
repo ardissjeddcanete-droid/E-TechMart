@@ -7,7 +7,11 @@ import { OrgAdminPortal } from './pages/OrgAdminPortal';
 import { SuperAdminPortal } from './pages/SuperAdminPortal';
 
 function AppRouter() {
-  const { currentUser } = useApp();
+  const { currentUser, authReady } = useApp();
+
+  if (!authReady) {
+    return <div className="min-h-screen flex items-center justify-center bg-[#0B1220] text-slate-300 text-sm">Restoring your secure session...</div>;
+  }
 
   if (!currentUser) {
     return <AuthPages onLoginSuccess={() => {}} />;
