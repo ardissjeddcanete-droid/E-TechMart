@@ -138,18 +138,18 @@ export function SuperAdminPortal() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row">
+    <div className="admin-shell min-h-screen flex flex-col md:flex-row">
       {/* Sidebar */}
-      <aside className="w-full md:w-64 glass-card border-r border-slate-700/50 p-4 flex flex-col justify-between shrink-0">
+      <aside className="admin-sidebar w-full md:w-64 p-4 md:p-5 flex flex-col justify-between shrink-0 md:sticky md:top-0 md:h-screen">
         <div>
           <ETechMartLogo size="sm" animated={false} />
-          <div className="mt-4 mb-4 p-3 rounded-xl bg-indigo-500/15 border border-indigo-400/30">
-            <div className="text-[10px] uppercase tracking-wider text-indigo-300">Super Admin</div>
+          <div className="admin-profile mt-4 mb-4 p-3 rounded-xl">
+            <div className="text-[10px] uppercase tracking-[0.16em] text-blue-400 font-semibold">Super Admin</div>
             <div className="font-display font-bold text-sm mt-0.5">{currentUser?.name || 'Saldo, Gabriel'}</div>
             <div className="text-[11px] text-slate-400">Company Owner • All 4 Orgs</div>
           </div>
 
-          <nav className="space-y-1">
+          <nav className="admin-nav space-y-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = tab === item.id;
@@ -157,10 +157,8 @@ export function SuperAdminPortal() {
                 <button
                   key={item.id}
                   onClick={() => setTab(item.id)}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition ${
-                    active
-                      ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-400/30'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+                  className={`admin-nav-link w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${
+                    active ? 'is-active' : ''
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -171,7 +169,7 @@ export function SuperAdminPortal() {
           </nav>
         </div>
 
-        <div className="pt-4 mt-4 border-t border-slate-700/50 flex items-center justify-between">
+        <div className="admin-sidebar-footer pt-4 mt-4 flex items-center justify-between">
           <button onClick={toggleTheme} className="p-2 rounded-xl hover:bg-slate-800/60">
             {theme === 'dark' ? <Sun className="w-4 h-4 text-cyan-300" /> : <Moon className="w-4 h-4" />}
           </button>
@@ -185,18 +183,19 @@ export function SuperAdminPortal() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 p-5 md:p-8 overflow-y-auto space-y-6">
+      <main className="admin-main flex-1 min-w-0 p-5 md:p-8 xl:p-10 overflow-y-auto space-y-7">
         {/* CENTRALIZED DASHBOARD */}
         {tab === 'dashboard' && (
-          <motion.div variants={cascadeContainer} initial="hidden" animate="show" className="space-y-6">
+          <motion.div variants={cascadeContainer} initial="hidden" animate="show" className="space-y-7 max-w-[1600px] mx-auto">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h1 className="text-2xl font-display font-bold">Centralized Executive Dashboard</h1>
-                <p className="text-xs text-slate-400">Live data stream from all 4 E-TechMart organizations</p>
+                <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-500 mb-2">Company overview</div>
+                <h1 className="text-2xl md:text-3xl font-display font-bold tracking-tight">Centralized Executive Dashboard</h1>
+                <p className="text-sm text-slate-500 mt-1">A consolidated view of performance across all four organizations.</p>
               </div>
               <button
                 onClick={handleRunETL}
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white text-xs font-semibold flex items-center gap-2"
+                className="admin-primary-button px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${etlRunning ? 'animate-spin' : ''}`} />
                 {etlRunning ? 'Syncing DW...' : 'Sync All Orgs'}
@@ -210,9 +209,9 @@ export function SuperAdminPortal() {
                 { label: 'Total Customers', value: customers.length },
                 { label: 'Total Products', value: products.length },
               ].map((kpi, i) => (
-                <motion.div key={i} variants={cascadeItem} className="glass-card rounded-2xl p-4">
-                  <div className="text-xs text-slate-400">{kpi.label}</div>
-                  <div className="text-2xl font-display font-bold text-cyan-300 mt-1">
+                <motion.div key={i} variants={cascadeItem} className="admin-panel admin-kpi rounded-xl p-5">
+                  <div className="text-sm text-slate-500 font-medium">{kpi.label}</div>
+                  <div className="text-2xl md:text-3xl font-display font-bold text-blue-500 mt-2 tracking-tight">
                     <CountUpNumber value={kpi.value} prefix={kpi.prefix || ''} />
                   </div>
                 </motion.div>
@@ -220,8 +219,8 @@ export function SuperAdminPortal() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-8 glass-card rounded-2xl p-5">
-                <h2 className="font-display font-bold text-sm mb-4">Organization Sales Comparison</h2>
+              <div className="lg:col-span-8 admin-panel rounded-xl p-5 md:p-6">
+                <h2 className="font-display font-bold text-base mb-5">Organization Sales Comparison</h2>
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={orgMetrics}>
@@ -242,17 +241,17 @@ export function SuperAdminPortal() {
                 </div>
               </div>
 
-              <div className="lg:col-span-4 glass-card rounded-2xl p-5 space-y-4">
-                <h2 className="font-display font-bold text-sm">Top-Performing Organization</h2>
+              <div className="lg:col-span-4 admin-panel rounded-xl p-5 md:p-6 space-y-5">
+                <h2 className="font-display font-bold text-base">Top-Performing Organization</h2>
                 {topOrg && (
-                  <div className="p-4 rounded-xl bg-cyan-500/10 border border-cyan-400/30">
-                    <div className="text-xs text-cyan-300 font-semibold">{topOrg.name}</div>
-                    <div className="text-2xl font-display font-bold mt-1">{formatPeso(topOrg.sales)}</div>
+                  <div className="admin-highlight p-4 rounded-lg">
+                    <div className="text-sm text-blue-500 font-semibold">{topOrg.name}</div>
+                    <div className="text-2xl font-display font-bold mt-2 tracking-tight">{formatPeso(topOrg.sales)}</div>
                     <div className="text-xs text-slate-400 mt-1">Manager: {topOrg.manager}</div>
                   </div>
                 )}
                 <div className="space-y-2">
-                  <div className="text-xs font-semibold text-slate-300">Live Org Sync Status</div>
+                  <div className="text-sm font-semibold">Organization activity</div>
                   {orgMetrics.map((o) => (
                     <div key={o.id} className="flex items-center justify-between text-xs">
                       <span className="flex items-center gap-2">
