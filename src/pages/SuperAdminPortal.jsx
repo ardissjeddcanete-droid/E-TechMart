@@ -41,6 +41,7 @@ import {
   cascadeItem,
 } from '../components/WaterfallUI';
 import { OrgAdminPortal } from './OrgAdminPortal';
+import { AdminProductManager } from './AdminProductManager';
 
 export function SuperAdminPortal() {
   const {
@@ -383,63 +384,7 @@ export function SuperAdminPortal() {
         )}
 
         {/* ALL PRODUCTS */}
-        {tab === 'products' && (
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h1 className="text-2xl font-display font-bold">All Products (Cross-Organization)</h1>
-              <select
-                value={orgFilter}
-                onChange={(e) => setOrgFilter(e.target.value)}
-                className="px-3 py-2 rounded-xl glass-card text-xs outline-none"
-              >
-                <option value="all">All Organizations</option>
-                {organizations.map((o) => (
-                  <option key={o.id} value={o.id}>{o.name}</option>
-                ))}
-              </select>
-            </div>
-            <div className="glass-card rounded-2xl overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-700/60 text-slate-400">
-                  <tr>
-                    <th className="p-3">SKU</th>
-                    <th className="p-3">Product</th>
-                    <th className="p-3">Colors</th>
-                    <th className="p-3">Organization</th>
-                    <th className="p-3">Price</th>
-                    <th className="p-3">Stock</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-800/60">
-                  {sortProductsCanonical(products)
-                    .filter((p) => (orgFilter === 'all' ? true : p.organizationId === orgFilter))
-                    .slice(0, 80)
-                    .map((p) => (
-                      <tr key={p.id}>
-                        <td className="p-3 font-mono text-slate-400">{p.sku}</td>
-                        <td className="p-3 font-semibold">{p.name}</td>
-                        <td className="p-3">
-                          <div className="flex items-center gap-1">
-                            {(p.variants || []).map((v) => (
-                              <span
-                                key={v.sku}
-                                title={`${v.colorName}: ${v.stock}`}
-                                className="w-3.5 h-3.5 rounded-full border border-white/40 inline-block"
-                                style={{ backgroundColor: v.hex }}
-                              />
-                            ))}
-                          </div>
-                        </td>
-                        <td className="p-3 text-slate-400">{p.organizationId}</td>
-                        <td className="p-3 text-cyan-300 font-semibold">{formatPeso(p.price)}</td>
-                        <td className="p-3"><WaterLevelGauge stock={p.stock} restockLevel={p.restockLevel} /></td>
-                      </tr>
-                    ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
+        {tab === 'products' && <AdminProductManager />}
 
         {/* ALL CUSTOMERS */}
         {tab === 'customers' && (
