@@ -44,8 +44,10 @@ function AppRouter() {
     return <AuthPages onLoginSuccess={() => {}} />;
   }
 
-  if (currentUser.role === 'customer') {
-    return <CustomerPortal />;
+  const role = String(currentUser.role || '').trim().toLowerCase();
+
+  if (role === 'customer') {
+    return <CustomerErrorBoundary><CustomerPortal /></CustomerErrorBoundary>;
   }
 
   if (role === 'org_admin') {
