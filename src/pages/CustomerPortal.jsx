@@ -83,7 +83,7 @@ export function CustomerPortal() {
   const [profileSaved, setProfileSaved] = useState(false);
 
   const activeProducts = useMemo(
-    () => products.filter((p) => p.status === 'Active'),
+    () => (Array.isArray(products) ? products : []).filter((p) => p && String(p.status || 'Active').toLowerCase() === 'active'),
     [products]
   );
 
@@ -135,9 +135,9 @@ export function CustomerPortal() {
       .filter((p) => p.price <= maxPrice)
       .filter(
         (p) =>
-          p.name.toLowerCase().includes(search.toLowerCase()) ||
-          p.brand.toLowerCase().includes(search.toLowerCase()) ||
-          p.category.toLowerCase().includes(search.toLowerCase())
+          String(p.name || '').toLowerCase().includes(search.toLowerCase()) ||
+          String(p.brand || '').toLowerCase().includes(search.toLowerCase()) ||
+          String(p.category || '').toLowerCase().includes(search.toLowerCase())
       );
 
     if (sortBy === 'default') return sortProductsCanonical(filtered);
@@ -500,8 +500,8 @@ export function CustomerPortal() {
                   const activeVariant =
                     hoveredVariants[p.id] ||
                     lockedVariants[p.id] ||
-                    (selectedColor !== 'All' && p.variants?.find((v) => v.colorName === selectedColor)) ||
-                    p.variants?.[0];
+                    (selectedColor !== 'All' && (Array.isArray(p.variants) ? p.variants : []).find((v) => v?.colorName === selectedColor)) ||
+                    (Array.isArray(p.variants) ? p.variants[0] : null);
                   const variantStock = activeVariant?.stock ?? p.stock;
 
                   return (
