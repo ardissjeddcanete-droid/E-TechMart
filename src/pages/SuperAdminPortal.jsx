@@ -111,7 +111,7 @@ export function SuperAdminPortal() {
     setEtlRunning(true);
     setTimeout(() => {
       setEtlRunning(false);
-      addAuditLog(currentUser?.name || 'Saldo, Gabriel', 'Super Admin', 'all', 'Triggered manual ETL sync across all 4 organizations');
+      addAuditLog(currentUser?.name || 'Saldo, Gabriel', 'Admin', 'all', 'Triggered manual ETL sync across all 4 organizations');
     }, 900);
   };
 
@@ -145,7 +145,7 @@ export function SuperAdminPortal() {
         <div>
           <ETechMartLogo size="sm" animated={false} />
           <div className="admin-profile mt-4 mb-4 p-3 rounded-xl">
-            <div className="text-[10px] uppercase tracking-[0.16em] text-blue-400 font-semibold">Super Admin</div>
+            <div className="text-[10px] uppercase tracking-[0.16em] text-blue-400 font-semibold">Admin</div>
             <div className="font-display font-bold text-sm mt-0.5">{currentUser?.name || 'Saldo, Gabriel'}</div>
             <div className="text-[11px] text-slate-400">Company Owner • All 4 Orgs</div>
           </div>
