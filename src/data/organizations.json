@@ -1,0 +1,46 @@
+[
+  {
+    "id": "smartphones-tablets",
+    "name": "Smartphones and Tablets",
+    "shortName": "Smartphones & Tablets",
+    "manager": "Lumabang, Alan",
+    "accent": "cyan",
+    "hex": "#22D3EE",
+    "description": "Mobile devices, flagship & budget smartphones, tablets, and prepaid starter bundles.",
+    "lastSynced": "2026-12-07 13:48:12",
+    "dbNode": "DB-ORG-01 (Mobile & Tablets)"
+  },
+  {
+    "id": "computers-laptops",
+    "name": "Computers and Laptops",
+    "shortName": "Computers & Laptops",
+    "manager": "Canete, Ardiss Jedd",
+    "accent": "indigo",
+    "hex": "#6366F1",
+    "description": "Student, business, and gaming laptops, desktops, monitors, components, and peripherals.",
+    "lastSynced": "2026-12-07 13:49:05",
+    "dbNode": "DB-ORG-02 (Computing)"
+  },
+  {
+    "id": "accessories",
+    "name": "Accessories",
+    "shortName": "Accessories",
+    "manager": "Samson, Borge",
+    "accent": "teal",
+    "hex": "#14B8A6",
+    "description": "Phone cases, fast chargers, power banks, audio gear, mechanical keyboards, and hubs.",
+    "lastSynced": "2026-12-07 13:50:19",
+    "dbNode": "DB-ORG-03 (Accessories)"
+  },
+  {
+    "id": "home-electronics",
+    "name": "Home Electronics",
+    "shortName": "Home Electronics",
+    "manager": "Albino, Leo",
+    "accent": "sky",
+    "hex": "#38BDF8",
+    "description": "Smart TVs, home audio, air purifiers, kitchen appliances, and smart home security.",
+    "lastSynced": "2026-12-07 13:51:44",
+    "dbNode": "DB-ORG-04 (Home Tech)"
+  }
+]

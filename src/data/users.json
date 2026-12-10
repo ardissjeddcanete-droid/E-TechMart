@@ -1,0 +1,63 @@
+[
+  {
+    "id": "usr-cust-1",
+    "name": "Juan Dela Cruz",
+    "email": "juan.delacruz@etechmart.ph",
+    "password": "customer123",
+    "role": "customer",
+    "organizationId": null,
+    "phone": "+63 917 555 0101",
+    "address": "248 Katipunan Ave, Quezon City, Metro Manila",
+    "status": "Active"
+  },
+  {
+    "id": "usr-org-1",
+    "name": "Lumabang, Alan",
+    "email": "alan.lumabang@etechmart.ph",
+    "password": "admin123",
+    "role": "org_admin",
+    "organizationId": "smartphones-tablets",
+    "phone": "+63 917 555 0201",
+    "status": "Active"
+  },
+  {
+    "id": "usr-org-2",
+    "name": "Canete, Ardiss Jedd",
+    "email": "ardiss.canete@etechmart.ph",
+    "password": "admin123",
+    "role": "org_admin",
+    "organizationId": "computers-laptops",
+    "phone": "+63 917 555 0202",
+    "status": "Active"
+  },
+  {
+    "id": "usr-org-3",
+    "name": "Samson, Borge",
+    "email": "borge.samson@etechmart.ph",
+    "password": "admin123",
+    "role": "org_admin",
+    "organizationId": "accessories",
+    "phone": "+63 917 555 0203",
+    "status": "Active"
+  },
+  {
+    "id": "usr-org-4",
+    "name": "Albino, Leo",
+    "email": "leo.albino@etechmart.ph",
+    "password": "admin123",
+    "role": "org_admin",
+    "organizationId": "home-electronics",
+    "phone": "+63 917 555 0204",
+    "status": "Active"
+  },
+  {
+    "id": "usr-super-1",
+    "name": "Saldo, Gabriel",
+    "email": "gabriel.saldo@etechmart.ph",
+    "password": "super123",
+    "role": "super_admin",
+    "organizationId": null,
+    "phone": "+63 917 555 0001",
+    "status": "Active"
+  }
+]

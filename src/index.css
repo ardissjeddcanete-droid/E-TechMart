@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #0b1220;
+    --bg-secondary: #111b2e;
+    --text-primary: #f1f5f9;
+    --text-muted: #94a3b8;
+    --glass-bg: rgba(17, 27, 46, 0.72);
+    --glass-border: rgba(56, 189, 248, 0.18);
+  }
+
+  html.light {
+    --bg-primary: #f0f6ff;
+    --bg-secondary: #ffffff;
+    --text-primary: #0f172a;
+    --text-muted: #475569;
+    --glass-bg: rgba(255, 255, 255, 0.84);
+    --glass-border: rgba(14, 165, 233, 0.22);
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 30px -10px rgba(2, 6, 23, 0.45);
+}
+
+html.light .glass-card {
+  box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.08);
+}
+
+html.light .text-slate-100,
+html.light .text-slate-200,
+html.light .text-slate-300 {
+  color: #1e293b;
+}
+
+html.light .text-slate-400 {
+  color: #475569;
+}
+
+html.light .text-cyan-300,
+html.light .text-cyan-400 {
+  color: #0284c7;
+}
+
+html.light .bg-slate-900\/50,
+html.light .bg-slate-900\/60,
+html.light .bg-slate-900\/40,
+html.light .bg-slate-800\/80 {
+  background-color: rgba(241, 245, 249, 0.92);
+  color: #0f172a;
+}
+
+html.light .border-slate-700,
+html.light .border-slate-700\/60,
+html.light .border-slate-700\/70,
+html.light .border-slate-700\/50 {
+  border-color: rgba(148, 163, 184, 0.45);
+}
+
+@keyframes waterfall-shimmer {
+  0% {
+    background-position: 0% -100%;
+  }
+  100% {
+    background-position: 0% 200%;
+  }
+}
+
+.skeleton-waterfall {
+  background: linear-gradient(
+    180deg,
+    rgba(34, 211, 238, 0.06) 0%,
+    rgba(56, 189, 248, 0.2) 50%,
+    rgba(34, 211, 238, 0.06) 100%
+  );
+  background-size: 100% 200%;
+  animation: waterfall-shimmer 1.6s linear infinite;
+}
+
+@keyframes stream-flow {
+  0% {
+    transform: translateY(-30%);
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(30%);
+    opacity: 0.25;
+  }
+}
+
+.waterfall-stream {
+  animation: stream-flow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waterfall-stream,
+  .skeleton-waterfall {
+    animation: none !important;
+  }
+}

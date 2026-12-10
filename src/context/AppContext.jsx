@@ -1,0 +1,383 @@
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import organizationsData from '../data/organizations.json';
+import usersData from '../data/users.json';
+import productsData from '../data/products.json';
+import operationsData from '../data/operations.json';
+
+const AppContext = createContext(null);
+
+export const formatPeso = (amount) =>
+  new Intl.NumberFormat('en-PH', {
+    style: 'currency',
+    currency: 'PHP',
+    maximumFractionDigits: 0,
+  }).format(amount || 0);
+
+export function AppProvider({ children }) {
+  const [theme, setTheme] = useState('dark');
+  const [organizations, setOrganizations] = useState(organizationsData);
+  const [users, setUsers] = useState(usersData);
+  const [currentUser, setCurrentUser] = useState(null);
+  const [products, setProducts] = useState(productsData);
+  const [customers, setCustomers] = useState(operationsData.customers);
+  const [orders, setOrders] = useState(operationsData.orders);
+  const [suppliers, setSuppliers] = useState(operationsData.suppliers);
+  const [promotions, setPromotions] = useState(operationsData.promotions);
+  const [notifications, setNotifications] = useState(operationsData.notifications);
+  const [auditLogs, setAuditLogs] = useState(operationsData.auditLogs);
+
+  // Customer-specific state
+  const [cart, setCart] = useState([]);
+  const [wishlist, setWishlist] = useState(['PRD-ST-001', 'PRD-CL-001']);
+  const [cartSplash, setCartSplash] = useState(false);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'light') {
+      root.classList.add('light');
+      root.classList.remove('dark');
+    } else {
+      root.classList.add('dark');
+      root.classList.remove('light');
+    }
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+
+  const addAuditLog = (actor, role, organizationId, action) => {
+    const now = new Date().toISOString().replace('T', ' ').slice(0, 19);
+    setAuditLogs((prev) => [
+      {
+        id: `AUD-${String(prev.length + 1).padStart(3, '0')}`,
+        actor,
+        role,
+        organizationId,
+        action,
+        timestamp: now,
+      },
+      ...prev,
+    ]);
+    if (organizationId && organizationId !== 'all') {
+      setOrganizations((prev) =>
+        prev.map((org) => (org.id === organizationId ? { ...org, lastSynced: now } : org))
+      );
+    }
+  };
+
+  const login = (email, password) => {
+    const found = users.find(
+      (u) => u.email.toLowerCase() === email.trim().toLowerCase() && u.password === password
+    );
+    if (!found) return { ok: false, error: 'Invalid email or password.' };
+    if (found.status !== 'Active') return { ok: false, error: 'Account is deactivated.' };
+    setCurrentUser(found);
+    return { ok: true, user: found };
+  };
+
+  const registerCustomer = ({ name, email, password, phone, address }) => {
+    if (users.some((u) => u.email.toLowerCase() === email.toLowerCase())) {
+      return { ok: false, error: 'Email is already registered.' };
+    }
+    const newUser = {
+      id: `usr-cust-${Date.now()}`,
+      name,
+      email,
+      password,
+      role: 'customer',
+      organizationId: null,
+      phone: phone || '+63 917 000 0000',
+      address: address || 'Metro Manila, Philippines',
+      status: 'Active',
+    };
+    setUsers((prev) => [...prev, newUser]);
+    setCustomers((prev) => [
+      ...prev,
+      {
+        id: `CUST-${String(prev.length + 1).padStart(3, '0')}`,
+        name,
+        email,
+        phone: newUser.phone,
+        address: newUser.address,
+        status: 'Active',
+        joinedDate: new Date().toISOString().slice(0, 10),
+      },
+    ]);
+    setCurrentUser(newUser);
+    return { ok: true, user: newUser };
+  };
+
+  const logout = () => {
+    setCurrentUser(null);
+  };
+
+  // Cart actions (variant-aware: same product in two colors = two separate cart lines)
+  const addToCart = (product, qty = 1, variant = null) => {
+    const selectedVariant = variant || product.variants?.[0] || {
+      colorName: 'Default',
+      hex: '#22D3EE',
+      sku: product.sku,
+      stock: product.stock,
+    };
+    const maxAvail = selectedVariant.stock ?? product.stock;
+    if (maxAvail <= 0) return;
+
+    setCart((prev) => {
+      const existing = prev.find(
+        (item) => item.product.id === product.id && item.variant?.sku === selectedVariant.sku
+      );
+      if (existing) {
+        return prev.map((item) =>
+          item.product.id === product.id && item.variant?.sku === selectedVariant.sku
+            ? { ...item, qty: Math.min(maxAvail, item.qty + qty) }
+            : item
+        );
+      }
+      return [...prev, { product, variant: selectedVariant, qty: Math.min(maxAvail, qty) }];
+    });
+    setCartSplash(true);
+    setTimeout(() => setCartSplash(false), 600);
+  };
+
+  const updateCartQty = (productId, sku, qty) => {
+    if (qty <= 0) {
+      setCart((prev) =>
+        prev.filter((item) => !(item.product.id === productId && (item.variant?.sku || item.product.sku) === sku))
+      );
+      return;
+    }
+    setCart((prev) =>
+      prev.map((item) => {
+        if (item.product.id === productId && (item.variant?.sku || item.product.sku) === sku) {
+          const maxAvail = item.variant?.stock ?? item.product.stock;
+          return { ...item, qty: Math.min(maxAvail, qty) };
+        }
+        return item;
+      })
+    );
+  };
+
+  const removeFromCart = (productId, sku) => {
+    setCart((prev) =>
+      prev.filter((item) => !(item.product.id === productId && (item.variant?.sku || item.product.sku) === sku))
+    );
+  };
+
+  const toggleWishlist = (productId) => {
+    setWishlist((prev) =>
+      prev.includes(productId) ? prev.filter((id) => id !== productId) : [...prev, productId]
+    );
+  };
+
+  // Place Order (creates per-organization orders so each Org Admin & Super Admin sees accurate data)
+  const placeOrder = ({ customerName, address, phone, paymentMethod, discount = 0 }) => {
+    if (cart.length === 0) return null;
+    const grouped = cart.reduce((acc, item) => {
+      const orgId = item.product.organizationId;
+      if (!acc[orgId]) acc[orgId] = [];
+      acc[orgId].push(item);
+      return acc;
+    }, {});
+
+    const createdOrders = [];
+    const today = new Date().toISOString().slice(0, 10);
+
+    Object.entries(grouped).forEach(([orgId, items], idx) => {
+      const subtotal = items.reduce((s, i) => s + i.product.price * i.qty, 0);
+      const orderDiscount = idx === 0 ? Math.min(discount, subtotal) : 0;
+      const newOrder = {
+        id: `ORD-2026-${Math.floor(9010 + Math.random() * 900)}`,
+        organizationId: orgId,
+        customerId: currentUser?.id || 'CUST-001',
+        customerName: customerName || currentUser?.name || 'Juan Dela Cruz',
+        items: items.map((i) => ({
+          productId: i.product.id,
+          name: i.product.name,
+          qty: i.qty,
+          price: i.product.price,
+          colorName: i.variant?.colorName || 'Default',
+          hex: i.variant?.hex || '#22D3EE',
+          sku: i.variant?.sku || i.product.sku,
+        })),
+        total: subtotal - orderDiscount,
+        paymentMethod,
+        date: today,
+        status: 'Placed',
+        address,
+        phone,
+      };
+      createdOrders.push(newOrder);
+
+      // Update specific variant stock & total product stock + sold count
+      setProducts((prev) =>
+        prev.map((p) => {
+          const boughtItems = items.filter((i) => i.product.id === p.id);
+          if (boughtItems.length === 0) return p;
+
+          let totalBoughtQty = 0;
+          const updatedVariants = p.variants?.map((v) => {
+            const match = boughtItems.find((b) => b.variant?.sku === v.sku);
+            if (!match) return v;
+            totalBoughtQty += match.qty;
+            return {
+              ...v,
+              stock: Math.max(0, v.stock - match.qty),
+              sold: (v.sold || 0) + match.qty,
+            };
+          });
+
+          const newTotalStock = updatedVariants
+            ? updatedVariants.reduce((s, v) => s + v.stock, 0)
+            : Math.max(0, p.stock - boughtItems.reduce((s, b) => s + b.qty, 0));
+
+          return {
+            ...p,
+            variants: updatedVariants || p.variants,
+            stock: newTotalStock,
+            sold: p.sold + (totalBoughtQty || boughtItems.reduce((s, b) => s + b.qty, 0)),
+          };
+        })
+      );
+
+      // Add notification for org admin
+      setNotifications((prev) => [
+        {
+          id: `NOTIF-${Date.now()}-${idx}`,
+          organizationId: orgId,
+          type: 'new_order',
+          title: `New Order ${newOrder.id}`,
+          message: `${newOrder.customerName} placed an order worth ${formatPeso(newOrder.total)}.`,
+          time: 'Just now',
+          read: false,
+        },
+        ...prev,
+      ]);
+
+      addAuditLog(
+        newOrder.customerName,
+        'Customer',
+        orgId,
+        `Placed order ${newOrder.id} (${formatPeso(newOrder.total)})`
+      );
+    });
+
+    setOrders((prev) => [...createdOrders, ...prev]);
+    setCart([]);
+    return createdOrders;
+  };
+
+  const updateOrderStatus = (orderId, status) => {
+    setOrders((prev) => prev.map((o) => (o.id === orderId ? { ...o, status } : o)));
+    const target = orders.find((o) => o.id === orderId);
+    if (target && currentUser) {
+      addAuditLog(
+        currentUser.name,
+        currentUser.role === 'super_admin' ? 'Super Admin' : 'Organization Admin',
+        target.organizationId,
+        `Updated order ${orderId} status to ${status}`
+      );
+    }
+  };
+
+  // Product CRUD for Org Admin / Super Admin
+  const saveProduct = (productData) => {
+    if (productData.id) {
+      setProducts((prev) => prev.map((p) => (p.id === productData.id ? { ...p, ...productData } : p)));
+      if (currentUser) {
+        addAuditLog(
+          currentUser.name,
+          'Organization Admin',
+          productData.organizationId,
+          `Updated product ${productData.name}`
+        );
+      }
+    } else {
+      const newProduct = {
+        ...productData,
+        id: `PRD-${Date.now()}`,
+        sold: 0,
+        rating: 4.8,
+        reviews: 0,
+        isNew: true,
+      };
+      setProducts((prev) => [newProduct, ...prev]);
+      if (currentUser) {
+        addAuditLog(
+          currentUser.name,
+          'Organization Admin',
+          productData.organizationId,
+          `Added new product ${productData.name}`
+        );
+      }
+    }
+  };
+
+  const deleteProduct = (productId) => {
+    const target = products.find((p) => p.id === productId);
+    setProducts((prev) => prev.filter((p) => p.id !== productId));
+    if (target && currentUser) {
+      addAuditLog(
+        currentUser.name,
+        'Organization Admin',
+        target.organizationId,
+        `Removed product ${target.name}`
+      );
+    }
+  };
+
+  const toggleUserStatus = (userId) => {
+    setUsers((prev) =>
+      prev.map((u) =>
+        u.id === userId ? { ...u, status: u.status === 'Active' ? 'Inactive' : 'Active' } : u
+      )
+    );
+  };
+
+  const addPromo = (promo) => {
+    setPromotions((prev) => [{ ...promo, id: `PROMO-${Date.now()}` }, ...prev]);
+  };
+
+  const markNotificationRead = (id) => {
+    setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)));
+  };
+
+  return (
+    <AppContext.Provider
+      value={{
+        theme,
+        toggleTheme,
+        organizations,
+        users,
+        currentUser,
+        login,
+        registerCustomer,
+        logout,
+        products,
+        saveProduct,
+        deleteProduct,
+        customers,
+        orders,
+        placeOrder,
+        updateOrderStatus,
+        suppliers,
+        promotions,
+        addPromo,
+        notifications,
+        markNotificationRead,
+        auditLogs,
+        addAuditLog,
+        cart,
+        addToCart,
+        updateCartQty,
+        removeFromCart,
+        cartSplash,
+        wishlist,
+        toggleWishlist,
+        toggleUserStatus,
+      }}
+    >
+      {children}
+    </AppContext.Provider>
+  );
+}
+
+export const useApp = () => useContext(AppContext);

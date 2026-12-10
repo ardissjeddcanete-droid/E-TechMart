@@ -1,0 +1,93 @@
+[
+  {
+    "organizationId": "smartphones-tablets",
+    "organizationName": "Smartphones and Tablets",
+    "accentHex": "#22D3EE",
+    "categories": [
+      "Budget smartphones",
+      "Mid-range smartphones",
+      "Flagship smartphones",
+      "Gaming phones",
+      "Foldable phones",
+      "Refurbished phones",
+      "Android tablets",
+      "iPads",
+      "Kids' tablets",
+      "Tablet keyboard/stylus bundles",
+      "Prepaid SIM and starter bundles"
+    ]
+  },
+  {
+    "organizationId": "computers-laptops",
+    "organizationName": "Computers and Laptops",
+    "accentHex": "#6366F1",
+    "categories": [
+      "Student laptops",
+      "Business laptops",
+      "Ultrabooks",
+      "Gaming laptops",
+      "All-in-one PCs",
+      "Mini PCs",
+      "Branded desktops",
+      "Custom PC builds",
+      "Monitors",
+      "Printers and scanners",
+      "Wi-Fi routers and modems",
+      "SSDs/hard drives/flash drives",
+      "RAM",
+      "Graphics cards",
+      "Power supplies",
+      "Webcams",
+      "UPS/power backup"
+    ]
+  },
+  {
+    "organizationId": "accessories",
+    "organizationName": "Accessories",
+    "accentHex": "#14B8A6",
+    "categories": [
+      "Phone cases",
+      "Screen protectors",
+      "Chargers",
+      "USB cables",
+      "Adapters",
+      "USB hubs",
+      "Power banks",
+      "Earphones",
+      "Headphones",
+      "Mice",
+      "Keyboards",
+      "Mouse pads",
+      "Laptop bags",
+      "Laptop stands and cooling pads",
+      "Memory cards",
+      "Phone holders and tripods",
+      "Smartwatch straps"
+    ]
+  },
+  {
+    "organizationId": "home-electronics",
+    "organizationName": "Home Electronics",
+    "accentHex": "#38BDF8",
+    "categories": [
+      "Smart TV/television",
+      "Soundbar",
+      "Home theater",
+      "Bluetooth speaker",
+      "Refrigerator",
+      "Washing machine",
+      "Air conditioner",
+      "Electric fan",
+      "Air purifier",
+      "Microwave oven",
+      "Rice cooker",
+      "Electric stove and induction cooker",
+      "Small kitchen appliances",
+      "Vacuum cleaner",
+      "Electric iron and steamer",
+      "Water dispenser",
+      "Smart home devices",
+      "TV accessories"
+    ]
+  }
+]

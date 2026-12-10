@@ -1,0 +1,329 @@
+{
+  "customers": [
+    {
+      "id": "CUST-001",
+      "name": "Juan Dela Cruz",
+      "email": "juan.delacruz@etechmart.ph",
+      "phone": "+63 917 555 0101",
+      "address": "248 Katipunan Ave, Quezon City, Metro Manila",
+      "status": "Active",
+      "joinedDate": "2026-01-14"
+    },
+    {
+      "id": "CUST-002",
+      "name": "Maria Clara Santos",
+      "email": "maria.santos@gmail.com",
+      "phone": "+63 918 442 1190",
+      "address": "14 Ayala Ave, Makati City, Metro Manila",
+      "status": "Active",
+      "joinedDate": "2026-02-09"
+    },
+    {
+      "id": "CUST-003",
+      "name": "Paolo Mendoza",
+      "email": "paolo.mendoza@yahoo.com",
+      "phone": "+63 927 812 3345",
+      "address": "88 Session Rd, Baguio City, Benguet",
+      "status": "Active",
+      "joinedDate": "2026-03-21"
+    },
+    {
+      "id": "CUST-004",
+      "name": "Angela Reyes",
+      "email": "angela.reyes@outlook.com",
+      "phone": "+63 906 771 9920",
+      "address": "402 Gorordo Ave, Cebu City, Cebu",
+      "status": "Active",
+      "joinedDate": "2026-04-05"
+    },
+    {
+      "id": "CUST-005",
+      "name": "Mark Anthony Villanueva",
+      "email": "mark.villanueva@gmail.com",
+      "phone": "+63 939 604 8812",
+      "address": "19 J.P. Laurel Ave, Davao City, Davao del Sur",
+      "status": "Active",
+      "joinedDate": "2026-05-18"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD-2026-9001",
+      "organizationId": "smartphones-tablets",
+      "customerId": "CUST-001",
+      "customerName": "Juan Dela Cruz",
+      "items": [
+        { "productId": "PRD-ST-001", "name": "Apple iPhone 16 Pro 256GB", "qty": 1, "price": 72990 }
+      ],
+      "total": 72990,
+      "paymentMethod": "GCash",
+      "date": "2026-12-06",
+      "status": "Shipped",
+      "address": "248 Katipunan Ave, Quezon City, Metro Manila"
+    },
+    {
+      "id": "ORD-2026-9002",
+      "organizationId": "computers-laptops",
+      "customerId": "CUST-002",
+      "customerName": "Maria Clara Santos",
+      "items": [
+        { "productId": "PRD-CL-001", "name": "Apple MacBook Air 13\" M3", "qty": 1, "price": 69990 }
+      ],
+      "total": 69990,
+      "paymentMethod": "Credit/Debit Card",
+      "date": "2026-12-05",
+      "status": "Delivered",
+      "address": "14 Ayala Ave, Makati City, Metro Manila"
+    },
+    {
+      "id": "ORD-2026-9003",
+      "organizationId": "accessories",
+      "customerId": "CUST-001",
+      "customerName": "Juan Dela Cruz",
+      "items": [
+        { "productId": "PRD-AC-001", "name": "Anker 737 Power Bank 24,000mAh 140W", "qty": 1, "price": 6995 },
+        { "productId": "PRD-AC-006", "name": "Spigen Ultra Hybrid MagFit Case (iPhone 16 Pro)", "qty": 1, "price": 1350 }
+      ],
+      "total": 8345,
+      "paymentMethod": "Cash on Delivery",
+      "date": "2026-12-04",
+      "status": "Delivered",
+      "address": "248 Katipunan Ave, Quezon City, Metro Manila"
+    },
+    {
+      "id": "ORD-2026-9004",
+      "organizationId": "home-electronics",
+      "customerId": "CUST-003",
+      "customerName": "Paolo Mendoza",
+      "items": [
+        { "productId": "PRD-HE-001", "name": "Samsung 55\" QLED 4K Smart TV (Q60D)", "qty": 1, "price": 39990 }
+      ],
+      "total": 39990,
+      "paymentMethod": "Bank Transfer",
+      "date": "2026-12-06",
+      "status": "Packed",
+      "address": "88 Session Rd, Baguio City, Benguet"
+    },
+    {
+      "id": "ORD-2026-9005",
+      "organizationId": "computers-laptops",
+      "customerId": "CUST-004",
+      "customerName": "Angela Reyes",
+      "items": [
+        { "productId": "PRD-CL-002", "name": "ASUS ROG Strix G16 RTX 4060", "qty": 1, "price": 84995 }
+      ],
+      "total": 84995,
+      "paymentMethod": "Credit/Debit Card",
+      "date": "2026-12-07",
+      "status": "Placed",
+      "address": "402 Gorordo Ave, Cebu City, Cebu"
+    },
+    {
+      "id": "ORD-2026-9006",
+      "organizationId": "smartphones-tablets",
+      "customerId": "CUST-005",
+      "customerName": "Mark Anthony Villanueva",
+      "items": [
+        { "productId": "PRD-ST-003", "name": "Infinix GT 20 Pro 5G", "qty": 2, "price": 15999 }
+      ],
+      "total": 31998,
+      "paymentMethod": "GCash",
+      "date": "2026-12-03",
+      "status": "Delivered",
+      "address": "19 J.P. Laurel Ave, Davao City, Davao del Sur"
+    },
+    {
+      "id": "ORD-2026-9007",
+      "organizationId": "home-electronics",
+      "customerId": "CUST-002",
+      "customerName": "Maria Clara Santos",
+      "items": [
+        { "productId": "PRD-HE-003", "name": "Xiaomi Smart Air Purifier 4 Pro", "qty": 1, "price": 11490 },
+        { "productId": "PRD-HE-006", "name": "TP-Link Tapo C210 Pan/Tilt 2K Smart CCTV", "qty": 2, "price": 1490 }
+      ],
+      "total": 14470,
+      "paymentMethod": "GCash",
+      "date": "2026-12-05",
+      "status": "Shipped",
+      "address": "14 Ayala Ave, Makati City, Metro Manila"
+    },
+    {
+      "id": "ORD-2026-9008",
+      "organizationId": "accessories",
+      "customerId": "CUST-004",
+      "customerName": "Angela Reyes",
+      "items": [
+        { "productId": "PRD-AC-004", "name": "Sony WH-1000XM5 Noise Canceling Headphones", "qty": 1, "price": 19990 }
+      ],
+      "total": 19990,
+      "paymentMethod": "Credit/Debit Card",
+      "date": "2026-12-06",
+      "status": "Packed",
+      "address": "402 Gorordo Ave, Cebu City, Cebu"
+    }
+  ],
+  "suppliers": [
+    {
+      "id": "SUP-01",
+      "organizationId": "smartphones-tablets",
+      "name": "Beyond the Box Distribution PH",
+      "contact": "Carlo Navarro • +63 2 8890 1122",
+      "email": "orders@btbdist.ph",
+      "productsSupplied": "Apple iPhone, Apple iPad"
+    },
+    {
+      "id": "SUP-02",
+      "organizationId": "smartphones-tablets",
+      "name": "MemoXpress Mobile Supply",
+      "contact": "Bea Alonzo-Cruz • +63 2 8771 4400",
+      "email": "supply@memoxpress.ph",
+      "productsSupplied": "Samsung Galaxy, Infinix, Redmi"
+    },
+    {
+      "id": "SUP-03",
+      "organizationId": "computers-laptops",
+      "name": "MSI-ECS Philippines Inc.",
+      "contact": "Rico Blanco Jr. • +63 2 8688 3300",
+      "email": "b2b@msiecs.ph",
+      "productsSupplied": "ASUS ROG, Lenovo ThinkPad, Acer, LG Monitors"
+    },
+    {
+      "id": "SUP-04",
+      "organizationId": "accessories",
+      "name": "Anker & UGREEN Direct PH",
+      "contact": "Tricia Lim • +63 2 8552 9011",
+      "email": "partners@ankerdistrict.ph",
+      "productsSupplied": "Anker Power Banks, UGREEN Hubs, Spigen Cases"
+    },
+    {
+      "id": "SUP-05",
+      "organizationId": "home-electronics",
+      "name": "Abenson Commercial Wholesale",
+      "contact": "Dennis Trillo • +63 2 8921 7788",
+      "email": "wholesale@abenson.ph",
+      "productsSupplied": "Samsung QLED TV, Dyson, Philips, JBL"
+    }
+  ],
+  "promotions": [
+    {
+      "id": "PROMO-01",
+      "organizationId": "smartphones-tablets",
+      "code": "TECHDROP500",
+      "discount": 500,
+      "type": "Fixed",
+      "minSpend": 10000,
+      "status": "Active",
+      "expires": "2026-12-31"
+    },
+    {
+      "id": "PROMO-02",
+      "organizationId": "computers-laptops",
+      "code": "LAPTOP1000",
+      "discount": 1000,
+      "type": "Fixed",
+      "minSpend": 25000,
+      "status": "Active",
+      "expires": "2026-12-31"
+    },
+    {
+      "id": "PROMO-03",
+      "organizationId": "accessories",
+      "code": "ACCESSORY10",
+      "discount": 10,
+      "type": "Percent",
+      "minSpend": 2000,
+      "status": "Active",
+      "expires": "2026-12-31"
+    },
+    {
+      "id": "PROMO-04",
+      "organizationId": "home-electronics",
+      "code": "HOMESTREAM",
+      "discount": 750,
+      "type": "Fixed",
+      "minSpend": 8000,
+      "status": "Active",
+      "expires": "2026-12-31"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "NOTIF-01",
+      "organizationId": "smartphones-tablets",
+      "type": "low_stock",
+      "title": "Low Stock Alert: Samsung Galaxy Tab S9 FE",
+      "message": "Only 5 units remaining (restock level: 10).",
+      "time": "12 mins ago",
+      "read": false
+    },
+    {
+      "id": "NOTIF-02",
+      "organizationId": "computers-laptops",
+      "type": "new_order",
+      "title": "New Order ORD-2026-9005",
+      "message": "Angela Reyes ordered ASUS ROG Strix G16 RTX 4060 (₱84,995).",
+      "time": "28 mins ago",
+      "read": false
+    },
+    {
+      "id": "NOTIF-03",
+      "organizationId": "accessories",
+      "type": "low_stock",
+      "title": "Low Stock Alert: Spigen Ultra Hybrid MagFit Case",
+      "message": "Only 6 units remaining (restock level: 15).",
+      "time": "1 hour ago",
+      "read": false
+    },
+    {
+      "id": "NOTIF-04",
+      "organizationId": "home-electronics",
+      "type": "low_stock",
+      "title": "Low Stock Alert: Dyson V12 Detect Slim Absolute",
+      "message": "Only 4 units remaining (restock level: 6).",
+      "time": "2 hours ago",
+      "read": true
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "AUD-001",
+      "actor": "Lumabang, Alan",
+      "role": "Organization Admin",
+      "organizationId": "smartphones-tablets",
+      "action": "Updated stock for Apple iPhone 16 Pro 256GB (+10 units)",
+      "timestamp": "2026-12-07 13:42:10"
+    },
+    {
+      "id": "AUD-002",
+      "actor": "Canete, Ardiss Jedd",
+      "role": "Organization Admin",
+      "organizationId": "computers-laptops",
+      "action": "Created promo code LAPTOP1000 (₱1,000 off)",
+      "timestamp": "2026-12-07 12:18:45"
+    },
+    {
+      "id": "AUD-003",
+      "actor": "Samson, Borge",
+      "role": "Organization Admin",
+      "organizationId": "accessories",
+      "action": "Packed order ORD-2026-9008 for Angela Reyes",
+      "timestamp": "2026-12-07 11:05:22"
+    },
+    {
+      "id": "AUD-004",
+      "actor": "Albino, Leo",
+      "role": "Organization Admin",
+      "organizationId": "home-electronics",
+      "action": "Synced Home Electronics DW node DB-ORG-04",
+      "timestamp": "2026-12-07 10:30:00"
+    },
+    {
+      "id": "AUD-005",
+      "actor": "Saldo, Gabriel",
+      "role": "Super Admin",
+      "organizationId": "all",
+      "action": "Ran full ETL pipeline to Central Data Warehouse",
+      "timestamp": "2026-12-07 09:00:00"
+    }
+  ]
+}
