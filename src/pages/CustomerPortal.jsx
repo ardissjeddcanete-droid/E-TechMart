@@ -502,11 +502,13 @@ export function CustomerPortal() {
               >
                 {filteredProducts.map((p) => {
                   const isWished = wishlist.includes(p.id);
+                  const productVariants = Array.isArray(p.variants) ? p.variants.filter(Boolean) : [];
                   const activeVariant =
                     hoveredVariants[p.id] ||
                     lockedVariants[p.id] ||
-                    (selectedColor !== 'All' && (Array.isArray(p.variants) ? p.variants : []).find((v) => v?.colorName === selectedColor)) ||
-                    (Array.isArray(p.variants) ? p.variants[0] : null);
+                    (selectedColor !== 'All' && productVariants.find((v) => v?.colorName === selectedColor)) ||
+                    productVariants[0] ||
+                    null;
                   const variantStock = activeVariant?.stock ?? p.stock;
 
                   return (
