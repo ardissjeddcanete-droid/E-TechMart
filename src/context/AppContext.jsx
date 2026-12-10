@@ -407,114 +407,132 @@ export function AppProvider({ children }) {
     );
   };
 
-  // Place Order (creates per-organization orders so each Organization Admin sees accurate data)
-  const placeOrder = ({ customerName, address, phone, paymentMethod, discount = 0 }) => {
-    if (cart.length === 0) return null;
+  // Create persistent per-organization orders so the central Admin can approve and manage them.
+  const placeOrder = async ({ customerName, address, phone, paymentMethod, discount = 0 }) => {
+    if (!cart.length) return null;
     const grouped = cart.reduce((acc, item) => {
       const orgId = item.product.organizationId;
       if (!acc[orgId]) acc[orgId] = [];
       acc[orgId].push(item);
       return acc;
     }, {});
-
-    const createdOrders = [];
     const today = new Date().toISOString().slice(0, 10);
-
-    Object.entries(grouped).forEach(([orgId, items], idx) => {
-      const subtotal = items.reduce((s, i) => s + i.product.price * i.qty, 0);
+    const createdOrders = Object.entries(grouped).map(([orgId, items], idx) => {
+      const subtotal = items.reduce((sum, item) => sum + item.product.price * item.qty, 0);
       const orderDiscount = idx === 0 ? Math.min(discount, subtotal) : 0;
-      const newOrder = {
-        id: `ORD-2026-${Math.floor(9010 + Math.random() * 900)}`,
+      return {
+        id: `ORD-${Date.now()}-${idx}-${Math.floor(Math.random() * 1000)}`,
         organizationId: orgId,
-        customerId: currentUser?.id || 'CUST-001',
-        customerName: customerName || currentUser?.name || 'Juan Dela Cruz',
-        items: items.map((i) => ({
-          productId: i.product.id,
-          name: i.product.name,
-          qty: i.qty,
-          price: i.product.price,
-          colorName: i.variant?.colorName || 'Default',
-          hex: i.variant?.hex || '#22D3EE',
-          sku: i.variant?.sku || i.product.sku,
+        customerId: currentUser?.id || null,
+        customerName: customerName || currentUser?.name || 'Customer',
+        items: items.map((item) => ({
+          productId: item.product.id,
+          name: item.product.name,
+          qty: item.qty,
+          price: item.product.price,
+          colorName: item.variant?.colorName || 'Default',
+          hex: item.variant?.hex || '#22D3EE',
+          sku: item.variant?.sku || item.product.sku,
         })),
         total: subtotal - orderDiscount,
         paymentMethod,
         date: today,
-        status: 'Placed',
+        status: 'Pending Approval',
         address,
         phone,
       };
-      createdOrders.push(newOrder);
-
-      // Update specific variant stock & total product stock + sold count
-      setProducts((prev) =>
-        prev.map((p) => {
-          const boughtItems = items.filter((i) => i.product.id === p.id);
-          if (boughtItems.length === 0) return p;
-
-          let totalBoughtQty = 0;
-          const updatedVariants = p.variants?.map((v) => {
-            const match = boughtItems.find((b) => b.variant?.sku === v.sku);
-            if (!match) return v;
-            totalBoughtQty += match.qty;
-            return {
-              ...v,
-              stock: Math.max(0, v.stock - match.qty),
-              sold: (v.sold || 0) + match.qty,
-            };
-          });
-
-          const newTotalStock = updatedVariants
-            ? updatedVariants.reduce((s, v) => s + v.stock, 0)
-            : Math.max(0, p.stock - boughtItems.reduce((s, b) => s + b.qty, 0));
-
-          return {
-            ...p,
-            variants: updatedVariants || p.variants,
-            stock: newTotalStock,
-            sold: p.sold + (totalBoughtQty || boughtItems.reduce((s, b) => s + b.qty, 0)),
-          };
-        })
-      );
-
-      // Add notification for org admin
-      setNotifications((prev) => [
-        {
-          id: `NOTIF-${Date.now()}-${idx}`,
-          organizationId: orgId,
-          type: 'new_order',
-          title: `New Order ${newOrder.id}`,
-          message: `${newOrder.customerName} placed an order worth ${formatPeso(newOrder.total)}.`,
-          time: 'Just now',
-          read: false,
-        },
-        ...prev,
-      ]);
-
-      addAuditLog(
-        newOrder.customerName,
-        'Customer',
-        orgId,
-        `Placed order ${newOrder.id} (${formatPeso(newOrder.total)})`
-      );
     });
+
+    if (isSupabaseConfigured && supabase) {
+      const orderRows = createdOrders.map((order) => ({
+        id: order.id,
+        organization_id: order.organizationId,
+        customer_id: order.customerId,
+        customer_name: order.customerName,
+        total: order.total,
+        payment_method: order.paymentMethod,
+        status: order.status,
+        address: order.address,
+        phone: order.phone,
+        order_date: order.date,
+      }));
+      const { error: orderError } = await supabase.from('orders').insert(orderRows);
+      if (orderError) throw new Error(`Could not save your order: ${orderError.message}`);
+
+      const itemRows = createdOrders.flatMap((order) => order.items.map((item) => ({
+        order_id: order.id,
+        product_id: item.productId,
+        variant_sku: item.sku || 'DEFAULT',
+        product_name: item.name,
+        color_name: item.colorName || 'Default',
+        hex: item.hex || '#22D3EE',
+        qty: item.qty,
+        unit_price: item.price,
+      })));
+      const { error: itemError } = await supabase.from('order_items').insert(itemRows);
+      if (itemError) {
+        await supabase.from('orders').delete().in('id', createdOrders.map((order) => order.id));
+        throw new Error(`Could not save order items: ${itemError.message}`);
+      }
+    }
 
     setOrders((prev) => [...createdOrders, ...prev]);
     setCart([]);
+    createdOrders.forEach((order, idx) => {
+      setNotifications((prev) => [{
+        id: `NOTIF-${Date.now()}-${idx}`,
+        organizationId: order.organizationId,
+        type: 'new_order',
+        title: `New Order ${order.id}`,
+        message: `${order.customerName} placed an order worth ${formatPeso(order.total)}.`,
+        time: 'Just now',
+        read: false,
+      }, ...prev]);
+      addAuditLog(order.customerName, 'Customer', order.organizationId, `Placed order ${order.id} (${formatPeso(order.total)})`);
+    });
     return createdOrders;
   };
 
-  const updateOrderStatus = (orderId, status) => {
-    setOrders((prev) => prev.map((o) => (o.id === orderId ? { ...o, status } : o)));
-    const target = orders.find((o) => o.id === orderId);
-    if (target && currentUser) {
-      addAuditLog(
-        currentUser.name,
-        currentUser.role === 'admin' ? 'Administrator' : 'Organization Admin',
-        target.organizationId,
-        `Updated order ${orderId} status to ${status}`
-      );
+  const updateOrderStatus = async (orderId, status) => {
+    const target = orders.find((order) => order.id === orderId);
+    if (!target) throw new Error('Transaction not found.');
+    if (isSupabaseConfigured && supabase) {
+      const { error } = await supabase.from('orders').update({ status }).eq('id', orderId);
+      if (error) throw new Error(`Could not update transaction: ${error.message}`);
     }
+    setOrders((prev) => prev.map((order) => order.id === orderId ? { ...order, status } : order));
+    if (currentUser) addAuditLog(currentUser.name, 'Administrator', target.organizationId, `Updated order ${orderId} status to ${status}`);
+    return true;
+  };
+
+  const updateOrderDetails = async (orderId, changes) => {
+    const target = orders.find((order) => order.id === orderId);
+    if (!target) throw new Error('Transaction not found.');
+    const allowed = {
+      customer_name: changes.customerName,
+      payment_method: changes.paymentMethod,
+      total: Number(changes.total),
+      address: changes.address,
+      phone: changes.phone,
+      status: changes.status,
+    };
+    Object.keys(allowed).forEach((key) => allowed[key] === undefined && delete allowed[key]);
+    if (isSupabaseConfigured && supabase) {
+      const { error } = await supabase.from('orders').update(allowed).eq('id', orderId);
+      if (error) throw new Error(`Could not save transaction changes: ${error.message}`);
+    }
+    const updated = {
+      ...target,
+      customerName: changes.customerName ?? target.customerName,
+      paymentMethod: changes.paymentMethod ?? target.paymentMethod,
+      total: changes.total === undefined ? target.total : Number(changes.total),
+      address: changes.address ?? target.address,
+      phone: changes.phone ?? target.phone,
+      status: changes.status ?? target.status,
+    };
+    setOrders((prev) => prev.map((order) => order.id === orderId ? updated : order));
+    if (currentUser) addAuditLog(currentUser.name, 'Administrator', target.organizationId, `Modified transaction ${orderId}`);
+    return updated;
   };
 
   // Shared product CRUD for central Admin and organization admins.
@@ -636,6 +654,7 @@ export function AppProvider({ children }) {
         orders,
         placeOrder,
         updateOrderStatus,
+        updateOrderDetails,
         suppliers,
         promotions,
         addPromo,
