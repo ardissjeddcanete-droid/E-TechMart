@@ -19,6 +19,7 @@ export function AppProvider({ children }) {
   const [organizations, setOrganizations] = useState(organizationsData);
   const [users, setUsers] = useState(usersData);
   const [currentUser, setCurrentUser] = useState(null);
+  const [authReady, setAuthReady] = useState(!isSupabaseConfigured);
   const [products, setProducts] = useState(productsData);
   const [customers, setCustomers] = useState(operationsData.customers);
   const [orders, setOrders] = useState(operationsData.orders);
@@ -27,6 +28,57 @@ export function AppProvider({ children }) {
   const [notifications, setNotifications] = useState(operationsData.notifications);
   const [auditLogs, setAuditLogs] = useState(operationsData.auditLogs);
   const [dbStatus, setDbStatus] = useState(isSupabaseConfigured ? 'connecting' : 'local-demo');
+
+  // Restore the authenticated Supabase session whenever the app starts or auth changes.
+  useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) return;
+
+    let active = true;
+    const restoreUser = async (session) => {
+      if (!session?.user) {
+        if (active) setCurrentUser(null);
+        return;
+      }
+
+      const { data: profile, error } = await supabase
+        .from('profiles')
+        .select('id, name, email, role, organization_id, phone, address, status')
+        .eq('id', session.user.id)
+        .single();
+
+      if (!active) return;
+      if (error || !profile || profile.status !== 'Active') {
+        setCurrentUser(null);
+        if (error) console.error('Unable to load account profile:', error.message);
+        return;
+      }
+
+      setCurrentUser({
+        id: profile.id,
+        name: profile.name,
+        email: profile.email,
+        role: profile.role,
+        organizationId: profile.organization_id,
+        phone: profile.phone || '',
+        address: profile.address || '',
+        status: profile.status,
+        authUserId: session.user.id,
+      });
+    };
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'INITIAL_SESSION' || event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'SIGNED_OUT' || event === 'USER_UPDATED') {
+        void restoreUser(session).finally(() => {
+          if (active) setAuthReady(true);
+        });
+      }
+    });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, []);
 
   // Sync initial data from Supabase when configured
   useEffect(() => {
@@ -189,50 +241,88 @@ export function AppProvider({ children }) {
     }
   };
 
-  const login = (email, password) => {
-    const found = users.find(
-      (u) => u.email.toLowerCase() === email.trim().toLowerCase() && u.password === password
-    );
-    if (!found) return { ok: false, error: 'Invalid email or password.' };
-    if (found.status !== 'Active') return { ok: false, error: 'Account is deactivated.' };
-    setCurrentUser(found);
-    return { ok: true, user: found };
-  };
+  const loadAuthenticatedProfile = async (authUser) => {
+    const { data: profile, error } = await supabase
+      .from('profiles')
+      .select('id, name, email, role, organization_id, phone, address, status')
+      .eq('id', authUser.id)
+      .single();
 
-  const registerCustomer = ({ name, email, password, phone, address }) => {
-    if (users.some((u) => u.email.toLowerCase() === email.toLowerCase())) {
-      return { ok: false, error: 'Email is already registered.' };
+    if (error || !profile) {
+      return { ok: false, error: 'Your account profile could not be loaded. Please contact the administrator.' };
     }
-    const newUser = {
-      id: `usr-cust-${Date.now()}`,
-      name,
-      email,
-      password,
-      role: 'customer',
-      organizationId: null,
-      phone: phone || '+63 917 000 0000',
-      address: address || 'Metro Manila, Philippines',
-      status: 'Active',
+    if (profile.status !== 'Active') return { ok: false, error: 'Account is deactivated.' };
+
+    const user = {
+      id: profile.id,
+      name: profile.name,
+      email: profile.email,
+      role: profile.role,
+      organizationId: profile.organization_id,
+      phone: profile.phone || '',
+      address: profile.address || '',
+      status: profile.status,
+      authUserId: authUser.id,
     };
-    setUsers((prev) => [...prev, newUser]);
-    setCustomers((prev) => [
-      ...prev,
-      {
-        id: `CUST-${String(prev.length + 1).padStart(3, '0')}`,
-        name,
-        email,
-        phone: newUser.phone,
-        address: newUser.address,
-        status: 'Active',
-        joinedDate: new Date().toISOString().slice(0, 10),
-      },
-    ]);
-    setCurrentUser(newUser);
-    return { ok: true, user: newUser };
+    setCurrentUser(user);
+    return { ok: true, user };
   };
 
-  const logout = () => {
+  const login = async (email, password) => {
+    const normalizedEmail = email.trim().toLowerCase();
+    const demoUser = usersData.find((u) => u.email.toLowerCase() === normalizedEmail);
+    if (demoUser) {
+      if (demoUser.password !== password) return { ok: false, error: 'Invalid email or password.' };
+      if (demoUser.status !== 'Active') return { ok: false, error: 'Account is deactivated.' };
+      setCurrentUser(demoUser);
+      return { ok: true, user: demoUser, demo: true };
+    }
+
+    if (!isSupabaseConfigured || !supabase) {
+      return { ok: false, error: 'Account authentication is unavailable. Please try again later.' };
+    }
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: normalizedEmail,
+      password,
+    });
+    if (error) return { ok: false, error: error.message };
+    if (!data.user) return { ok: false, error: 'Sign in could not be completed.' };
+    return loadAuthenticatedProfile(data.user);
+  };
+
+  const registerCustomer = async ({ name, email, password, phone, address }) => {
+    if (!isSupabaseConfigured || !supabase) {
+      return { ok: false, error: 'Registration is unavailable because the database connection is not configured.' };
+    }
+
+    const { data, error } = await supabase.auth.signUp({
+      email: email.trim().toLowerCase(),
+      password,
+      options: {
+        data: {
+          name: name.trim(),
+          phone: phone.trim(),
+          address: address.trim(),
+        },
+      },
+    });
+
+    if (error) return { ok: false, error: error.message };
+    if (!data.session || !data.user) {
+      return { ok: true, needsEmailConfirmation: true };
+    }
+
+    return loadAuthenticatedProfile(data.user);
+  };
+
+  const logout = async () => {
+    const wasAuthenticated = Boolean(currentUser?.authUserId);
     setCurrentUser(null);
+    if (wasAuthenticated && supabase) {
+      const { error } = await supabase.auth.signOut();
+      if (error) console.error('Sign out failed:', error.message);
+    }
   };
 
   // Cart actions (variant-aware: same product in two colors = two separate cart lines)
@@ -469,6 +559,7 @@ export function AppProvider({ children }) {
     <AppContext.Provider
       value={{
         dbStatus,
+        authReady,
         theme,
         toggleTheme,
         organizations,
