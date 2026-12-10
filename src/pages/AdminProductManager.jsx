@@ -69,6 +69,62 @@ export function AdminProductManager() {
     setNotice('');
   };
 
+  const handleVariantImageUpload = async (index, file) => {
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setError('Please choose an image file (JPG, PNG, or WebP).');
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      setError('Image is too large. Choose an image under 10 MB.');
+      return;
+    }
+    setError('');
+    try {
+      const imageUrl = await new Promise((resolve, reject) => {
+        const objectUrl = URL.createObjectURL(file);
+        const image = new Image();
+        image.onload = () => {
+          const maxDimension = 1200;
+          const scale = Math.min(1, maxDimension / Math.max(image.width, image.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(image.width * scale));
+          canvas.height = Math.max(1, Math.round(image.height * scale));
+          const context = canvas.getContext('2d');
+          if (!context) {
+            URL.revokeObjectURL(objectUrl);
+            reject(new Error('Your browser could not process this image.'));
+            return;
+          }
+          context.drawImage(image, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob((blob) => {
+            URL.revokeObjectURL(objectUrl);
+            if (!blob) {
+              reject(new Error('Could not process this image.'));
+              return;
+            }
+            if (blob.size > 900 * 1024) {
+              reject(new Error('Compressed image is still too large. Please choose a smaller image.'));
+              return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(new Error('Could not read the selected image.'));
+            reader.readAsDataURL(blob);
+          }, 'image/webp', 0.78);
+        };
+        image.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error('Could not open this image file.'));
+        };
+        image.src = objectUrl;
+      });
+      updateVariant(index, 'image', imageUrl);
+    } catch (err) {
+      setError(err?.message || 'Image upload failed.');
+    }
+  };
+
   const updateField = (field, value) => setForm((prev) => ({ ...prev, [field]: value }));
   const updateVariant = (index, field, value) => setForm((prev) => ({
     ...prev,
@@ -207,7 +263,21 @@ export function AdminProductManager() {
                 <label className="text-[11px] text-slate-400">Color<input type="color" value={variant.hex} onChange={(e) => updateVariant(index, 'hex', e.target.value)} className="mt-1 w-full h-9 rounded-lg bg-slate-950 border border-slate-700" /></label>
                 <label className="text-[11px] text-slate-400">Variant SKU<input required value={variant.sku} onChange={(e) => updateVariant(index, 'sku', e.target.value)} className="mt-1 w-full px-2 py-2 rounded-lg bg-slate-950 border border-slate-700 text-slate-100" /></label>
                 <label className="text-[11px] text-slate-400">Stock<input required type="number" min="0" value={variant.stock} onChange={(e) => updateVariant(index, 'stock', e.target.value)} className="mt-1 w-full px-2 py-2 rounded-lg bg-slate-950 border border-slate-700 text-slate-100" /></label>
-                <label className="text-[11px] text-slate-400">Image URL<input value={variant.image || ''} onChange={(e) => updateVariant(index, 'image', e.target.value)} placeholder="https://..." className="mt-1 w-full px-2 py-2 rounded-lg bg-slate-950 border border-slate-700 text-slate-100" /></label>
+                <div className="text-[11px] text-slate-400 md:col-span-5">
+                  <div className="flex flex-wrap items-center gap-3">
+                    {variant.image && <img src={variant.image} alt={`${variant.colorName} product preview`} className="w-20 h-20 rounded-lg object-contain bg-white p-1 border border-slate-700" />}
+                    <div className="flex-1 min-w-[220px]">
+                      <label className="block">Upload product picture
+                        <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => handleVariantImageUpload(index, e.target.files?.[0])} className="mt-1 block w-full text-[11px] text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-cyan-500 file:px-3 file:py-2 file:text-slate-950 file:font-semibold" />
+                      </label>
+                      <div className="text-[10px] text-slate-500 mt-1">JPG, PNG, or WebP · max 10 MB · optimized before saving</div>
+                    </div>
+                    {variant.image && <button type="button" onClick={() => updateVariant(index, 'image', '')} className="px-2 py-1 rounded-lg bg-rose-500/10 text-rose-300">Remove picture</button>}
+                  </div>
+                  <label className="block mt-2">Or use an image URL
+                    <input value={variant.image || ''} onChange={(e) => updateVariant(index, 'image', e.target.value)} placeholder="https://..." className="mt-1 w-full px-2 py-2 rounded-lg bg-slate-950 border border-slate-700 text-slate-100" />
+                  </label>
+                </div>
               </div>
             ))}</div>
             <div className="flex flex-wrap justify-end gap-2"><button type="button" onClick={() => setForm(null)} className="px-4 py-2.5 rounded-xl bg-slate-800 text-xs font-semibold">Cancel</button><button disabled={saving} type="submit" className="px-4 py-2.5 rounded-xl bg-cyan-500 disabled:opacity-50 text-slate-950 text-xs font-bold flex items-center gap-2"><Save className="w-4 h-4" />{saving ? 'Saving...' : 'Save Product'}</button></div>
