@@ -92,14 +92,14 @@ export function CustomerPortal() {
       selectedOrg === 'all'
         ? activeProducts
         : activeProducts.filter((p) => p.organizationId === selectedOrg);
-    return ['All', ...new Set(base.map((p) => p.category))];
+    return ['All', ...new Set(base.map((p) => String(p.category || 'Uncategorized')))];
   }, [activeProducts, selectedOrg]);
 
   const brands = useMemo(() => {
     const base = activeProducts
       .filter((p) => (selectedOrg === 'all' ? true : p.organizationId === selectedOrg))
       .filter((p) => (selectedCategory === 'All' ? true : p.category === selectedCategory));
-    return ['All', ...new Set(base.map((p) => p.brand))];
+    return ['All', ...new Set(base.map((p) => String(p.brand || 'Other')))];
   }, [activeProducts, selectedOrg, selectedCategory]);
 
   const availableColors = useMemo(() => {
@@ -108,7 +108,7 @@ export function CustomerPortal() {
       .filter((p) => (selectedCategory === 'All' ? true : p.category === selectedCategory))
       .filter((p) => (selectedBrand === 'All' ? true : p.brand === selectedBrand));
     const colorSet = new Set();
-    base.forEach((p) => p.variants?.forEach((v) => colorSet.add(v.colorName)));
+    base.forEach((p) => (Array.isArray(p.variants) ? p.variants : []).forEach((v) => { if (v?.colorName) colorSet.add(v.colorName); }));
     return ['All', ...colorSet];
   }, [activeProducts, selectedOrg, selectedCategory, selectedBrand]);
 
@@ -130,7 +130,7 @@ export function CustomerPortal() {
       .filter((p) =>
         selectedColor === 'All'
           ? true
-          : p.variants?.some((v) => v.colorName === selectedColor)
+          : (Array.isArray(p.variants) ? p.variants : []).some((v) => v?.colorName === selectedColor)
       )
       .filter((p) => p.price <= maxPrice)
       .filter(
@@ -534,13 +534,13 @@ export function CustomerPortal() {
                         </div>
 
                         {/* 3 Color Swatches */}
-                        {p.variants?.length > 0 && (
+                        {productVariants.length > 0 && (
                           <div className="mt-2.5 flex items-center gap-2">
-                            {p.variants.map((v) => {
+                            {productVariants.map((v, variantIndex) => {
                               const isSelected = activeVariant?.sku === v.sku;
                               return (
                                 <button
-                                  key={v.sku}
+                                  key={v.sku || `${p.id}-variant-${variantIndex}`}
                                   type="button"
                                   aria-label={v.colorName}
                                   title={v.colorName}
@@ -550,7 +550,7 @@ export function CustomerPortal() {
                                   className={`w-5 h-5 rounded-full border transition focus:outline-none focus:ring-2 focus:ring-cyan-400 ${
                                     isSelected ? 'ring-2 ring-cyan-400 ring-offset-2 ring-offset-slate-900 scale-110' : 'border-white/30 opacity-80 hover:opacity-100'
                                   }`}
-                                  style={{ backgroundColor: v.hex }}
+                                  style={{ backgroundColor: v.hex || '#64748b' }}
                                 />
                               );
                             })}
