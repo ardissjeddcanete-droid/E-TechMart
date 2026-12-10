@@ -79,6 +79,8 @@ export function CustomerPortal() {
     paymentMethod: 'GCash',
   });
   const [confirmedOrders, setConfirmedOrders] = useState([]);
+  const [checkoutSaving, setCheckoutSaving] = useState(false);
+  const [checkoutError, setCheckoutError] = useState('');
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [profileSaved, setProfileSaved] = useState(false);
 
@@ -197,24 +199,32 @@ export function CustomerPortal() {
     setAppliedPromo(found);
   };
 
-  const handlePlaceOrder = (e) => {
+  const handlePlaceOrder = async (e) => {
     e.preventDefault();
-    const created = placeOrder({
-      customerName: checkoutForm.name,
-      address: checkoutForm.address,
-      phone: checkoutForm.phone,
-      paymentMethod: checkoutForm.paymentMethod,
-      discount: discountAmount,
-    });
-    if (created) {
-      setConfirmedOrders(created);
-      setAppliedPromo(null);
-      setPromoInput('');
-      setView('confirmation');
+    setCheckoutSaving(true);
+    setCheckoutError('');
+    try {
+      const created = await placeOrder({
+        customerName: checkoutForm.name,
+        address: checkoutForm.address,
+        phone: checkoutForm.phone,
+        paymentMethod: checkoutForm.paymentMethod,
+        discount: discountAmount,
+      });
+      if (created?.length) {
+        setConfirmedOrders(created);
+        setAppliedPromo(null);
+        setPromoInput('');
+        setView('confirmation');
+      }
+    } catch (error) {
+      setCheckoutError(error.message || 'Your order could not be submitted. Please try again.');
+    } finally {
+      setCheckoutSaving(false);
     }
   };
 
-  const trackingSteps = ['Placed', 'Packed', 'Shipped', 'Delivered'];
+  const trackingSteps = ['Pending Approval', 'Approved', 'Packed', 'Shipped', 'Delivered'];
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -996,8 +1006,9 @@ export function CustomerPortal() {
                     <div className="text-xs text-slate-400">Total Amount</div>
                     <div className="text-2xl font-display font-bold text-cyan-300">{formatPeso(cartTotal)}</div>
                   </div>
-                  <RippleButton type="submit" className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold">
-                    Place Order
+                  {checkoutError && <p className="text-xs text-rose-300" role="alert">{checkoutError}</p>}
+                  <RippleButton type="submit" disabled={checkoutSaving} className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold disabled:opacity-50">
+                    {checkoutSaving ? 'Submitting Order...' : 'Place Order'}
                   </RippleButton>
                 </div>
               </form>
