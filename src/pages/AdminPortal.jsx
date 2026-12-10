@@ -106,6 +106,133 @@ export function AdminPortal() {
 
   const COLORS = ['#22D3EE', '#6366F1', '#14B8A6', '#38BDF8'];
 
+  const blankVariants = () => [
+    { colorName: 'Black', hex: '#1E293B', sku: '', stock: 0, sold: 0, image: '' },
+    { colorName: 'Silver', hex: '#CBD5E1', sku: '', stock: 0, sold: 0, image: '' },
+    { colorName: 'Blue', hex: '#38BDF8', sku: '', stock: 0, sold: 0, image: '' },
+  ];
+
+  const openProductForm = (product = null) => {
+    setEditingProduct(product);
+    setProductError('');
+    setProductForm(product ? {
+      organizationId: product.organizationId, sku: product.sku, name: product.name,
+      category: product.category, brand: product.brand, model: product.model,
+      price: product.price, originalPrice: product.originalPrice || '',
+      discountPct: product.discountPct || 0, restockLevel: product.restockLevel || 10,
+      status: product.status || 'Active', description: product.description || '',
+      warranty: product.warranty || '1 Year Official Warranty',
+      variants: [0,1,2].map((i) => ({ ...(product.variants?.[i] || blankVariants()[i]), sku: product.variants?.[i]?.sku || `${product.sku}-C${i+1}` })),
+    } : {
+      organizationId: organizations[0]?.id || '', sku: '', name: '', category: '',
+      brand: '', model: '', price: '', originalPrice: '', discountPct: 0,
+      restockLevel: 10, status: 'Active', description: '',
+      warranty: '1 Year Official Warranty',
+      variants: blankVariants(),
+    });
+    setShowProductForm(true);
+  };
+
+  const setProductField = (field, value) => setProductForm((prev) => ({ ...prev, [field]: value }));
+  const setVariantField = (index, field, value) => setProductForm((prev) => ({
+    ...prev,
+    variants: prev.variants.map((variant, i) => i === index ? { ...variant, [field]: value } : variant),
+  }));
+
+  const handleVariantImageUpload = async (index, file) => {
+    if (!file) return;
+    if (!['image/jpeg','image/png','image/webp'].includes(file.type)) {
+      setProductError('Choose a JPG, PNG, or WebP image.');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setProductError('Image must be 5 MB or smaller.');
+      return;
+    }
+    setProductError('');
+    try {
+      const optimized = await new Promise((resolve, reject) => {
+        const objectUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, 1400 / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          if (!ctx) { URL.revokeObjectURL(objectUrl); reject(new Error('Image processing is unavailable.')); return; }
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob((blob) => { URL.revokeObjectURL(objectUrl); blob ? resolve(blob) : reject(new Error('Could not optimize image.')); }, 'image/webp', 0.82);
+        };
+        img.onerror = () => { URL.revokeObjectURL(objectUrl); reject(new Error('Could not read image.')); };
+        img.src = objectUrl;
+      });
+      if (isSupabaseConfigured && supabase) {
+        const safeName = `product-${Date.now()}-${index}.webp`;
+        const { error } = await supabase.storage.from('product-images').upload(safeName, optimized, { contentType: 'image/webp', upsert: true });
+        if (error) throw error;
+        const { data } = supabase.storage.from('product-images').getPublicUrl(safeName);
+        setVariantField(index, 'image', data.publicUrl);
+      } else {
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error('Could not read optimized image.'));
+          reader.readAsDataURL(optimized);
+        });
+        setVariantField(index, 'image', dataUrl);
+      }
+    } catch (error) {
+      setProductError(error.message || 'Image upload failed.');
+    }
+  };
+
+  const handleSaveProduct = async (event) => {
+    event.preventDefault();
+    setProductSaving(true);
+    setProductError('');
+    try {
+      const variants = productForm.variants.map((v, i) => ({
+        ...v,
+        sku: v.sku || `${productForm.sku}-C${i+1}`,
+        stock: Number(v.stock) || 0,
+        sold: Number(v.sold) || 0,
+      }));
+      const product = {
+        ...productForm,
+        id: editingProduct?.id,
+        price: Number(productForm.price),
+        originalPrice: productForm.originalPrice === '' ? undefined : Number(productForm.originalPrice),
+        discountPct: Number(productForm.discountPct) || 0,
+        restockLevel: Number(productForm.restockLevel) || 10,
+        stock: variants.reduce((sum, v) => sum + v.stock, 0),
+        sold: editingProduct?.sold || 0,
+        rating: editingProduct?.rating || 4.8,
+        reviews: editingProduct?.reviews || 0,
+        featured: editingProduct?.featured || false,
+        isNew: editingProduct ? !!editingProduct.isNew : true,
+        specs: editingProduct?.specs || {},
+        variants,
+      };
+      await saveProduct(product);
+      setShowProductForm(false);
+      setEditingProduct(null);
+    } catch (error) {
+      setProductError(error.message || 'Could not save product. Please try again.');
+    } finally {
+      setProductSaving(false);
+    }
+  };
+
+  const handleDeleteProduct = async (product) => {
+    if (!window.confirm(`Delete "${product.name}" from the catalog?`)) return;
+    try {
+      await deleteProduct(product.id);
+    } catch (error) {
+      window.alert(error.message || 'Could not delete product.');
+    }
+  };
+
   const handleRunETL = () => {
     setEtlRunning(true);
     setTimeout(() => {
