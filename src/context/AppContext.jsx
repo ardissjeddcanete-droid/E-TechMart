@@ -407,7 +407,7 @@ export function AppProvider({ children }) {
     );
   };
 
-  // Place Order (creates per-organization orders so each Org Admin & Super Admin sees accurate data)
+  // Place Order (creates per-organization orders so each Organization Admin sees accurate data)
   const placeOrder = ({ customerName, address, phone, paymentMethod, discount = 0 }) => {
     if (cart.length === 0) return null;
     const grouped = cart.reduce((acc, item) => {
@@ -510,14 +510,14 @@ export function AppProvider({ children }) {
     if (target && currentUser) {
       addAuditLog(
         currentUser.name,
-        currentUser.role === 'super_admin' ? 'Super Admin' : 'Organization Admin',
+        currentUser.role === 'admin' ? 'Administrator' : 'Organization Admin',
         target.organizationId,
         `Updated order ${orderId} status to ${status}`
       );
     }
   };
 
-  // Product CRUD for Org Admin / Super Admin
+  // Product CRUD for Organization Admin
   const saveProduct = (productData) => {
     if (productData.id) {
       setProducts((prev) => prev.map((p) => (p.id === productData.id ? { ...p, ...productData } : p)));
