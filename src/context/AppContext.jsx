@@ -403,46 +403,82 @@ export function AppProvider({ children }) {
     }
   };
 
-  // Product CRUD for Org Admin / Super Admin
-  const saveProduct = (productData) => {
-    if (productData.id) {
-      setProducts((prev) => prev.map((p) => (p.id === productData.id ? { ...p, ...productData } : p)));
-      if (currentUser) {
-        addAuditLog(
-          currentUser.name,
-          'Organization Admin',
-          productData.organizationId,
-          `Updated product ${productData.name}`
-        );
-      }
-    } else {
-      const newProduct = {
-        ...productData,
-        id: `PRD-${Date.now()}`,
-        sold: 0,
-        rating: 4.8,
-        reviews: 0,
-        isNew: true,
-      };
-      setProducts((prev) => [newProduct, ...prev]);
-      if (currentUser) {
-        addAuditLog(
-          currentUser.name,
-          'Organization Admin',
-          productData.organizationId,
-          `Added new product ${productData.name}`
-        );
+  // Product CRUD shared by the central Admin seller workspace and organization admins.
+  const saveProduct = async (productData) => {
+    const id = productData.id || `PRD-${Date.now()}`;
+    const normalized = { ...productData, id };
+    if (isSupabaseConfigured && supabase) {
+      const { error: productError } = await supabase.from('products').upsert({
+        id,
+        sku: normalized.sku,
+        organization_id: normalized.organizationId,
+        name: normalized.name,
+        category: normalized.category,
+        brand: normalized.brand,
+        model: normalized.model,
+        release_order: normalized.releaseOrder || 0,
+        price: normalized.price,
+        original_price: normalized.originalPrice ?? null,
+        discount_pct: normalized.discountPct || 0,
+        stock: normalized.stock || 0,
+        sold: normalized.sold || 0,
+        restock_level: normalized.restockLevel ?? 10,
+        rating: normalized.rating ?? 4.8,
+        reviews: normalized.reviews || 0,
+        status: normalized.status || 'Active',
+        featured: !!normalized.featured,
+        is_new: !!normalized.isNew,
+        warranty: normalized.warranty || null,
+        description: normalized.description || null,
+        specs: normalized.specs || {},
+      }, { onConflict: 'id' });
+      if (productError) throw productError;
+
+      // Replace only this product's variants so renamed variant SKUs cannot leave stale rows.
+      const { error: clearVariantsError } = await supabase.from('product_variants').delete().eq('product_id', id);
+      if (clearVariantsError) throw clearVariantsError;
+      if (normalized.variants?.length) {
+        const variantRows = normalized.variants.map((variant) => ({
+          product_id: id,
+          color_name: variant.colorName,
+          hex: variant.hex,
+          sku: variant.sku,
+          image: variant.image || null,
+          stock: Number(variant.stock) || 0,
+          sold: Number(variant.sold) || 0,
+        }));
+        const { error: variantsError } = await supabase.from('product_variants').insert(variantRows);
+        if (variantsError) throw variantsError;
       }
     }
+
+    if (productData.id) {
+      setProducts((prev) => prev.map((p) => (p.id === id ? normalized : p)));
+    } else {
+      setProducts((prev) => [{ ...normalized, sold: 0, rating: 4.8, reviews: 0, isNew: true }, ...prev]);
+    }
+    if (currentUser) {
+      addAuditLog(
+        currentUser.name,
+        currentUser.role === 'super_admin' ? 'Admin' : 'Organization Admin',
+        normalized.organizationId,
+        `${productData.id ? 'Updated' : 'Added'} product ${normalized.name}`
+      );
+    }
+    return normalized;
   };
 
-  const deleteProduct = (productId) => {
+  const deleteProduct = async (productId) => {
     const target = products.find((p) => p.id === productId);
+    if (isSupabaseConfigured && supabase) {
+      const { error } = await supabase.from('products').delete().eq('id', productId);
+      if (error) throw error;
+    }
     setProducts((prev) => prev.filter((p) => p.id !== productId));
     if (target && currentUser) {
       addAuditLog(
         currentUser.name,
-        'Organization Admin',
+        currentUser.role === 'super_admin' ? 'Admin' : 'Organization Admin',
         target.organizationId,
         `Removed product ${target.name}`
       );
