@@ -217,6 +217,9 @@ export function ProductVisual({ organizationId, category = '', name = '', varian
   const hex = variant?.hex || '#22D3EE';
   const colorName = variant?.colorName || '';
   const catLower = category.toLowerCase();
+  const productImage = typeof variant?.image === 'string' && /^https?:\\/\\//i.test(variant.image)
+    ? variant.image
+    : null;
 
   const renderDeviceSVG = () => {
     // Tablet / iPad
@@ -303,14 +306,25 @@ export function ProductVisual({ organizationId, category = '', name = '', varian
 
       <AnimatePresence mode="wait">
         <motion.div
-          key={colorName || hex}
+          key={productImage || colorName || hex}
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 8 }}
           transition={{ duration: 0.22 }}
-          className="flex flex-col items-center justify-center"
+          className="flex flex-col items-center justify-center w-full h-full"
         >
-          {renderDeviceSVG()}
+          {productImage ? (
+            <img
+              src={productImage}
+              alt={name || category || 'Product photo'}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-contain drop-shadow-xl"
+              onError={(event) => {
+                event.currentTarget.style.display = 'none';
+              }}
+            />
+          ) : renderDeviceSVG()}
         </motion.div>
       </AnimatePresence>
 
