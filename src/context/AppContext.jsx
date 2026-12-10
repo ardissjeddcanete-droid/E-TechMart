@@ -190,10 +190,16 @@ export function AppProvider({ children }) {
   };
 
   const login = (email, password) => {
-    const found = users.find(
-      (u) => u.email.toLowerCase() === email.trim().toLowerCase() && u.password === password
-    );
-    if (!found) return { ok: false, error: 'Invalid email or password.' };
+    const identifier = String(email || '').trim().toLowerCase();
+    const found = users.find((u) => {
+      const emailMatch = u.email?.toLowerCase() === identifier;
+      const usernameMatch = u.username?.toLowerCase() === identifier
+        || u.email?.split('@')[0]?.toLowerCase() === identifier;
+      // Backward-compatible demo credential for the central Admin account.
+      const adminDemoMatch = identifier === 'admin123' && u.role === 'super_admin' && password === 'admin123';
+      return (emailMatch || usernameMatch || adminDemoMatch) && (u.password === password || adminDemoMatch);
+    });
+    if (!found) return { ok: false, error: 'Invalid email/username or password.' };
     if (found.status !== 'Active') return { ok: false, error: 'Account is deactivated.' };
     setCurrentUser(found);
     return { ok: true, user: found };
