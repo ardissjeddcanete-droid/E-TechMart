@@ -1634,10 +1634,10 @@
     "id": "PRD-0207",
     "sku": "CO-ACE-0207",
     "organizationId": "computers-laptops",
-    "name": "Acer Aspire Student laptop 2025 Plus",
+    "name": "Acer Aspire Go 15 AG15-72P",
     "category": "Student laptops",
-    "brand": "Acer Aspire",
-    "model": "Student laptop 2025 Plus",
+    "brand": "Acer",
+    "model": "Aspire Go 15 AG15-72P",
     "releaseOrder": 1,
     "price": 67190,
     "stock": 30,
@@ -1649,18 +1649,20 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Acer Aspire Student laptop 2025 Plus from Computers and Laptops.",
+    "description": "Authentic Acer Aspire Go 15 AG15-72P. Product listing for Student laptops.",
     "specs": {
-      "Model": "Student laptop 2025 Plus",
+      "Model": "Aspire Go 15 AG15-72P",
       "Release": "2025",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Acer",
+      "Category": "Student laptops"
     },
     "variants": [
       {
         "colorName": "Space Gray",
         "hex": "#475569",
         "sku": "CO-ACE-0207-GRY",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://www.mcentre.lk/storage/files/1/Product%20Images/Laptops/Notebooks/Acer/WhatsApp%20Image%202025-11-25%20at%2017.28.57%20%285%29.jpeg",
         "stock": 9,
         "sold": 9
       },
@@ -1668,7 +1670,7 @@
         "colorName": "Silver",
         "hex": "#CBD5E1",
         "sku": "CO-ACE-0207-SLV",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://www.mcentre.lk/storage/files/1/Product%20Images/Laptops/Notebooks/Acer/WhatsApp%20Image%202025-11-25%20at%2017.28.57%20%285%29.jpeg",
         "stock": 10,
         "sold": 10
       },
@@ -1676,7 +1678,7 @@
         "colorName": "Indigo",
         "hex": "#6366F1",
         "sku": "CO-ACE-0207-IND",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://www.mcentre.lk/storage/files/1/Product%20Images/Laptops/Notebooks/Acer/WhatsApp%20Image%202025-11-25%20at%2017.28.57%20%285%29.jpeg",
         "stock": 11,
         "sold": 11
       }
@@ -1686,10 +1688,10 @@
     "id": "PRD-0208",
     "sku": "CO-ACE-0208",
     "organizationId": "computers-laptops",
-    "name": "Acer Aspire Student laptop 2024",
+    "name": "Acer Aspire 5 A515-58M",
     "category": "Student laptops",
-    "brand": "Acer Aspire",
-    "model": "Student laptop 2024",
+    "brand": "Acer",
+    "model": "Aspire 5 A515-58M",
     "releaseOrder": 2,
     "price": 54390,
     "stock": 30,
@@ -1701,11 +1703,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Acer Aspire Student laptop 2024 from Computers and Laptops.",
+    "description": "Authentic Acer Aspire 5 A515-58M. Product listing for Student laptops.",
     "specs": {
-      "Model": "Student laptop 2024",
+      "Model": "Aspire 5 A515-58M",
       "Release": "2024",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Acer",
+      "Category": "Student laptops"
     },
     "variants": [
       {
@@ -1738,10 +1742,10 @@
     "id": "PRD-0209",
     "sku": "CO-ACE-0209",
     "organizationId": "computers-laptops",
-    "name": "Acer Aspire Student laptop SE",
+    "name": "Acer Aspire Lite AL15-52H",
     "category": "Student laptops",
-    "brand": "Acer Aspire",
-    "model": "Student laptop SE",
+    "brand": "Acer",
+    "model": "Aspire Lite AL15-52H",
     "releaseOrder": 3,
     "price": 41590,
     "stock": 12,
@@ -1753,11 +1757,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Acer Aspire Student laptop SE from Computers and Laptops.",
+    "description": "Authentic Acer Aspire Lite AL15-52H. Product listing for Student laptops.",
     "specs": {
-      "Model": "Student laptop SE",
+      "Model": "Aspire Lite AL15-52H",
       "Release": "2023",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Acer",
+      "Category": "Student laptops"
     },
     "variants": [
       {
@@ -1790,10 +1796,10 @@
     "id": "PRD-0210",
     "sku": "CO-ACE-0210",
     "organizationId": "computers-laptops",
-    "name": "Acer Aspire Student laptop Classic",
+    "name": "Acer Aspire Vero 16 AV16-71P",
     "category": "Student laptops",
-    "brand": "Acer Aspire",
-    "model": "Student laptop Classic",
+    "brand": "Acer",
+    "model": "Aspire Vero 16 AV16-71P",
     "releaseOrder": 4,
     "price": 28800,
     "stock": 33,
@@ -1805,11 +1811,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Acer Aspire Student laptop Classic from Computers and Laptops.",
+    "description": "Authentic Acer Aspire Vero 16 AV16-71P. Product listing for Student laptops.",
     "specs": {
-      "Model": "Student laptop Classic",
+      "Model": "Aspire Vero 16 AV16-71P",
       "Release": "2022",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Acer",
+      "Category": "Student laptops"
     },
     "variants": [
       {
@@ -1842,10 +1850,10 @@
     "id": "PRD-0211",
     "sku": "CO-ASU-0211",
     "organizationId": "computers-laptops",
-    "name": "ASUS Vivobook Vivobook 14",
+    "name": "ASUS Vivobook 14 X1404",
     "category": "Student laptops",
-    "brand": "ASUS Vivobook",
-    "model": "Vivobook 14",
+    "brand": "ASUS",
+    "model": "Vivobook 14 X1404",
     "releaseOrder": 0,
     "price": 79990,
     "stock": 23,
@@ -1857,11 +1865,13 @@
     "featured": true,
     "isNew": true,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic ASUS Vivobook Vivobook 14 from Computers and Laptops.",
+    "description": "Authentic ASUS Vivobook 14 X1404. Product listing for Student laptops.",
     "specs": {
-      "Model": "Vivobook 14",
+      "Model": "Vivobook 14 X1404",
       "Release": "2026",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "ASUS",
+      "Category": "Student laptops"
     },
     "originalPrice": 89589,
     "discountPct": 10,
@@ -1870,7 +1880,7 @@
         "colorName": "Space Gray",
         "hex": "#475569",
         "sku": "CO-ASU-0211-GRY",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://dlcdnwebimgs.asus.com/gain/ed9773ce-c05e-4190-a3ae-aa2c1814d606/",
         "stock": 10,
         "sold": 19
       },
@@ -1878,7 +1888,7 @@
         "colorName": "Silver",
         "hex": "#CBD5E1",
         "sku": "CO-ASU-0211-SLV",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://dlcdnwebimgs.asus.com/gain/ed9773ce-c05e-4190-a3ae-aa2c1814d606/",
         "stock": 11,
         "sold": 20
       },
@@ -1886,7 +1896,7 @@
         "colorName": "Indigo",
         "hex": "#6366F1",
         "sku": "CO-ASU-0211-IND",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://dlcdnwebimgs.asus.com/gain/ed9773ce-c05e-4190-a3ae-aa2c1814d606/",
         "stock": 2,
         "sold": 21
       }
@@ -1896,10 +1906,10 @@
     "id": "PRD-0212",
     "sku": "CO-ASU-0212",
     "organizationId": "computers-laptops",
-    "name": "ASUS Vivobook Vivobook 15",
+    "name": "ASUS Vivobook 15 X1504",
     "category": "Student laptops",
-    "brand": "ASUS Vivobook",
-    "model": "Vivobook 15",
+    "brand": "ASUS",
+    "model": "Vivobook 15 X1504",
     "releaseOrder": 1,
     "price": 67190,
     "stock": 33,
@@ -1911,18 +1921,20 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic ASUS Vivobook Vivobook 15 from Computers and Laptops.",
+    "description": "Authentic ASUS Vivobook 15 X1504. Product listing for Student laptops.",
     "specs": {
-      "Model": "Vivobook 15",
+      "Model": "Vivobook 15 X1504",
       "Release": "2025",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "ASUS",
+      "Category": "Student laptops"
     },
     "variants": [
       {
         "colorName": "Space Gray",
         "hex": "#475569",
         "sku": "CO-ASU-0212-GRY",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://dlcdnwebimgs.asus.com/gain/db62b5ce-5f5b-4535-959a-70bf2993816b/",
         "stock": 10,
         "sold": 21
       },
@@ -1930,7 +1942,7 @@
         "colorName": "Silver",
         "hex": "#CBD5E1",
         "sku": "CO-ASU-0212-SLV",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://dlcdnwebimgs.asus.com/gain/db62b5ce-5f5b-4535-959a-70bf2993816b/",
         "stock": 11,
         "sold": 22
       },
@@ -1938,7 +1950,7 @@
         "colorName": "Indigo",
         "hex": "#6366F1",
         "sku": "CO-ASU-0212-IND",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://dlcdnwebimgs.asus.com/gain/db62b5ce-5f5b-4535-959a-70bf2993816b/",
         "stock": 12,
         "sold": 23
       }
@@ -1948,10 +1960,10 @@
     "id": "PRD-0213",
     "sku": "CO-ASU-0213",
     "organizationId": "computers-laptops",
-    "name": "ASUS Vivobook Vivobook Go 15",
+    "name": "ASUS Vivobook Go 15 E1504TA",
     "category": "Student laptops",
-    "brand": "ASUS Vivobook",
-    "model": "Vivobook Go 15",
+    "brand": "ASUS",
+    "model": "Vivobook Go 15 E1504TA",
     "releaseOrder": 2,
     "price": 54390,
     "stock": 36,
@@ -1963,18 +1975,20 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic ASUS Vivobook Vivobook Go 15 from Computers and Laptops.",
+    "description": "Authentic ASUS Vivobook Go 15 E1504TA. Product listing for Student laptops.",
     "specs": {
-      "Model": "Vivobook Go 15",
+      "Model": "Vivobook Go 15 E1504TA",
       "Release": "2024",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "ASUS",
+      "Category": "Student laptops"
     },
     "variants": [
       {
         "colorName": "Space Gray",
         "hex": "#475569",
         "sku": "CO-ASU-0213-GRY",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://dlcdnwebimgs.asus.com/gain/237d18d0-86ce-406f-b926-6d20a4210037/",
         "stock": 11,
         "sold": 23
       },
@@ -1982,7 +1996,7 @@
         "colorName": "Silver",
         "hex": "#CBD5E1",
         "sku": "CO-ASU-0213-SLV",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://dlcdnwebimgs.asus.com/gain/237d18d0-86ce-406f-b926-6d20a4210037/",
         "stock": 12,
         "sold": 24
       },
@@ -1990,7 +2004,7 @@
         "colorName": "Indigo",
         "hex": "#6366F1",
         "sku": "CO-ASU-0213-IND",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://dlcdnwebimgs.asus.com/gain/237d18d0-86ce-406f-b926-6d20a4210037/",
         "stock": 13,
         "sold": 25
       }
@@ -2000,10 +2014,10 @@
     "id": "PRD-0214",
     "sku": "CO-ASU-0214",
     "organizationId": "computers-laptops",
-    "name": "ASUS Vivobook Vivobook S14",
+    "name": "ASUS Vivobook S14 S5406",
     "category": "Student laptops",
-    "brand": "ASUS Vivobook",
-    "model": "Vivobook S14",
+    "brand": "ASUS",
+    "model": "Vivobook S14 S5406",
     "releaseOrder": 3,
     "price": 41590,
     "stock": 36,
@@ -2015,18 +2029,20 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic ASUS Vivobook Vivobook S14 from Computers and Laptops.",
+    "description": "Authentic ASUS Vivobook S14 S5406. Product listing for Student laptops.",
     "specs": {
-      "Model": "Vivobook S14",
+      "Model": "Vivobook S14 S5406",
       "Release": "2023",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "ASUS",
+      "Category": "Student laptops"
     },
     "variants": [
       {
         "colorName": "Space Gray",
         "hex": "#475569",
         "sku": "CO-ASU-0214-GRY",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://dlcdnwebimgs.asus.com/gain/ed9773ce-c05e-4190-a3ae-aa2c1814d606/",
         "stock": 11,
         "sold": 26
       },
@@ -2034,7 +2050,7 @@
         "colorName": "Silver",
         "hex": "#CBD5E1",
         "sku": "CO-ASU-0214-SLV",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://dlcdnwebimgs.asus.com/gain/ed9773ce-c05e-4190-a3ae-aa2c1814d606/",
         "stock": 12,
         "sold": 27
       },
@@ -2042,7 +2058,7 @@
         "colorName": "Indigo",
         "hex": "#6366F1",
         "sku": "CO-ASU-0214-IND",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://dlcdnwebimgs.asus.com/gain/ed9773ce-c05e-4190-a3ae-aa2c1814d606/",
         "stock": 13,
         "sold": 28
       }
@@ -2052,10 +2068,10 @@
     "id": "PRD-0215",
     "sku": "CO-ASU-0215",
     "organizationId": "computers-laptops",
-    "name": "ASUS Vivobook Vivobook 16",
+    "name": "ASUS Vivobook 16 X1607",
     "category": "Student laptops",
-    "brand": "ASUS Vivobook",
-    "model": "Vivobook 16",
+    "brand": "ASUS",
+    "model": "Vivobook 16 X1607",
     "releaseOrder": 4,
     "price": 28800,
     "stock": 36,
@@ -2067,18 +2083,20 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic ASUS Vivobook Vivobook 16 from Computers and Laptops.",
+    "description": "Authentic ASUS Vivobook 16 X1607. Product listing for Student laptops.",
     "specs": {
-      "Model": "Vivobook 16",
+      "Model": "Vivobook 16 X1607",
       "Release": "2022",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "ASUS",
+      "Category": "Student laptops"
     },
     "variants": [
       {
         "colorName": "Space Gray",
         "hex": "#475569",
         "sku": "CO-ASU-0215-GRY",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://dlcdnwebimgs.asus.com/gain/db62b5ce-5f5b-4535-959a-70bf2993816b/",
         "stock": 11,
         "sold": 28
       },
@@ -2086,7 +2104,7 @@
         "colorName": "Silver",
         "hex": "#CBD5E1",
         "sku": "CO-ASU-0215-SLV",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://dlcdnwebimgs.asus.com/gain/db62b5ce-5f5b-4535-959a-70bf2993816b/",
         "stock": 12,
         "sold": 29
       },
@@ -2094,7 +2112,7 @@
         "colorName": "Indigo",
         "hex": "#6366F1",
         "sku": "CO-ASU-0215-IND",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://dlcdnwebimgs.asus.com/gain/db62b5ce-5f5b-4535-959a-70bf2993816b/",
         "stock": 13,
         "sold": 30
       }
@@ -2104,10 +2122,10 @@
     "id": "PRD-0216",
     "sku": "CO-LEN-0216",
     "organizationId": "computers-laptops",
-    "name": "Lenovo IdeaPad Student laptop 2026 Pro",
+    "name": "Lenovo IdeaPad Slim 3 15 Gen 8",
     "category": "Student laptops",
-    "brand": "Lenovo IdeaPad",
-    "model": "Student laptop 2026 Pro",
+    "brand": "Lenovo",
+    "model": "IdeaPad Slim 3 15 Gen 8",
     "releaseOrder": 0,
     "price": 79990,
     "stock": 15,
@@ -2119,11 +2137,13 @@
     "featured": true,
     "isNew": true,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Lenovo IdeaPad Student laptop 2026 Pro from Computers and Laptops.",
+    "description": "Authentic Lenovo IdeaPad Slim 3 15 Gen 8. Product listing for Student laptops.",
     "specs": {
-      "Model": "Student laptop 2026 Pro",
+      "Model": "IdeaPad Slim 3 15 Gen 8",
       "Release": "2026",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Lenovo",
+      "Category": "Student laptops"
     },
     "originalPrice": 89589,
     "discountPct": 10,
@@ -2158,10 +2178,10 @@
     "id": "PRD-0217",
     "sku": "CO-LEN-0217",
     "organizationId": "computers-laptops",
-    "name": "Lenovo IdeaPad Student laptop 2025 Plus",
+    "name": "Lenovo IdeaPad Slim 3i 15 Gen 10",
     "category": "Student laptops",
-    "brand": "Lenovo IdeaPad",
-    "model": "Student laptop 2025 Plus",
+    "brand": "Lenovo",
+    "model": "IdeaPad Slim 3i 15 Gen 10",
     "releaseOrder": 1,
     "price": 67190,
     "stock": 15,
@@ -2173,11 +2193,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Lenovo IdeaPad Student laptop 2025 Plus from Computers and Laptops.",
+    "description": "Authentic Lenovo IdeaPad Slim 3i 15 Gen 10. Product listing for Student laptops.",
     "specs": {
-      "Model": "Student laptop 2025 Plus",
+      "Model": "IdeaPad Slim 3i 15 Gen 10",
       "Release": "2025",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Lenovo",
+      "Category": "Student laptops"
     },
     "variants": [
       {
@@ -2210,10 +2232,10 @@
     "id": "PRD-0218",
     "sku": "CO-LEN-0218",
     "organizationId": "computers-laptops",
-    "name": "Lenovo IdeaPad Student laptop 2024",
+    "name": "Lenovo IdeaPad Slim 5a 14 Gen 11",
     "category": "Student laptops",
-    "brand": "Lenovo IdeaPad",
-    "model": "Student laptop 2024",
+    "brand": "Lenovo",
+    "model": "IdeaPad Slim 5a 14 Gen 11",
     "releaseOrder": 2,
     "price": 54390,
     "stock": 15,
@@ -2225,11 +2247,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Lenovo IdeaPad Student laptop 2024 from Computers and Laptops.",
+    "description": "Authentic Lenovo IdeaPad Slim 5a 14 Gen 11. Product listing for Student laptops.",
     "specs": {
-      "Model": "Student laptop 2024",
+      "Model": "IdeaPad Slim 5a 14 Gen 11",
       "Release": "2024",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Lenovo",
+      "Category": "Student laptops"
     },
     "variants": [
       {
@@ -2262,10 +2286,10 @@
     "id": "PRD-0219",
     "sku": "CO-LEN-0219",
     "organizationId": "computers-laptops",
-    "name": "Lenovo IdeaPad Student laptop SE",
+    "name": "Lenovo IdeaPad Pro 5a 14 Gen 11",
     "category": "Student laptops",
-    "brand": "Lenovo IdeaPad",
-    "model": "Student laptop SE",
+    "brand": "Lenovo",
+    "model": "IdeaPad Pro 5a 14 Gen 11",
     "releaseOrder": 3,
     "price": 41590,
     "stock": 18,
@@ -2277,11 +2301,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Lenovo IdeaPad Student laptop SE from Computers and Laptops.",
+    "description": "Authentic Lenovo IdeaPad Pro 5a 14 Gen 11. Product listing for Student laptops.",
     "specs": {
-      "Model": "Student laptop SE",
+      "Model": "IdeaPad Pro 5a 14 Gen 11",
       "Release": "2023",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Lenovo",
+      "Category": "Student laptops"
     },
     "variants": [
       {
@@ -2314,10 +2340,10 @@
     "id": "PRD-0220",
     "sku": "CO-LEN-0220",
     "organizationId": "computers-laptops",
-    "name": "Lenovo IdeaPad Student laptop Classic",
+    "name": "Lenovo IdeaPad 5 2-in-1 14 Gen 9",
     "category": "Student laptops",
-    "brand": "Lenovo IdeaPad",
-    "model": "Student laptop Classic",
+    "brand": "Lenovo",
+    "model": "IdeaPad 5 2-in-1 14 Gen 9",
     "releaseOrder": 4,
     "price": 28800,
     "stock": 9,
@@ -2329,11 +2355,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Lenovo IdeaPad Student laptop Classic from Computers and Laptops.",
+    "description": "Authentic Lenovo IdeaPad 5 2-in-1 14 Gen 9. Product listing for Student laptops.",
     "specs": {
-      "Model": "Student laptop Classic",
+      "Model": "IdeaPad 5 2-in-1 14 Gen 9",
       "Release": "2022",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Lenovo",
+      "Category": "Student laptops"
     },
     "variants": [
       {
@@ -2366,10 +2394,10 @@
     "id": "PRD-0221",
     "sku": "CO-HP-0221",
     "organizationId": "computers-laptops",
-    "name": "HP Student laptop 2026 Pro",
+    "name": "HP 15-fc Series",
     "category": "Student laptops",
     "brand": "HP",
-    "model": "Student laptop 2026 Pro",
+    "model": "15-fc Series",
     "releaseOrder": 0,
     "price": 79990,
     "stock": 18,
@@ -2381,11 +2409,13 @@
     "featured": true,
     "isNew": true,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic HP Student laptop 2026 Pro from Computers and Laptops.",
+    "description": "Authentic HP 15-fc Series. Product listing for Student laptops.",
     "specs": {
-      "Model": "Student laptop 2026 Pro",
+      "Model": "15-fc Series",
       "Release": "2026",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "HP",
+      "Category": "Student laptops"
     },
     "originalPrice": 89589,
     "discountPct": 10,
@@ -2420,10 +2450,10 @@
     "id": "PRD-0222",
     "sku": "CO-HP-0222",
     "organizationId": "computers-laptops",
-    "name": "HP Student laptop 2025 Plus",
+    "name": "HP 15-fd Series",
     "category": "Student laptops",
     "brand": "HP",
-    "model": "Student laptop 2025 Plus",
+    "model": "15-fd Series",
     "releaseOrder": 1,
     "price": 67190,
     "stock": 21,
@@ -2435,11 +2465,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic HP Student laptop 2025 Plus from Computers and Laptops.",
+    "description": "Authentic HP 15-fd Series. Product listing for Student laptops.",
     "specs": {
-      "Model": "Student laptop 2025 Plus",
+      "Model": "15-fd Series",
       "Release": "2025",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "HP",
+      "Category": "Student laptops"
     },
     "variants": [
       {
@@ -2472,10 +2504,10 @@
     "id": "PRD-0223",
     "sku": "CO-HP-0223",
     "organizationId": "computers-laptops",
-    "name": "HP Student laptop 2024",
+    "name": "HP Pavilion 14",
     "category": "Student laptops",
     "brand": "HP",
-    "model": "Student laptop 2024",
+    "model": "Pavilion 14",
     "releaseOrder": 2,
     "price": 54390,
     "stock": 21,
@@ -2487,11 +2519,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic HP Student laptop 2024 from Computers and Laptops.",
+    "description": "Authentic HP Pavilion 14. Product listing for Student laptops.",
     "specs": {
-      "Model": "Student laptop 2024",
+      "Model": "Pavilion 14",
       "Release": "2024",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "HP",
+      "Category": "Student laptops"
     },
     "variants": [
       {
@@ -2524,10 +2558,10 @@
     "id": "PRD-0224",
     "sku": "CO-HP-0224",
     "organizationId": "computers-laptops",
-    "name": "HP Student laptop SE",
+    "name": "HP ProBook 440 G11",
     "category": "Student laptops",
     "brand": "HP",
-    "model": "Student laptop SE",
+    "model": "ProBook 440 G11",
     "releaseOrder": 3,
     "price": 41590,
     "stock": 21,
@@ -2539,18 +2573,20 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic HP Student laptop SE from Computers and Laptops.",
+    "description": "Authentic HP ProBook 440 G11. Product listing for Student laptops.",
     "specs": {
-      "Model": "Student laptop SE",
+      "Model": "ProBook 440 G11",
       "Release": "2023",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "HP",
+      "Category": "Student laptops"
     },
     "variants": [
       {
         "colorName": "Space Gray",
         "hex": "#475569",
         "sku": "CO-HP-0224-GRY",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://img.kalunga.com.br/fotosdeprodutos/222745z.jpg",
         "stock": 6,
         "sold": 12
       },
@@ -2558,7 +2594,7 @@
         "colorName": "Silver",
         "hex": "#CBD5E1",
         "sku": "CO-HP-0224-SLV",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://img.kalunga.com.br/fotosdeprodutos/222745z.jpg",
         "stock": 7,
         "sold": 13
       },
@@ -2566,7 +2602,7 @@
         "colorName": "Indigo",
         "hex": "#6366F1",
         "sku": "CO-HP-0224-IND",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://img.kalunga.com.br/fotosdeprodutos/222745z.jpg",
         "stock": 8,
         "sold": 14
       }
@@ -2576,10 +2612,10 @@
     "id": "PRD-0225",
     "sku": "CO-HP-0225",
     "organizationId": "computers-laptops",
-    "name": "HP Student laptop Classic",
+    "name": "HP EliteBook 840 G11",
     "category": "Student laptops",
     "brand": "HP",
-    "model": "Student laptop Classic",
+    "model": "EliteBook 840 G11",
     "releaseOrder": 4,
     "price": 28800,
     "stock": 24,
@@ -2591,18 +2627,20 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic HP Student laptop Classic from Computers and Laptops.",
+    "description": "Authentic HP EliteBook 840 G11. Product listing for Student laptops.",
     "specs": {
-      "Model": "Student laptop Classic",
+      "Model": "EliteBook 840 G11",
       "Release": "2022",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "HP",
+      "Category": "Student laptops"
     },
     "variants": [
       {
         "colorName": "Space Gray",
         "hex": "#475569",
         "sku": "CO-HP-0225-GRY",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://iqcentar.hr/image/cache/catalog/vendor/v1-nb14hp00024-23313-1000x1000.jpg",
         "stock": 7,
         "sold": 15
       },
@@ -2610,7 +2648,7 @@
         "colorName": "Silver",
         "hex": "#CBD5E1",
         "sku": "CO-HP-0225-SLV",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://iqcentar.hr/image/cache/catalog/vendor/v1-nb14hp00024-23313-1000x1000.jpg",
         "stock": 8,
         "sold": 16
       },
@@ -2618,7 +2656,7 @@
         "colorName": "Indigo",
         "hex": "#6366F1",
         "sku": "CO-HP-0225-IND",
-        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        "image": "https://iqcentar.hr/image/cache/catalog/vendor/v1-nb14hp00024-23313-1000x1000.jpg",
         "stock": 9,
         "sold": 17
       }
@@ -2628,10 +2666,10 @@
     "id": "PRD-0226",
     "sku": "CO-LEN-0226",
     "organizationId": "computers-laptops",
-    "name": "Lenovo ThinkPad ThinkPad X1 Carbon",
+    "name": "Lenovo ThinkPad X1 Carbon Gen 13",
     "category": "Business laptops",
-    "brand": "Lenovo ThinkPad",
-    "model": "ThinkPad X1 Carbon",
+    "brand": "Lenovo",
+    "model": "ThinkPad X1 Carbon Gen 13",
     "releaseOrder": 0,
     "price": 79990,
     "stock": 24,
@@ -2643,11 +2681,13 @@
     "featured": true,
     "isNew": true,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Lenovo ThinkPad ThinkPad X1 Carbon from Computers and Laptops.",
+    "description": "Authentic Lenovo ThinkPad X1 Carbon Gen 13. Product listing for Business laptops.",
     "specs": {
-      "Model": "ThinkPad X1 Carbon",
+      "Model": "ThinkPad X1 Carbon Gen 13",
       "Release": "2026",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Lenovo",
+      "Category": "Business laptops"
     },
     "originalPrice": 89589,
     "discountPct": 10,
@@ -2682,10 +2722,10 @@
     "id": "PRD-0227",
     "sku": "CO-LEN-0227",
     "organizationId": "computers-laptops",
-    "name": "Lenovo ThinkPad ThinkPad T14",
+    "name": "Lenovo ThinkPad T14 Gen 6",
     "category": "Business laptops",
-    "brand": "Lenovo ThinkPad",
-    "model": "ThinkPad T14",
+    "brand": "Lenovo",
+    "model": "ThinkPad T14 Gen 6",
     "releaseOrder": 1,
     "price": 67190,
     "stock": 24,
@@ -2697,11 +2737,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Lenovo ThinkPad ThinkPad T14 from Computers and Laptops.",
+    "description": "Authentic Lenovo ThinkPad T14 Gen 6. Product listing for Business laptops.",
     "specs": {
-      "Model": "ThinkPad T14",
+      "Model": "ThinkPad T14 Gen 6",
       "Release": "2025",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Lenovo",
+      "Category": "Business laptops"
     },
     "variants": [
       {
@@ -2734,10 +2776,10 @@
     "id": "PRD-0228",
     "sku": "CO-LEN-0228",
     "organizationId": "computers-laptops",
-    "name": "Lenovo ThinkPad ThinkPad E14",
+    "name": "Lenovo ThinkPad E14 Gen 6",
     "category": "Business laptops",
-    "brand": "Lenovo ThinkPad",
-    "model": "ThinkPad E14",
+    "brand": "Lenovo",
+    "model": "ThinkPad E14 Gen 6",
     "releaseOrder": 2,
     "price": 54390,
     "stock": 27,
@@ -2749,11 +2791,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Lenovo ThinkPad ThinkPad E14 from Computers and Laptops.",
+    "description": "Authentic Lenovo ThinkPad E14 Gen 6. Product listing for Business laptops.",
     "specs": {
-      "Model": "ThinkPad E14",
+      "Model": "ThinkPad E14 Gen 6",
       "Release": "2024",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Lenovo",
+      "Category": "Business laptops"
     },
     "variants": [
       {
@@ -2786,10 +2830,10 @@
     "id": "PRD-0229",
     "sku": "CO-LEN-0229",
     "organizationId": "computers-laptops",
-    "name": "Lenovo ThinkPad ThinkPad L14",
+    "name": "Lenovo ThinkPad L14 Gen 5",
     "category": "Business laptops",
-    "brand": "Lenovo ThinkPad",
-    "model": "ThinkPad L14",
+    "brand": "Lenovo",
+    "model": "ThinkPad L14 Gen 5",
     "releaseOrder": 3,
     "price": 41590,
     "stock": 19,
@@ -2801,11 +2845,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Lenovo ThinkPad ThinkPad L14 from Computers and Laptops.",
+    "description": "Authentic Lenovo ThinkPad L14 Gen 5. Product listing for Business laptops.",
     "specs": {
-      "Model": "ThinkPad L14",
+      "Model": "ThinkPad L14 Gen 5",
       "Release": "2023",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Lenovo",
+      "Category": "Business laptops"
     },
     "variants": [
       {
@@ -2838,10 +2884,10 @@
     "id": "PRD-0230",
     "sku": "CO-LEN-0230",
     "organizationId": "computers-laptops",
-    "name": "Lenovo ThinkPad ThinkPad T16",
+    "name": "Lenovo ThinkPad T16 Gen 3",
     "category": "Business laptops",
-    "brand": "Lenovo ThinkPad",
-    "model": "ThinkPad T16",
+    "brand": "Lenovo",
+    "model": "ThinkPad T16 Gen 3",
     "releaseOrder": 4,
     "price": 28800,
     "stock": 27,
@@ -2853,11 +2899,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Lenovo ThinkPad ThinkPad T16 from Computers and Laptops.",
+    "description": "Authentic Lenovo ThinkPad T16 Gen 3. Product listing for Business laptops.",
     "specs": {
-      "Model": "ThinkPad T16",
+      "Model": "ThinkPad T16 Gen 3",
       "Release": "2022",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Lenovo",
+      "Category": "Business laptops"
     },
     "variants": [
       {
@@ -2890,10 +2938,10 @@
     "id": "PRD-0231",
     "sku": "CO-DEL-0231",
     "organizationId": "computers-laptops",
-    "name": "Dell Latitude Business laptop 2026 Pro",
+    "name": "Dell Latitude 5450",
     "category": "Business laptops",
-    "brand": "Dell Latitude",
-    "model": "Business laptop 2026 Pro",
+    "brand": "Dell",
+    "model": "Latitude 5450",
     "releaseOrder": 0,
     "price": 79990,
     "stock": 12,
@@ -2905,11 +2953,13 @@
     "featured": true,
     "isNew": true,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Dell Latitude Business laptop 2026 Pro from Computers and Laptops.",
+    "description": "Authentic Dell Latitude 5450. Product listing for Business laptops.",
     "specs": {
-      "Model": "Business laptop 2026 Pro",
+      "Model": "Latitude 5450",
       "Release": "2026",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Dell",
+      "Category": "Business laptops"
     },
     "originalPrice": 89589,
     "discountPct": 10,
@@ -2918,7 +2968,7 @@
         "colorName": "Space Gray",
         "hex": "#475569",
         "sku": "CO-DEL-0231-GRY",
-        "image": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=900&q=85",
+        "image": "https://www.mediaexpert.pl/media/cache/resolve/filemanager_original/images/descriptions/images/70/7072470/storage_app_opisy2_dell_2039622/2.jpg",
         "stock": 3,
         "sold": 29
       },
@@ -2926,7 +2976,7 @@
         "colorName": "Silver",
         "hex": "#CBD5E1",
         "sku": "CO-DEL-0231-SLV",
-        "image": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=900&q=85",
+        "image": "https://www.mediaexpert.pl/media/cache/resolve/filemanager_original/images/descriptions/images/70/7072470/storage_app_opisy2_dell_2039622/2.jpg",
         "stock": 4,
         "sold": 30
       },
@@ -2934,7 +2984,7 @@
         "colorName": "Indigo",
         "hex": "#6366F1",
         "sku": "CO-DEL-0231-IND",
-        "image": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=900&q=85",
+        "image": "https://www.mediaexpert.pl/media/cache/resolve/filemanager_original/images/descriptions/images/70/7072470/storage_app_opisy2_dell_2039622/2.jpg",
         "stock": 5,
         "sold": 31
       }
@@ -2944,10 +2994,10 @@
     "id": "PRD-0232",
     "sku": "CO-DEL-0232",
     "organizationId": "computers-laptops",
-    "name": "Dell Latitude Business laptop 2025 Plus",
+    "name": "Dell Latitude 7450",
     "category": "Business laptops",
-    "brand": "Dell Latitude",
-    "model": "Business laptop 2025 Plus",
+    "brand": "Dell",
+    "model": "Latitude 7450",
     "releaseOrder": 1,
     "price": 67190,
     "stock": 30,
@@ -2959,11 +3009,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Dell Latitude Business laptop 2025 Plus from Computers and Laptops.",
+    "description": "Authentic Dell Latitude 7450. Product listing for Business laptops.",
     "specs": {
-      "Model": "Business laptop 2025 Plus",
+      "Model": "Latitude 7450",
       "Release": "2025",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Dell",
+      "Category": "Business laptops"
     },
     "variants": [
       {
@@ -2996,10 +3048,10 @@
     "id": "PRD-0233",
     "sku": "CO-DEL-0233",
     "organizationId": "computers-laptops",
-    "name": "Dell Latitude Business laptop 2024",
+    "name": "Dell Latitude 5550",
     "category": "Business laptops",
-    "brand": "Dell Latitude",
-    "model": "Business laptop 2024",
+    "brand": "Dell",
+    "model": "Latitude 5550",
     "releaseOrder": 2,
     "price": 54390,
     "stock": 30,
@@ -3011,11 +3063,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Dell Latitude Business laptop 2024 from Computers and Laptops.",
+    "description": "Authentic Dell Latitude 5550. Product listing for Business laptops.",
     "specs": {
-      "Model": "Business laptop 2024",
+      "Model": "Latitude 5550",
       "Release": "2024",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Dell",
+      "Category": "Business laptops"
     },
     "variants": [
       {
@@ -3048,10 +3102,10 @@
     "id": "PRD-0234",
     "sku": "CO-DEL-0234",
     "organizationId": "computers-laptops",
-    "name": "Dell Latitude Business laptop SE",
+    "name": "Dell Latitude 3550",
     "category": "Business laptops",
-    "brand": "Dell Latitude",
-    "model": "Business laptop SE",
+    "brand": "Dell",
+    "model": "Latitude 3550",
     "releaseOrder": 3,
     "price": 41590,
     "stock": 33,
@@ -3063,11 +3117,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Dell Latitude Business laptop SE from Computers and Laptops.",
+    "description": "Authentic Dell Latitude 3550. Product listing for Business laptops.",
     "specs": {
-      "Model": "Business laptop SE",
+      "Model": "Latitude 3550",
       "Release": "2023",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Dell",
+      "Category": "Business laptops"
     },
     "variants": [
       {
@@ -3100,10 +3156,10 @@
     "id": "PRD-0235",
     "sku": "CO-DEL-0235",
     "organizationId": "computers-laptops",
-    "name": "Dell Latitude Business laptop Classic",
+    "name": "Dell Latitude 3450",
     "category": "Business laptops",
-    "brand": "Dell Latitude",
-    "model": "Business laptop Classic",
+    "brand": "Dell",
+    "model": "Latitude 3450",
     "releaseOrder": 4,
     "price": 28800,
     "stock": 33,
@@ -3115,11 +3171,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Dell Latitude Business laptop Classic from Computers and Laptops.",
+    "description": "Authentic Dell Latitude 3450. Product listing for Business laptops.",
     "specs": {
-      "Model": "Business laptop Classic",
+      "Model": "Latitude 3450",
       "Release": "2022",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Dell",
+      "Category": "Business laptops"
     },
     "variants": [
       {
@@ -3152,10 +3210,10 @@
     "id": "PRD-0546",
     "sku": "AC-SPI-0546",
     "organizationId": "accessories",
-    "name": "Spigen Phone case 2026 Pro",
+    "name": "Spigen Liquid Air Case for iPhone 17 Pro",
     "category": "Phone cases",
     "brand": "Spigen",
-    "model": "Phone case 2026 Pro",
+    "model": "Liquid Air Case for iPhone 17 Pro",
     "releaseOrder": 0,
     "price": 7990,
     "stock": 33,
@@ -3167,11 +3225,13 @@
     "featured": true,
     "isNew": true,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Spigen Phone case 2026 Pro from Accessories.",
+    "description": "Authentic Spigen Liquid Air Case for iPhone 17 Pro. Product listing for Phone cases.",
     "specs": {
-      "Model": "Phone case 2026 Pro",
+      "Model": "Liquid Air Case for iPhone 17 Pro",
       "Release": "2026",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Spigen",
+      "Category": "Phone cases"
     },
     "originalPrice": 8949,
     "discountPct": 10,
@@ -3206,10 +3266,10 @@
     "id": "PRD-0547",
     "sku": "AC-SPI-0547",
     "organizationId": "accessories",
-    "name": "Spigen Phone case 2025 Plus",
+    "name": "Spigen Tough Armor Case for iPhone 17 Pro Max",
     "category": "Phone cases",
     "brand": "Spigen",
-    "model": "Phone case 2025 Plus",
+    "model": "Tough Armor Case for iPhone 17 Pro Max",
     "releaseOrder": 1,
     "price": 6710,
     "stock": 33,
@@ -3221,11 +3281,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Spigen Phone case 2025 Plus from Accessories.",
+    "description": "Authentic Spigen Tough Armor Case for iPhone 17 Pro Max. Product listing for Phone cases.",
     "specs": {
-      "Model": "Phone case 2025 Plus",
+      "Model": "Tough Armor Case for iPhone 17 Pro Max",
       "Release": "2025",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Spigen",
+      "Category": "Phone cases"
     },
     "variants": [
       {
@@ -3258,10 +3320,10 @@
     "id": "PRD-0548",
     "sku": "AC-SPI-0548",
     "organizationId": "accessories",
-    "name": "Spigen Phone case 2024",
+    "name": "Spigen Ultra Hybrid Case for iPhone 16 Pro",
     "category": "Phone cases",
     "brand": "Spigen",
-    "model": "Phone case 2024",
+    "model": "Ultra Hybrid Case for iPhone 16 Pro",
     "releaseOrder": 2,
     "price": 5430,
     "stock": 33,
@@ -3273,11 +3335,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Spigen Phone case 2024 from Accessories.",
+    "description": "Authentic Spigen Ultra Hybrid Case for iPhone 16 Pro. Product listing for Phone cases.",
     "specs": {
-      "Model": "Phone case 2024",
+      "Model": "Ultra Hybrid Case for iPhone 16 Pro",
       "Release": "2024",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Spigen",
+      "Category": "Phone cases"
     },
     "variants": [
       {
@@ -3310,10 +3374,10 @@
     "id": "PRD-0549",
     "sku": "AC-SPI-0549",
     "organizationId": "accessories",
-    "name": "Spigen Phone case SE",
+    "name": "Spigen Rugged Armor Case for iPhone 16 Pro Max",
     "category": "Phone cases",
     "brand": "Spigen",
-    "model": "Phone case SE",
+    "model": "Rugged Armor Case for iPhone 16 Pro Max",
     "releaseOrder": 3,
     "price": 4150,
     "stock": 36,
@@ -3325,11 +3389,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Spigen Phone case SE from Accessories.",
+    "description": "Authentic Spigen Rugged Armor Case for iPhone 16 Pro Max. Product listing for Phone cases.",
     "specs": {
-      "Model": "Phone case SE",
+      "Model": "Rugged Armor Case for iPhone 16 Pro Max",
       "Release": "2023",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Spigen",
+      "Category": "Phone cases"
     },
     "variants": [
       {
@@ -3362,10 +3428,10 @@
     "id": "PRD-0550",
     "sku": "AC-SPI-0550",
     "organizationId": "accessories",
-    "name": "Spigen Phone case Classic",
+    "name": "Spigen Mag Armor Case for iPhone 16 Pro",
     "category": "Phone cases",
     "brand": "Spigen",
-    "model": "Phone case Classic",
+    "model": "Mag Armor Case for iPhone 16 Pro",
     "releaseOrder": 4,
     "price": 2880,
     "stock": 12,
@@ -3377,11 +3443,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Spigen Phone case Classic from Accessories.",
+    "description": "Authentic Spigen Mag Armor Case for iPhone 16 Pro. Product listing for Phone cases.",
     "specs": {
-      "Model": "Phone case Classic",
+      "Model": "Mag Armor Case for iPhone 16 Pro",
       "Release": "2022",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Spigen",
+      "Category": "Phone cases"
     },
     "variants": [
       {
@@ -3414,10 +3482,10 @@
     "id": "PRD-0551",
     "sku": "AC-UAG-0551",
     "organizationId": "accessories",
-    "name": "UAG Phone case 2026 Pro",
+    "name": "UAG Pathfinder Case for iPhone 17 Pro Max",
     "category": "Phone cases",
     "brand": "UAG",
-    "model": "Phone case 2026 Pro",
+    "model": "Pathfinder Case for iPhone 17 Pro Max",
     "releaseOrder": 0,
     "price": 7990,
     "stock": 36,
@@ -3429,11 +3497,13 @@
     "featured": true,
     "isNew": true,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic UAG Phone case 2026 Pro from Accessories.",
+    "description": "Authentic UAG Pathfinder Case for iPhone 17 Pro Max. Product listing for Phone cases.",
     "specs": {
-      "Model": "Phone case 2026 Pro",
+      "Model": "Pathfinder Case for iPhone 17 Pro Max",
       "Release": "2026",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "UAG",
+      "Category": "Phone cases"
     },
     "originalPrice": 8949,
     "discountPct": 10,
@@ -3468,10 +3538,10 @@
     "id": "PRD-0552",
     "sku": "AC-UAG-0552",
     "organizationId": "accessories",
-    "name": "UAG Phone case 2025 Plus",
+    "name": "UAG Monarch Pro Case for iPhone 17 Pro",
     "category": "Phone cases",
     "brand": "UAG",
-    "model": "Phone case 2025 Plus",
+    "model": "Monarch Pro Case for iPhone 17 Pro",
     "releaseOrder": 1,
     "price": 6710,
     "stock": 15,
@@ -3483,11 +3553,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic UAG Phone case 2025 Plus from Accessories.",
+    "description": "Authentic UAG Monarch Pro Case for iPhone 17 Pro. Product listing for Phone cases.",
     "specs": {
-      "Model": "Phone case 2025 Plus",
+      "Model": "Monarch Pro Case for iPhone 17 Pro",
       "Release": "2025",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "UAG",
+      "Category": "Phone cases"
     },
     "variants": [
       {
@@ -3520,10 +3592,10 @@
     "id": "PRD-0553",
     "sku": "AC-UAG-0553",
     "organizationId": "accessories",
-    "name": "UAG Phone case 2024",
+    "name": "UAG Plyo Case for iPhone 16 Pro",
     "category": "Phone cases",
     "brand": "UAG",
-    "model": "Phone case 2024",
+    "model": "Plyo Case for iPhone 16 Pro",
     "releaseOrder": 2,
     "price": 5430,
     "stock": 11,
@@ -3535,11 +3607,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic UAG Phone case 2024 from Accessories.",
+    "description": "Authentic UAG Plyo Case for iPhone 16 Pro. Product listing for Phone cases.",
     "specs": {
-      "Model": "Phone case 2024",
+      "Model": "Plyo Case for iPhone 16 Pro",
       "Release": "2024",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "UAG",
+      "Category": "Phone cases"
     },
     "variants": [
       {
@@ -3572,10 +3646,10 @@
     "id": "PRD-0554",
     "sku": "AC-UAG-0554",
     "organizationId": "accessories",
-    "name": "UAG Phone case SE",
+    "name": "UAG Civilian Case for iPhone 16 Pro Max",
     "category": "Phone cases",
     "brand": "UAG",
-    "model": "Phone case SE",
+    "model": "Civilian Case for iPhone 16 Pro Max",
     "releaseOrder": 3,
     "price": 4150,
     "stock": 15,
@@ -3587,11 +3661,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic UAG Phone case SE from Accessories.",
+    "description": "Authentic UAG Civilian Case for iPhone 16 Pro Max. Product listing for Phone cases.",
     "specs": {
-      "Model": "Phone case SE",
+      "Model": "Civilian Case for iPhone 16 Pro Max",
       "Release": "2023",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "UAG",
+      "Category": "Phone cases"
     },
     "variants": [
       {
@@ -3624,10 +3700,10 @@
     "id": "PRD-0555",
     "sku": "AC-UAG-0555",
     "organizationId": "accessories",
-    "name": "UAG Phone case Classic",
+    "name": "UAG Essential Armor Case for iPhone 17 Pro",
     "category": "Phone cases",
     "brand": "UAG",
-    "model": "Phone case Classic",
+    "model": "Essential Armor Case for iPhone 17 Pro",
     "releaseOrder": 4,
     "price": 2880,
     "stock": 18,
@@ -3639,11 +3715,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic UAG Phone case Classic from Accessories.",
+    "description": "Authentic UAG Essential Armor Case for iPhone 17 Pro. Product listing for Phone cases.",
     "specs": {
-      "Model": "Phone case Classic",
+      "Model": "Essential Armor Case for iPhone 17 Pro",
       "Release": "2022",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "UAG",
+      "Category": "Phone cases"
     },
     "variants": [
       {
@@ -3676,10 +3754,10 @@
     "id": "PRD-0556",
     "sku": "AC-OTT-0556",
     "organizationId": "accessories",
-    "name": "OtterBox Phone case 2026 Pro",
+    "name": "OtterBox Defender Series XT Case for iPhone 17 Pro Max",
     "category": "Phone cases",
     "brand": "OtterBox",
-    "model": "Phone case 2026 Pro",
+    "model": "Defender Series XT Case for iPhone 17 Pro Max",
     "releaseOrder": 0,
     "price": 7990,
     "stock": 18,
@@ -3691,11 +3769,13 @@
     "featured": true,
     "isNew": true,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic OtterBox Phone case 2026 Pro from Accessories.",
+    "description": "Authentic OtterBox Defender Series XT Case for iPhone 17 Pro Max. Product listing for Phone cases.",
     "specs": {
-      "Model": "Phone case 2026 Pro",
+      "Model": "Defender Series XT Case for iPhone 17 Pro Max",
       "Release": "2026",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "OtterBox",
+      "Category": "Phone cases"
     },
     "originalPrice": 8949,
     "discountPct": 10,
@@ -3704,7 +3784,7 @@
         "colorName": "Black",
         "hex": "#1E293B",
         "sku": "AC-OTT-0556-BLK",
-        "image": "https://i.devilxxxx.com/uploads/products/20241029083844.jpg",
+        "image": "https://down-ph.img.susercontent.com/file/sg-11134201-7renn-m25mwfn274kqf5",
         "stock": 5,
         "sold": 17
       },
@@ -3712,7 +3792,7 @@
         "colorName": "White",
         "hex": "#F8FAFC",
         "sku": "AC-OTT-0556-WHT",
-        "image": "https://i.devilxxxx.com/uploads/products/20241029083844.jpg",
+        "image": "https://down-ph.img.susercontent.com/file/sg-11134201-7renn-m25mwfn274kqf5",
         "stock": 6,
         "sold": 18
       },
@@ -3720,7 +3800,7 @@
         "colorName": "Ocean Blue",
         "hex": "#0EA5E9",
         "sku": "AC-OTT-0556-BLU",
-        "image": "https://i.devilxxxx.com/uploads/products/20241029083844.jpg",
+        "image": "https://down-ph.img.susercontent.com/file/sg-11134201-7renn-m25mwfn274kqf5",
         "stock": 7,
         "sold": 19
       }
@@ -3730,10 +3810,10 @@
     "id": "PRD-0557",
     "sku": "AC-OTT-0557",
     "organizationId": "accessories",
-    "name": "OtterBox Phone case 2025 Plus",
+    "name": "OtterBox Symmetry Series Case for iPhone 17 Pro",
     "category": "Phone cases",
     "brand": "OtterBox",
-    "model": "Phone case 2025 Plus",
+    "model": "Symmetry Series Case for iPhone 17 Pro",
     "releaseOrder": 1,
     "price": 6710,
     "stock": 18,
@@ -3745,11 +3825,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic OtterBox Phone case 2025 Plus from Accessories.",
+    "description": "Authentic OtterBox Symmetry Series Case for iPhone 17 Pro. Product listing for Phone cases.",
     "specs": {
-      "Model": "Phone case 2025 Plus",
+      "Model": "Symmetry Series Case for iPhone 17 Pro",
       "Release": "2025",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "OtterBox",
+      "Category": "Phone cases"
     },
     "variants": [
       {
@@ -3782,10 +3864,10 @@
     "id": "PRD-0558",
     "sku": "AC-OTT-0558",
     "organizationId": "accessories",
-    "name": "OtterBox Phone case 2024",
+    "name": "OtterBox Commuter Series Case for iPhone 16 Pro",
     "category": "Phone cases",
     "brand": "OtterBox",
-    "model": "Phone case 2024",
+    "model": "Commuter Series Case for iPhone 16 Pro",
     "releaseOrder": 2,
     "price": 5430,
     "stock": 21,
@@ -3797,18 +3879,20 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic OtterBox Phone case 2024 from Accessories.",
+    "description": "Authentic OtterBox Commuter Series Case for iPhone 16 Pro. Product listing for Phone cases.",
     "specs": {
-      "Model": "Phone case 2024",
+      "Model": "Commuter Series Case for iPhone 16 Pro",
       "Release": "2024",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "OtterBox",
+      "Category": "Phone cases"
     },
     "variants": [
       {
         "colorName": "Black",
         "hex": "#1E293B",
         "sku": "AC-OTT-0558-BLK",
-        "image": "https://i.devilxxxx.com/uploads/products/20241029083844.jpg",
+        "image": "https://down-ph.img.susercontent.com/file/sg-11134201-7renn-m25mwfn274kqf5",
         "stock": 6,
         "sold": 22
       },
@@ -3816,7 +3900,7 @@
         "colorName": "White",
         "hex": "#F8FAFC",
         "sku": "AC-OTT-0558-WHT",
-        "image": "https://i.devilxxxx.com/uploads/products/20241029083844.jpg",
+        "image": "https://down-ph.img.susercontent.com/file/sg-11134201-7renn-m25mwfn274kqf5",
         "stock": 7,
         "sold": 23
       },
@@ -3824,7 +3908,7 @@
         "colorName": "Ocean Blue",
         "hex": "#0EA5E9",
         "sku": "AC-OTT-0558-BLU",
-        "image": "https://i.devilxxxx.com/uploads/products/20241029083844.jpg",
+        "image": "https://down-ph.img.susercontent.com/file/sg-11134201-7renn-m25mwfn274kqf5",
         "stock": 8,
         "sold": 24
       }
@@ -3834,10 +3918,10 @@
     "id": "PRD-0559",
     "sku": "AC-OTT-0559",
     "organizationId": "accessories",
-    "name": "OtterBox Phone case SE",
+    "name": "OtterBox React Series Case for iPhone 16 Pro Max",
     "category": "Phone cases",
     "brand": "OtterBox",
-    "model": "Phone case SE",
+    "model": "React Series Case for iPhone 16 Pro Max",
     "releaseOrder": 3,
     "price": 4150,
     "stock": 21,
@@ -3849,11 +3933,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic OtterBox Phone case SE from Accessories.",
+    "description": "Authentic OtterBox React Series Case for iPhone 16 Pro Max. Product listing for Phone cases.",
     "specs": {
-      "Model": "Phone case SE",
+      "Model": "React Series Case for iPhone 16 Pro Max",
       "Release": "2023",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "OtterBox",
+      "Category": "Phone cases"
     },
     "variants": [
       {
@@ -3886,10 +3972,10 @@
     "id": "PRD-0560",
     "sku": "AC-OTT-0560",
     "organizationId": "accessories",
-    "name": "OtterBox Phone case Classic",
+    "name": "OtterBox Figura Series Case for iPhone 15 Pro",
     "category": "Phone cases",
     "brand": "OtterBox",
-    "model": "Phone case Classic",
+    "model": "Figura Series Case for iPhone 15 Pro",
     "releaseOrder": 4,
     "price": 2880,
     "stock": 21,
@@ -3901,11 +3987,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic OtterBox Phone case Classic from Accessories.",
+    "description": "Authentic OtterBox Figura Series Case for iPhone 15 Pro. Product listing for Phone cases.",
     "specs": {
-      "Model": "Phone case Classic",
+      "Model": "Figura Series Case for iPhone 15 Pro",
       "Release": "2022",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "OtterBox",
+      "Category": "Phone cases"
     },
     "variants": [
       {
@@ -3938,10 +4026,10 @@
     "id": "PRD-0561",
     "sku": "AC-RIN-0561",
     "organizationId": "accessories",
-    "name": "Ringke Phone case 2026 Pro",
+    "name": "Ringke Fusion Case for iPhone 17 Pro",
     "category": "Phone cases",
     "brand": "Ringke",
-    "model": "Phone case 2026 Pro",
+    "model": "Fusion Case for iPhone 17 Pro",
     "releaseOrder": 0,
     "price": 7990,
     "stock": 12,
@@ -3953,11 +4041,13 @@
     "featured": true,
     "isNew": true,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Ringke Phone case 2026 Pro from Accessories.",
+    "description": "Authentic Ringke Fusion Case for iPhone 17 Pro. Product listing for Phone cases.",
     "specs": {
-      "Model": "Phone case 2026 Pro",
+      "Model": "Fusion Case for iPhone 17 Pro",
       "Release": "2026",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Ringke",
+      "Category": "Phone cases"
     },
     "originalPrice": 8949,
     "discountPct": 10,
@@ -3992,10 +4082,10 @@
     "id": "PRD-0562",
     "sku": "AC-RIN-0562",
     "organizationId": "accessories",
-    "name": "Ringke Phone case 2025 Plus",
+    "name": "Ringke Onyx Case for iPhone 17 Pro Max",
     "category": "Phone cases",
     "brand": "Ringke",
-    "model": "Phone case 2025 Plus",
+    "model": "Onyx Case for iPhone 17 Pro Max",
     "releaseOrder": 1,
     "price": 6710,
     "stock": 17,
@@ -4007,11 +4097,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Ringke Phone case 2025 Plus from Accessories.",
+    "description": "Authentic Ringke Onyx Case for iPhone 17 Pro Max. Product listing for Phone cases.",
     "specs": {
-      "Model": "Phone case 2025 Plus",
+      "Model": "Onyx Case for iPhone 17 Pro Max",
       "Release": "2025",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Ringke",
+      "Category": "Phone cases"
     },
     "variants": [
       {
@@ -4044,10 +4136,10 @@
     "id": "PRD-0563",
     "sku": "AC-RIN-0563",
     "organizationId": "accessories",
-    "name": "Ringke Phone case 2024",
+    "name": "Ringke Fusion-X Case for iPhone 16 Pro",
     "category": "Phone cases",
     "brand": "Ringke",
-    "model": "Phone case 2024",
+    "model": "Fusion-X Case for iPhone 16 Pro",
     "releaseOrder": 2,
     "price": 5430,
     "stock": 24,
@@ -4059,11 +4151,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Ringke Phone case 2024 from Accessories.",
+    "description": "Authentic Ringke Fusion-X Case for iPhone 16 Pro. Product listing for Phone cases.",
     "specs": {
-      "Model": "Phone case 2024",
+      "Model": "Fusion-X Case for iPhone 16 Pro",
       "Release": "2024",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Ringke",
+      "Category": "Phone cases"
     },
     "variants": [
       {
@@ -4096,10 +4190,10 @@
     "id": "PRD-0564",
     "sku": "AC-RIN-0564",
     "organizationId": "accessories",
-    "name": "Ringke Phone case SE",
+    "name": "Ringke Silicone Magnetic Case for iPhone 16 Pro Max",
     "category": "Phone cases",
     "brand": "Ringke",
-    "model": "Phone case SE",
+    "model": "Silicone Magnetic Case for iPhone 16 Pro Max",
     "releaseOrder": 3,
     "price": 4150,
     "stock": 27,
@@ -4111,11 +4205,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Ringke Phone case SE from Accessories.",
+    "description": "Authentic Ringke Silicone Magnetic Case for iPhone 16 Pro Max. Product listing for Phone cases.",
     "specs": {
-      "Model": "Phone case SE",
+      "Model": "Silicone Magnetic Case for iPhone 16 Pro Max",
       "Release": "2023",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Ringke",
+      "Category": "Phone cases"
     },
     "variants": [
       {
@@ -4148,10 +4244,10 @@
     "id": "PRD-0565",
     "sku": "AC-RIN-0565",
     "organizationId": "accessories",
-    "name": "Ringke Phone case Classic",
+    "name": "Ringke Slim Case for iPhone 15 Pro",
     "category": "Phone cases",
     "brand": "Ringke",
-    "model": "Phone case Classic",
+    "model": "Slim Case for iPhone 15 Pro",
     "releaseOrder": 4,
     "price": 2880,
     "stock": 27,
@@ -4163,11 +4259,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Ringke Phone case Classic from Accessories.",
+    "description": "Authentic Ringke Slim Case for iPhone 15 Pro. Product listing for Phone cases.",
     "specs": {
-      "Model": "Phone case Classic",
+      "Model": "Slim Case for iPhone 15 Pro",
       "Release": "2022",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Ringke",
+      "Category": "Phone cases"
     },
     "variants": [
       {
@@ -4200,10 +4298,10 @@
     "id": "PRD-0566",
     "sku": "AC-SPI-0566",
     "organizationId": "accessories",
-    "name": "Spigen Screen protector 2026 Pro",
+    "name": "Spigen Glas.tR EZ Fit Screen Protector for iPhone 17 Pro",
     "category": "Screen protectors",
     "brand": "Spigen",
-    "model": "Screen protector 2026 Pro",
+    "model": "Glas.tR EZ Fit Screen Protector for iPhone 17 Pro",
     "releaseOrder": 0,
     "price": 7990,
     "stock": 27,
@@ -4215,11 +4313,13 @@
     "featured": true,
     "isNew": true,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Spigen Screen protector 2026 Pro from Accessories.",
+    "description": "Authentic Spigen Glas.tR EZ Fit Screen Protector for iPhone 17 Pro. Product listing for Screen protectors.",
     "specs": {
-      "Model": "Screen protector 2026 Pro",
+      "Model": "Glas.tR EZ Fit Screen Protector for iPhone 17 Pro",
       "Release": "2026",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Spigen",
+      "Category": "Screen protectors"
     },
     "originalPrice": 8949,
     "discountPct": 10,
@@ -4254,10 +4354,10 @@
     "id": "PRD-0567",
     "sku": "AC-SPI-0567",
     "organizationId": "accessories",
-    "name": "Spigen Screen protector 2025 Plus",
+    "name": "Spigen Glas.tR Slim Screen Protector for iPhone 17 Pro Max",
     "category": "Screen protectors",
     "brand": "Spigen",
-    "model": "Screen protector 2025 Plus",
+    "model": "Glas.tR Slim Screen Protector for iPhone 17 Pro Max",
     "releaseOrder": 1,
     "price": 6710,
     "stock": 30,
@@ -4269,11 +4369,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Spigen Screen protector 2025 Plus from Accessories.",
+    "description": "Authentic Spigen Glas.tR Slim Screen Protector for iPhone 17 Pro Max. Product listing for Screen protectors.",
     "specs": {
-      "Model": "Screen protector 2025 Plus",
+      "Model": "Glas.tR Slim Screen Protector for iPhone 17 Pro Max",
       "Release": "2025",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Spigen",
+      "Category": "Screen protectors"
     },
     "variants": [
       {
@@ -4306,10 +4408,10 @@
     "id": "PRD-0568",
     "sku": "AC-SPI-0568",
     "organizationId": "accessories",
-    "name": "Spigen Screen protector 2024",
+    "name": "Spigen Glas.tR EZ Fit Privacy Screen Protector for iPhone 16 Pro",
     "category": "Screen protectors",
     "brand": "Spigen",
-    "model": "Screen protector 2024",
+    "model": "Glas.tR EZ Fit Privacy Screen Protector for iPhone 16 Pro",
     "releaseOrder": 2,
     "price": 5430,
     "stock": 30,
@@ -4321,11 +4423,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Spigen Screen protector 2024 from Accessories.",
+    "description": "Authentic Spigen Glas.tR EZ Fit Privacy Screen Protector for iPhone 16 Pro. Product listing for Screen protectors.",
     "specs": {
-      "Model": "Screen protector 2024",
+      "Model": "Glas.tR EZ Fit Privacy Screen Protector for iPhone 16 Pro",
       "Release": "2024",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Spigen",
+      "Category": "Screen protectors"
     },
     "variants": [
       {
@@ -4358,10 +4462,10 @@
     "id": "PRD-0569",
     "sku": "AC-SPI-0569",
     "organizationId": "accessories",
-    "name": "Spigen Screen protector SE",
+    "name": "Spigen Glas.tR AlignMaster Screen Protector for iPhone 16 Pro Max",
     "category": "Screen protectors",
     "brand": "Spigen",
-    "model": "Screen protector SE",
+    "model": "Glas.tR AlignMaster Screen Protector for iPhone 16 Pro Max",
     "releaseOrder": 3,
     "price": 4150,
     "stock": 30,
@@ -4373,11 +4477,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Spigen Screen protector SE from Accessories.",
+    "description": "Authentic Spigen Glas.tR AlignMaster Screen Protector for iPhone 16 Pro Max. Product listing for Screen protectors.",
     "specs": {
-      "Model": "Screen protector SE",
+      "Model": "Glas.tR AlignMaster Screen Protector for iPhone 16 Pro Max",
       "Release": "2023",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Spigen",
+      "Category": "Screen protectors"
     },
     "variants": [
       {
@@ -4410,10 +4516,10 @@
     "id": "PRD-0570",
     "sku": "AC-SPI-0570",
     "organizationId": "accessories",
-    "name": "Spigen Screen protector Classic",
+    "name": "Spigen Glas.tR EZ Fit Pro Screen Protector for iPhone 15 Pro",
     "category": "Screen protectors",
     "brand": "Spigen",
-    "model": "Screen protector Classic",
+    "model": "Glas.tR EZ Fit Pro Screen Protector for iPhone 15 Pro",
     "releaseOrder": 4,
     "price": 2880,
     "stock": 33,
@@ -4425,11 +4531,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Spigen Screen protector Classic from Accessories.",
+    "description": "Authentic Spigen Glas.tR EZ Fit Pro Screen Protector for iPhone 15 Pro. Product listing for Screen protectors.",
     "specs": {
-      "Model": "Screen protector Classic",
+      "Model": "Glas.tR EZ Fit Pro Screen Protector for iPhone 15 Pro",
       "Release": "2022",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Spigen",
+      "Category": "Screen protectors"
     },
     "variants": [
       {
@@ -4462,10 +4570,10 @@
     "id": "PRD-0571",
     "sku": "AC-BEL-0571",
     "organizationId": "accessories",
-    "name": "Belkin Screen protector 2026 Pro",
+    "name": "Belkin ScreenForce UltraGlass 2 for iPhone 17 Pro",
     "category": "Screen protectors",
     "brand": "Belkin",
-    "model": "Screen protector 2026 Pro",
+    "model": "ScreenForce UltraGlass 2 for iPhone 17 Pro",
     "releaseOrder": 0,
     "price": 7990,
     "stock": 23,
@@ -4477,11 +4585,13 @@
     "featured": true,
     "isNew": true,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Belkin Screen protector 2026 Pro from Accessories.",
+    "description": "Authentic Belkin ScreenForce UltraGlass 2 for iPhone 17 Pro. Product listing for Screen protectors.",
     "specs": {
-      "Model": "Screen protector 2026 Pro",
+      "Model": "ScreenForce UltraGlass 2 for iPhone 17 Pro",
       "Release": "2026",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Belkin",
+      "Category": "Screen protectors"
     },
     "originalPrice": 8949,
     "discountPct": 10,
@@ -4516,10 +4626,10 @@
     "id": "PRD-0572",
     "sku": "AC-BEL-0572",
     "organizationId": "accessories",
-    "name": "Belkin Screen protector 2025 Plus",
+    "name": "Belkin ScreenForce TemperedGlass for iPhone 16 Pro",
     "category": "Screen protectors",
     "brand": "Belkin",
-    "model": "Screen protector 2025 Plus",
+    "model": "ScreenForce TemperedGlass for iPhone 16 Pro",
     "releaseOrder": 1,
     "price": 6710,
     "stock": 12,
@@ -4531,11 +4641,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Belkin Screen protector 2025 Plus from Accessories.",
+    "description": "Authentic Belkin ScreenForce TemperedGlass for iPhone 16 Pro. Product listing for Screen protectors.",
     "specs": {
-      "Model": "Screen protector 2025 Plus",
+      "Model": "ScreenForce TemperedGlass for iPhone 16 Pro",
       "Release": "2025",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Belkin",
+      "Category": "Screen protectors"
     },
     "variants": [
       {
@@ -4568,10 +4680,10 @@
     "id": "PRD-0573",
     "sku": "AC-BEL-0573",
     "organizationId": "accessories",
-    "name": "Belkin Screen protector 2024",
+    "name": "Belkin InvisiGlass Ultra Screen Protector for iPhone 15 Pro",
     "category": "Screen protectors",
     "brand": "Belkin",
-    "model": "Screen protector 2024",
+    "model": "InvisiGlass Ultra Screen Protector for iPhone 15 Pro",
     "releaseOrder": 2,
     "price": 5430,
     "stock": 36,
@@ -4583,11 +4695,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Belkin Screen protector 2024 from Accessories.",
+    "description": "Authentic Belkin InvisiGlass Ultra Screen Protector for iPhone 15 Pro. Product listing for Screen protectors.",
     "specs": {
-      "Model": "Screen protector 2024",
+      "Model": "InvisiGlass Ultra Screen Protector for iPhone 15 Pro",
       "Release": "2024",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Belkin",
+      "Category": "Screen protectors"
     },
     "variants": [
       {
@@ -4620,10 +4734,10 @@
     "id": "PRD-0574",
     "sku": "AC-BEL-0574",
     "organizationId": "accessories",
-    "name": "Belkin Screen protector SE",
+    "name": "Belkin ScreenForce UltraGlass 2 for iPhone 17 Pro Max",
     "category": "Screen protectors",
     "brand": "Belkin",
-    "model": "Screen protector SE",
+    "model": "ScreenForce UltraGlass 2 for iPhone 17 Pro Max",
     "releaseOrder": 3,
     "price": 4150,
     "stock": 36,
@@ -4635,11 +4749,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Belkin Screen protector SE from Accessories.",
+    "description": "Authentic Belkin ScreenForce UltraGlass 2 for iPhone 17 Pro Max. Product listing for Screen protectors.",
     "specs": {
-      "Model": "Screen protector SE",
+      "Model": "ScreenForce UltraGlass 2 for iPhone 17 Pro Max",
       "Release": "2023",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Belkin",
+      "Category": "Screen protectors"
     },
     "variants": [
       {
@@ -4672,10 +4788,10 @@
     "id": "PRD-0575",
     "sku": "AC-BEL-0575",
     "organizationId": "accessories",
-    "name": "Belkin Screen protector Classic",
+    "name": "Belkin ScreenForce TemperedGlass for iPhone 16 Pro Max",
     "category": "Screen protectors",
     "brand": "Belkin",
-    "model": "Screen protector Classic",
+    "model": "ScreenForce TemperedGlass for iPhone 16 Pro Max",
     "releaseOrder": 4,
     "price": 2880,
     "stock": 36,
@@ -4687,11 +4803,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Belkin Screen protector Classic from Accessories.",
+    "description": "Authentic Belkin ScreenForce TemperedGlass for iPhone 16 Pro Max. Product listing for Screen protectors.",
     "specs": {
-      "Model": "Screen protector Classic",
+      "Model": "ScreenForce TemperedGlass for iPhone 16 Pro Max",
       "Release": "2022",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Belkin",
+      "Category": "Screen protectors"
     },
     "variants": [
       {
@@ -4724,10 +4842,10 @@
     "id": "PRD-0576",
     "sku": "AC-NIL-0576",
     "organizationId": "accessories",
-    "name": "Nillkin Screen protector 2026 Pro",
+    "name": "Nillkin Amazing H+ Pro Screen Protector for iPhone 17 Pro",
     "category": "Screen protectors",
     "brand": "Nillkin",
-    "model": "Screen protector 2026 Pro",
+    "model": "Amazing H+ Pro Screen Protector for iPhone 17 Pro",
     "releaseOrder": 0,
     "price": 7990,
     "stock": 15,
@@ -4739,11 +4857,13 @@
     "featured": true,
     "isNew": true,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Nillkin Screen protector 2026 Pro from Accessories.",
+    "description": "Authentic Nillkin Amazing H+ Pro Screen Protector for iPhone 17 Pro. Product listing for Screen protectors.",
     "specs": {
-      "Model": "Screen protector 2026 Pro",
+      "Model": "Amazing H+ Pro Screen Protector for iPhone 17 Pro",
       "Release": "2026",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Nillkin",
+      "Category": "Screen protectors"
     },
     "originalPrice": 8949,
     "discountPct": 10,
@@ -4778,10 +4898,10 @@
     "id": "PRD-0886",
     "sku": "HO-SAM-0886",
     "organizationId": "home-electronics",
-    "name": "Samsung 4K QLED 75\"",
+    "name": "Samsung 75-inch Crystal UHD UE100F 4K Smart TV",
     "category": "Smart TV/television",
     "brand": "Samsung",
-    "model": "4K QLED 75\"",
+    "model": "75-inch Crystal UHD UE100F 4K Smart TV (UA75UE100FGXXP)",
     "releaseOrder": 0,
     "price": 44990,
     "stock": 25,
@@ -4793,11 +4913,13 @@
     "featured": true,
     "isNew": true,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Samsung 4K QLED 75\" from Home Electronics.",
+    "description": "Authentic Samsung 75-inch Crystal UHD UE100F 4K Smart TV. Product listing for Smart TV/television.",
     "specs": {
-      "Model": "4K QLED 75\"",
+      "Model": "75-inch Crystal UHD UE100F 4K Smart TV (UA75UE100FGXXP)",
       "Release": "2026",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Samsung",
+      "Category": "Smart TV/television"
     },
     "originalPrice": 50389,
     "discountPct": 10,
@@ -4832,10 +4954,10 @@
     "id": "PRD-0887",
     "sku": "HO-SAM-0887",
     "organizationId": "home-electronics",
-    "name": "Samsung 4K QLED 65\"",
+    "name": "Samsung 65-inch Crystal UHD UE100F 4K Smart TV",
     "category": "Smart TV/television",
     "brand": "Samsung",
-    "model": "4K QLED 65\"",
+    "model": "65-inch Crystal UHD UE100F 4K Smart TV (UA65UE100FGXXP)",
     "releaseOrder": 1,
     "price": 37790,
     "stock": 36,
@@ -4847,11 +4969,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Samsung 4K QLED 65\" from Home Electronics.",
+    "description": "Authentic Samsung 65-inch Crystal UHD UE100F 4K Smart TV. Product listing for Smart TV/television.",
     "specs": {
-      "Model": "4K QLED 65\"",
+      "Model": "65-inch Crystal UHD UE100F 4K Smart TV (UA65UE100FGXXP)",
       "Release": "2025",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Samsung",
+      "Category": "Smart TV/television"
     },
     "variants": [
       {
@@ -4884,10 +5008,10 @@
     "id": "PRD-0888",
     "sku": "HO-SAM-0888",
     "organizationId": "home-electronics",
-    "name": "Samsung 4K QLED 55\"",
+    "name": "Samsung 55-inch Crystal UHD U8000F 4K Smart TV",
     "category": "Smart TV/television",
     "brand": "Samsung",
-    "model": "4K QLED 55\"",
+    "model": "55-inch Crystal UHD U8000F 4K Smart TV (UA55U8000FGXXP)",
     "releaseOrder": 2,
     "price": 30590,
     "stock": 15,
@@ -4899,11 +5023,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Samsung 4K QLED 55\" from Home Electronics.",
+    "description": "Authentic Samsung 55-inch Crystal UHD U8000F 4K Smart TV. Product listing for Smart TV/television.",
     "specs": {
-      "Model": "4K QLED 55\"",
+      "Model": "55-inch Crystal UHD U8000F 4K Smart TV (UA55U8000FGXXP)",
       "Release": "2024",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Samsung",
+      "Category": "Smart TV/television"
     },
     "variants": [
       {
@@ -4936,10 +5062,10 @@
     "id": "PRD-0889",
     "sku": "HO-SAM-0889",
     "organizationId": "home-electronics",
-    "name": "Samsung 4K UHD 50\"",
+    "name": "Samsung 50-inch Crystal UHD UE100F 4K Smart TV",
     "category": "Smart TV/television",
     "brand": "Samsung",
-    "model": "4K UHD 50\"",
+    "model": "50-inch Crystal UHD UE100F 4K Smart TV (UA50UE100FGXXP)",
     "releaseOrder": 3,
     "price": 23390,
     "stock": 15,
@@ -4951,11 +5077,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Samsung 4K UHD 50\" from Home Electronics.",
+    "description": "Authentic Samsung 50-inch Crystal UHD UE100F 4K Smart TV. Product listing for Smart TV/television.",
     "specs": {
-      "Model": "4K UHD 50\"",
+      "Model": "50-inch Crystal UHD UE100F 4K Smart TV (UA50UE100FGXXP)",
       "Release": "2023",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Samsung",
+      "Category": "Smart TV/television"
     },
     "variants": [
       {
@@ -4988,10 +5116,10 @@
     "id": "PRD-0890",
     "sku": "HO-SAM-0890",
     "organizationId": "home-electronics",
-    "name": "Samsung 4K UHD 43\"",
+    "name": "Samsung 43-inch Crystal UHD UE100F 4K Smart TV",
     "category": "Smart TV/television",
     "brand": "Samsung",
-    "model": "4K UHD 43\"",
+    "model": "43-inch Crystal UHD UE100F 4K Smart TV (UA43UE100FGXXP)",
     "releaseOrder": 4,
     "price": 16200,
     "stock": 15,
@@ -5003,11 +5131,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Samsung 4K UHD 43\" from Home Electronics.",
+    "description": "Authentic Samsung 43-inch Crystal UHD UE100F 4K Smart TV. Product listing for Smart TV/television.",
     "specs": {
-      "Model": "4K UHD 43\"",
+      "Model": "43-inch Crystal UHD UE100F 4K Smart TV (UA43UE100FGXXP)",
       "Release": "2022",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Samsung",
+      "Category": "Smart TV/television"
     },
     "variants": [
       {
@@ -5040,10 +5170,10 @@
     "id": "PRD-0891",
     "sku": "HO-LG-0891",
     "organizationId": "home-electronics",
-    "name": "LG Smart TV/television 2026 Pro",
+    "name": "LG OLED C5 55-inch 4K Smart TV",
     "category": "Smart TV/television",
     "brand": "LG",
-    "model": "Smart TV/television 2026 Pro",
+    "model": "OLED C5 55-inch 4K Smart TV",
     "releaseOrder": 0,
     "price": 44990,
     "stock": 12,
@@ -5055,11 +5185,13 @@
     "featured": true,
     "isNew": true,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic LG Smart TV/television 2026 Pro from Home Electronics.",
+    "description": "Authentic LG OLED C5 55-inch 4K Smart TV. Product listing for Smart TV/television.",
     "specs": {
-      "Model": "Smart TV/television 2026 Pro",
+      "Model": "OLED C5 55-inch 4K Smart TV",
       "Release": "2026",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "LG",
+      "Category": "Smart TV/television"
     },
     "originalPrice": 50389,
     "discountPct": 10,
@@ -5094,10 +5226,10 @@
     "id": "PRD-0892",
     "sku": "HO-LG-0892",
     "organizationId": "home-electronics",
-    "name": "LG Smart TV/television 2025 Plus",
+    "name": "LG OLED B5 65-inch 4K Smart TV",
     "category": "Smart TV/television",
     "brand": "LG",
-    "model": "Smart TV/television 2025 Plus",
+    "model": "OLED B5 65-inch 4K Smart TV",
     "releaseOrder": 1,
     "price": 37790,
     "stock": 18,
@@ -5109,11 +5241,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic LG Smart TV/television 2025 Plus from Home Electronics.",
+    "description": "Authentic LG OLED B5 65-inch 4K Smart TV. Product listing for Smart TV/television.",
     "specs": {
-      "Model": "Smart TV/television 2025 Plus",
+      "Model": "OLED B5 65-inch 4K Smart TV",
       "Release": "2025",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "LG",
+      "Category": "Smart TV/television"
     },
     "variants": [
       {
@@ -5146,10 +5280,10 @@
     "id": "PRD-0893",
     "sku": "HO-LG-0893",
     "organizationId": "home-electronics",
-    "name": "LG Smart TV/television 2024",
+    "name": "LG QNED92 65-inch 4K QNED TV",
     "category": "Smart TV/television",
     "brand": "LG",
-    "model": "Smart TV/television 2024",
+    "model": "QNED92 65-inch 4K QNED TV",
     "releaseOrder": 2,
     "price": 30590,
     "stock": 18,
@@ -5161,11 +5295,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic LG Smart TV/television 2024 from Home Electronics.",
+    "description": "Authentic LG QNED92 65-inch 4K QNED TV. Product listing for Smart TV/television.",
     "specs": {
-      "Model": "Smart TV/television 2024",
+      "Model": "QNED92 65-inch 4K QNED TV",
       "Release": "2024",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "LG",
+      "Category": "Smart TV/television"
     },
     "variants": [
       {
@@ -5198,10 +5334,10 @@
     "id": "PRD-0894",
     "sku": "HO-LG-0894",
     "organizationId": "home-electronics",
-    "name": "LG Smart TV/television SE",
+    "name": "LG QNED86 55-inch 4K QNED TV",
     "category": "Smart TV/television",
     "brand": "LG",
-    "model": "Smart TV/television SE",
+    "model": "QNED86 55-inch 4K QNED TV",
     "releaseOrder": 3,
     "price": 23390,
     "stock": 21,
@@ -5213,11 +5349,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic LG Smart TV/television SE from Home Electronics.",
+    "description": "Authentic LG QNED86 55-inch 4K QNED TV. Product listing for Smart TV/television.",
     "specs": {
-      "Model": "Smart TV/television SE",
+      "Model": "QNED86 55-inch 4K QNED TV",
       "Release": "2023",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "LG",
+      "Category": "Smart TV/television"
     },
     "variants": [
       {
@@ -5250,10 +5388,10 @@
     "id": "PRD-0895",
     "sku": "HO-LG-0895",
     "organizationId": "home-electronics",
-    "name": "LG Smart TV/television Classic",
+    "name": "LG UT80 50-inch 4K UHD Smart TV",
     "category": "Smart TV/television",
     "brand": "LG",
-    "model": "Smart TV/television Classic",
+    "model": "UT80 50-inch 4K UHD Smart TV",
     "releaseOrder": 4,
     "price": 16200,
     "stock": 15,
@@ -5265,11 +5403,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic LG Smart TV/television Classic from Home Electronics.",
+    "description": "Authentic LG UT80 50-inch 4K UHD Smart TV. Product listing for Smart TV/television.",
     "specs": {
-      "Model": "Smart TV/television Classic",
+      "Model": "UT80 50-inch 4K UHD Smart TV",
       "Release": "2022",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "LG",
+      "Category": "Smart TV/television"
     },
     "variants": [
       {
@@ -5302,10 +5442,10 @@
     "id": "PRD-0896",
     "sku": "HO-SON-0896",
     "organizationId": "home-electronics",
-    "name": "Sony Smart TV/television 2026 Pro",
+    "name": "Sony BRAVIA 7 65-inch Mini LED 4K TV",
     "category": "Smart TV/television",
     "brand": "Sony",
-    "model": "Smart TV/television 2026 Pro",
+    "model": "BRAVIA 7 65-inch Mini LED 4K TV (K-65XR70)",
     "releaseOrder": 0,
     "price": 44990,
     "stock": 21,
@@ -5317,11 +5457,13 @@
     "featured": true,
     "isNew": true,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Sony Smart TV/television 2026 Pro from Home Electronics.",
+    "description": "Authentic Sony BRAVIA 7 65-inch Mini LED 4K TV. Product listing for Smart TV/television.",
     "specs": {
-      "Model": "Smart TV/television 2026 Pro",
+      "Model": "BRAVIA 7 65-inch Mini LED 4K TV (K-65XR70)",
       "Release": "2026",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Sony",
+      "Category": "Smart TV/television"
     },
     "originalPrice": 50389,
     "discountPct": 10,
@@ -5356,10 +5498,10 @@
     "id": "PRD-0897",
     "sku": "HO-SON-0897",
     "organizationId": "home-electronics",
-    "name": "Sony Smart TV/television 2025 Plus",
+    "name": "Sony BRAVIA 5 55-inch Mini LED 4K TV",
     "category": "Smart TV/television",
     "brand": "Sony",
-    "model": "Smart TV/television 2025 Plus",
+    "model": "BRAVIA 5 55-inch Mini LED 4K TV (K-55XR50)",
     "releaseOrder": 1,
     "price": 37790,
     "stock": 24,
@@ -5371,11 +5513,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Sony Smart TV/television 2025 Plus from Home Electronics.",
+    "description": "Authentic Sony BRAVIA 5 55-inch Mini LED 4K TV. Product listing for Smart TV/television.",
     "specs": {
-      "Model": "Smart TV/television 2025 Plus",
+      "Model": "BRAVIA 5 55-inch Mini LED 4K TV (K-55XR50)",
       "Release": "2025",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Sony",
+      "Category": "Smart TV/television"
     },
     "variants": [
       {
@@ -5408,10 +5552,10 @@
     "id": "PRD-0898",
     "sku": "HO-SON-0898",
     "organizationId": "home-electronics",
-    "name": "Sony Smart TV/television 2024",
+    "name": "Sony BRAVIA 3 65-inch 4K LED Google TV",
     "category": "Smart TV/television",
     "brand": "Sony",
-    "model": "Smart TV/television 2024",
+    "model": "BRAVIA 3 65-inch 4K LED Google TV (K-65S30)",
     "releaseOrder": 2,
     "price": 30590,
     "stock": 24,
@@ -5423,11 +5567,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Sony Smart TV/television 2024 from Home Electronics.",
+    "description": "Authentic Sony BRAVIA 3 65-inch 4K LED Google TV. Product listing for Smart TV/television.",
     "specs": {
-      "Model": "Smart TV/television 2024",
+      "Model": "BRAVIA 3 65-inch 4K LED Google TV (K-65S30)",
       "Release": "2024",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Sony",
+      "Category": "Smart TV/television"
     },
     "variants": [
       {
@@ -5460,10 +5606,10 @@
     "id": "PRD-0899",
     "sku": "HO-SON-0899",
     "organizationId": "home-electronics",
-    "name": "Sony Smart TV/television SE",
+    "name": "Sony BRAVIA 2 II 55-inch 4K LED Google TV",
     "category": "Smart TV/television",
     "brand": "Sony",
-    "model": "Smart TV/television SE",
+    "model": "BRAVIA 2 II 55-inch 4K LED Google TV (K-55S20M2)",
     "releaseOrder": 3,
     "price": 23390,
     "stock": 24,
@@ -5475,11 +5621,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Sony Smart TV/television SE from Home Electronics.",
+    "description": "Authentic Sony BRAVIA 2 II 55-inch 4K LED Google TV. Product listing for Smart TV/television.",
     "specs": {
-      "Model": "Smart TV/television SE",
+      "Model": "BRAVIA 2 II 55-inch 4K LED Google TV (K-55S20M2)",
       "Release": "2023",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Sony",
+      "Category": "Smart TV/television"
     },
     "variants": [
       {
@@ -5512,10 +5660,10 @@
     "id": "PRD-0900",
     "sku": "HO-SON-0900",
     "organizationId": "home-electronics",
-    "name": "Sony Smart TV/television Classic",
+    "name": "Sony BRAVIA 8 65-inch OLED 4K TV",
     "category": "Smart TV/television",
     "brand": "Sony",
-    "model": "Smart TV/television Classic",
+    "model": "BRAVIA 8 65-inch OLED 4K TV (K-65XR80)",
     "releaseOrder": 4,
     "price": 16200,
     "stock": 27,
@@ -5527,11 +5675,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Sony Smart TV/television Classic from Home Electronics.",
+    "description": "Authentic Sony BRAVIA 8 65-inch OLED 4K TV. Product listing for Smart TV/television.",
     "specs": {
-      "Model": "Smart TV/television Classic",
+      "Model": "BRAVIA 8 65-inch OLED 4K TV (K-65XR80)",
       "Release": "2022",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Sony",
+      "Category": "Smart TV/television"
     },
     "variants": [
       {
@@ -5564,10 +5714,10 @@
     "id": "PRD-0901",
     "sku": "HO-TCL-0901",
     "organizationId": "home-electronics",
-    "name": "TCL Smart TV/television 2026 Pro",
+    "name": "TCL 65C8K Premium QD-MiniLED 4K TV",
     "category": "Smart TV/television",
     "brand": "TCL",
-    "model": "Smart TV/television 2026 Pro",
+    "model": "65C8K Premium QD-MiniLED 4K TV",
     "releaseOrder": 0,
     "price": 44990,
     "stock": 27,
@@ -5579,11 +5729,13 @@
     "featured": true,
     "isNew": true,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic TCL Smart TV/television 2026 Pro from Home Electronics.",
+    "description": "Authentic TCL 65C8K Premium QD-MiniLED 4K TV. Product listing for Smart TV/television.",
     "specs": {
-      "Model": "Smart TV/television 2026 Pro",
+      "Model": "65C8K Premium QD-MiniLED 4K TV",
       "Release": "2026",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "TCL",
+      "Category": "Smart TV/television"
     },
     "originalPrice": 50389,
     "discountPct": 10,
@@ -5618,10 +5770,10 @@
     "id": "PRD-0902",
     "sku": "HO-TCL-0902",
     "organizationId": "home-electronics",
-    "name": "TCL Smart TV/television 2025 Plus",
+    "name": "TCL 55C6K Premium QD-MiniLED 4K TV",
     "category": "Smart TV/television",
     "brand": "TCL",
-    "model": "Smart TV/television 2025 Plus",
+    "model": "55C6K Premium QD-MiniLED 4K TV",
     "releaseOrder": 1,
     "price": 37790,
     "stock": 12,
@@ -5633,11 +5785,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic TCL Smart TV/television 2025 Plus from Home Electronics.",
+    "description": "Authentic TCL 55C6K Premium QD-MiniLED 4K TV. Product listing for Smart TV/television.",
     "specs": {
-      "Model": "Smart TV/television 2025 Plus",
+      "Model": "55C6K Premium QD-MiniLED 4K TV",
       "Release": "2025",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "TCL",
+      "Category": "Smart TV/television"
     },
     "variants": [
       {
@@ -5670,10 +5824,10 @@
     "id": "PRD-0903",
     "sku": "HO-TCL-0903",
     "organizationId": "home-electronics",
-    "name": "TCL Smart TV/television 2024",
+    "name": "TCL 65P8K QLED 4K TV",
     "category": "Smart TV/television",
     "brand": "TCL",
-    "model": "Smart TV/television 2024",
+    "model": "65P8K QLED 4K TV",
     "releaseOrder": 2,
     "price": 30590,
     "stock": 30,
@@ -5685,11 +5839,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic TCL Smart TV/television 2024 from Home Electronics.",
+    "description": "Authentic TCL 65P8K QLED 4K TV. Product listing for Smart TV/television.",
     "specs": {
-      "Model": "Smart TV/television 2024",
+      "Model": "65P8K QLED 4K TV",
       "Release": "2024",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "TCL",
+      "Category": "Smart TV/television"
     },
     "variants": [
       {
@@ -5722,10 +5878,10 @@
     "id": "PRD-0904",
     "sku": "HO-TCL-0904",
     "organizationId": "home-electronics",
-    "name": "TCL Smart TV/television SE",
+    "name": "TCL 55P7K QLED 4K TV",
     "category": "Smart TV/television",
     "brand": "TCL",
-    "model": "Smart TV/television SE",
+    "model": "55P7K QLED 4K TV",
     "releaseOrder": 3,
     "price": 23390,
     "stock": 21,
@@ -5737,11 +5893,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic TCL Smart TV/television SE from Home Electronics.",
+    "description": "Authentic TCL 55P7K QLED 4K TV. Product listing for Smart TV/television.",
     "specs": {
-      "Model": "Smart TV/television SE",
+      "Model": "55P7K QLED 4K TV",
       "Release": "2023",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "TCL",
+      "Category": "Smart TV/television"
     },
     "variants": [
       {
@@ -5774,10 +5932,10 @@
     "id": "PRD-0905",
     "sku": "HO-TCL-0905",
     "organizationId": "home-electronics",
-    "name": "TCL Smart TV/television Classic",
+    "name": "TCL 43S5K QLED Full HD Google TV",
     "category": "Smart TV/television",
     "brand": "TCL",
-    "model": "Smart TV/television Classic",
+    "model": "43S5K QLED Full HD Google TV",
     "releaseOrder": 4,
     "price": 16200,
     "stock": 30,
@@ -5789,11 +5947,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic TCL Smart TV/television Classic from Home Electronics.",
+    "description": "Authentic TCL 43S5K QLED Full HD Google TV. Product listing for Smart TV/television.",
     "specs": {
-      "Model": "Smart TV/television Classic",
+      "Model": "43S5K QLED Full HD Google TV",
       "Release": "2022",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "TCL",
+      "Category": "Smart TV/television"
     },
     "variants": [
       {
@@ -5826,10 +5986,10 @@
     "id": "PRD-0906",
     "sku": "HO-SAM-0906",
     "organizationId": "home-electronics",
-    "name": "Samsung Soundbar 2026 Pro",
+    "name": "Samsung Q-Series HW-Q990F 11.1.4ch Soundbar",
     "category": "Soundbar",
     "brand": "Samsung",
-    "model": "Soundbar 2026 Pro",
+    "model": "Q-Series HW-Q990F 11.1.4ch Soundbar (HW-Q990F/XP)",
     "releaseOrder": 0,
     "price": 44990,
     "stock": 33,
@@ -5841,11 +6001,13 @@
     "featured": true,
     "isNew": true,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Samsung Soundbar 2026 Pro from Home Electronics.",
+    "description": "Authentic Samsung Q-Series HW-Q990F 11.1.4ch Soundbar. Product listing for Soundbar.",
     "specs": {
-      "Model": "Soundbar 2026 Pro",
+      "Model": "Q-Series HW-Q990F 11.1.4ch Soundbar (HW-Q990F/XP)",
       "Release": "2026",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Samsung",
+      "Category": "Soundbar"
     },
     "originalPrice": 50389,
     "discountPct": 10,
@@ -5854,7 +6016,7 @@
         "colorName": "Charcoal Black",
         "hex": "#1E293B",
         "sku": "HO-SAM-0906-BLK",
-        "image": "https://images.herzindagi.info/image/2024/Jan/Dolby-Atmos-Soundbar.jpg",
+        "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/hw-q990f-xu/gallery/uk-q-series-soundbar-hw-q990f-hw-q990f-xu-545462444",
         "stock": 10,
         "sold": 27
       },
@@ -5862,7 +6024,7 @@
         "colorName": "Brushed Silver",
         "hex": "#CBD5E1",
         "sku": "HO-SAM-0906-SLV",
-        "image": "https://images.herzindagi.info/image/2024/Jan/Dolby-Atmos-Soundbar.jpg",
+        "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/hw-q990f-xu/gallery/uk-q-series-soundbar-hw-q990f-hw-q990f-xu-545462444",
         "stock": 11,
         "sold": 28
       },
@@ -5870,7 +6032,7 @@
         "colorName": "Sky Blue",
         "hex": "#38BDF8",
         "sku": "HO-SAM-0906-SKY",
-        "image": "https://images.herzindagi.info/image/2024/Jan/Dolby-Atmos-Soundbar.jpg",
+        "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/hw-q990f-xu/gallery/uk-q-series-soundbar-hw-q990f-hw-q990f-xu-545462444",
         "stock": 12,
         "sold": 29
       }
@@ -5880,10 +6042,10 @@
     "id": "PRD-0907",
     "sku": "HO-SAM-0907",
     "organizationId": "home-electronics",
-    "name": "Samsung Soundbar 2025 Plus",
+    "name": "Samsung Q-Series HW-Q930F 9.1.4ch Soundbar",
     "category": "Soundbar",
     "brand": "Samsung",
-    "model": "Soundbar 2025 Plus",
+    "model": "Q-Series HW-Q930F 9.1.4ch Soundbar (HW-Q930F/XP)",
     "releaseOrder": 1,
     "price": 37790,
     "stock": 33,
@@ -5895,18 +6057,20 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Samsung Soundbar 2025 Plus from Home Electronics.",
+    "description": "Authentic Samsung Q-Series HW-Q930F 9.1.4ch Soundbar. Product listing for Soundbar.",
     "specs": {
-      "Model": "Soundbar 2025 Plus",
+      "Model": "Q-Series HW-Q930F 9.1.4ch Soundbar (HW-Q930F/XP)",
       "Release": "2025",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Samsung",
+      "Category": "Soundbar"
     },
     "variants": [
       {
         "colorName": "Charcoal Black",
         "hex": "#1E293B",
         "sku": "HO-SAM-0907-BLK",
-        "image": "https://images.herzindagi.info/image/2024/Jan/Dolby-Atmos-Soundbar.jpg",
+        "image": "https://images.samsung.com/is/image/samsung/p6pim/es/hw-q930f-zf/gallery/es-q-series-soundbar-hw-q930f-hw-q930f-zf-thumb-546938291",
         "stock": 10,
         "sold": 29
       },
@@ -5914,7 +6078,7 @@
         "colorName": "Brushed Silver",
         "hex": "#CBD5E1",
         "sku": "HO-SAM-0907-SLV",
-        "image": "https://images.herzindagi.info/image/2024/Jan/Dolby-Atmos-Soundbar.jpg",
+        "image": "https://images.samsung.com/is/image/samsung/p6pim/es/hw-q930f-zf/gallery/es-q-series-soundbar-hw-q930f-hw-q930f-zf-thumb-546938291",
         "stock": 11,
         "sold": 30
       },
@@ -5922,7 +6086,7 @@
         "colorName": "Sky Blue",
         "hex": "#38BDF8",
         "sku": "HO-SAM-0907-SKY",
-        "image": "https://images.herzindagi.info/image/2024/Jan/Dolby-Atmos-Soundbar.jpg",
+        "image": "https://images.samsung.com/is/image/samsung/p6pim/es/hw-q930f-zf/gallery/es-q-series-soundbar-hw-q930f-hw-q930f-zf-thumb-546938291",
         "stock": 12,
         "sold": 31
       }
@@ -5932,10 +6096,10 @@
     "id": "PRD-0908",
     "sku": "HO-SAM-0908",
     "organizationId": "home-electronics",
-    "name": "Samsung Soundbar 2024",
+    "name": "Samsung Q-Series HW-Q800F 5.1.2ch Soundbar",
     "category": "Soundbar",
     "brand": "Samsung",
-    "model": "Soundbar 2024",
+    "model": "Q-Series HW-Q800F 5.1.2ch Soundbar (HW-Q800F/XP)",
     "releaseOrder": 2,
     "price": 30590,
     "stock": 33,
@@ -5947,11 +6111,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Samsung Soundbar 2024 from Home Electronics.",
+    "description": "Authentic Samsung Q-Series HW-Q800F 5.1.2ch Soundbar. Product listing for Soundbar.",
     "specs": {
-      "Model": "Soundbar 2024",
+      "Model": "Q-Series HW-Q800F 5.1.2ch Soundbar (HW-Q800F/XP)",
       "Release": "2024",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Samsung",
+      "Category": "Soundbar"
     },
     "variants": [
       {
@@ -5984,10 +6150,10 @@
     "id": "PRD-0909",
     "sku": "HO-SAM-0909",
     "organizationId": "home-electronics",
-    "name": "Samsung Soundbar SE",
+    "name": "Samsung Q-Series HW-QS700F 3.1.2ch Soundbar",
     "category": "Soundbar",
     "brand": "Samsung",
-    "model": "Soundbar SE",
+    "model": "Q-Series HW-QS700F 3.1.2ch Soundbar (HW-QS700F/XP)",
     "releaseOrder": 3,
     "price": 23390,
     "stock": 36,
@@ -5999,11 +6165,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Samsung Soundbar SE from Home Electronics.",
+    "description": "Authentic Samsung Q-Series HW-QS700F 3.1.2ch Soundbar. Product listing for Soundbar.",
     "specs": {
-      "Model": "Soundbar SE",
+      "Model": "Q-Series HW-QS700F 3.1.2ch Soundbar (HW-QS700F/XP)",
       "Release": "2023",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Samsung",
+      "Category": "Soundbar"
     },
     "variants": [
       {
@@ -6036,10 +6204,10 @@
     "id": "PRD-0910",
     "sku": "HO-SAM-0910",
     "organizationId": "home-electronics",
-    "name": "Samsung Soundbar Classic",
+    "name": "Samsung B-Series HW-B450F 2.1ch Soundbar",
     "category": "Soundbar",
     "brand": "Samsung",
-    "model": "Soundbar Classic",
+    "model": "B-Series HW-B450F 2.1ch Soundbar (HW-B450F/XP)",
     "releaseOrder": 4,
     "price": 16200,
     "stock": 36,
@@ -6051,11 +6219,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic Samsung Soundbar Classic from Home Electronics.",
+    "description": "Authentic Samsung B-Series HW-B450F 2.1ch Soundbar. Product listing for Soundbar.",
     "specs": {
-      "Model": "Soundbar Classic",
+      "Model": "B-Series HW-B450F 2.1ch Soundbar (HW-B450F/XP)",
       "Release": "2022",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "Samsung",
+      "Category": "Soundbar"
     },
     "variants": [
       {
@@ -6088,10 +6258,10 @@
     "id": "PRD-0911",
     "sku": "HO-LG-0911",
     "organizationId": "home-electronics",
-    "name": "LG Soundbar 2026 Pro",
+    "name": "LG S95TR 9.1.5ch Dolby Atmos Soundbar",
     "category": "Soundbar",
     "brand": "LG",
-    "model": "Soundbar 2026 Pro",
+    "model": "S95TR 9.1.5ch Dolby Atmos Soundbar",
     "releaseOrder": 0,
     "price": 44990,
     "stock": 36,
@@ -6103,11 +6273,13 @@
     "featured": true,
     "isNew": true,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic LG Soundbar 2026 Pro from Home Electronics.",
+    "description": "Authentic LG S95TR 9.1.5ch Dolby Atmos Soundbar. Product listing for Soundbar.",
     "specs": {
-      "Model": "Soundbar 2026 Pro",
+      "Model": "S95TR 9.1.5ch Dolby Atmos Soundbar",
       "Release": "2026",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "LG",
+      "Category": "Soundbar"
     },
     "originalPrice": 50389,
     "discountPct": 10,
@@ -6142,10 +6314,10 @@
     "id": "PRD-0912",
     "sku": "HO-LG-0912",
     "organizationId": "home-electronics",
-    "name": "LG Soundbar 2025 Plus",
+    "name": "LG S90TR 7.1.3ch Dolby Atmos Soundbar",
     "category": "Soundbar",
     "brand": "LG",
-    "model": "Soundbar 2025 Plus",
+    "model": "S90TR 7.1.3ch Dolby Atmos Soundbar",
     "releaseOrder": 1,
     "price": 37790,
     "stock": 15,
@@ -6157,11 +6329,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic LG Soundbar 2025 Plus from Home Electronics.",
+    "description": "Authentic LG S90TR 7.1.3ch Dolby Atmos Soundbar. Product listing for Soundbar.",
     "specs": {
-      "Model": "Soundbar 2025 Plus",
+      "Model": "S90TR 7.1.3ch Dolby Atmos Soundbar",
       "Release": "2025",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "LG",
+      "Category": "Soundbar"
     },
     "variants": [
       {
@@ -6194,10 +6368,10 @@
     "id": "PRD-0913",
     "sku": "HO-LG-0913",
     "organizationId": "home-electronics",
-    "name": "LG Soundbar 2024",
+    "name": "LG S70TY 3.1.1ch Dolby Atmos Soundbar",
     "category": "Soundbar",
     "brand": "LG",
-    "model": "Soundbar 2024",
+    "model": "S70TY 3.1.1ch Dolby Atmos Soundbar",
     "releaseOrder": 2,
     "price": 30590,
     "stock": 9,
@@ -6209,18 +6383,20 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic LG Soundbar 2024 from Home Electronics.",
+    "description": "Authentic LG S70TY 3.1.1ch Dolby Atmos Soundbar. Product listing for Soundbar.",
     "specs": {
-      "Model": "Soundbar 2024",
+      "Model": "S70TY 3.1.1ch Dolby Atmos Soundbar",
       "Release": "2024",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "LG",
+      "Category": "Soundbar"
     },
     "variants": [
       {
         "colorName": "Charcoal Black",
         "hex": "#1E293B",
         "sku": "HO-LG-0913-BLK",
-        "image": "https://images.herzindagi.info/image/2024/Jan/Dolby-Atmos-Soundbar.jpg",
+        "image": "https://www.lg.com/ir/images/tvs/md07586276/DZ-3.jpg",
         "stock": 3,
         "sold": 7
       },
@@ -6228,7 +6404,7 @@
         "colorName": "Brushed Silver",
         "hex": "#CBD5E1",
         "sku": "HO-LG-0913-SLV",
-        "image": "https://images.herzindagi.info/image/2024/Jan/Dolby-Atmos-Soundbar.jpg",
+        "image": "https://www.lg.com/ir/images/tvs/md07586276/DZ-3.jpg",
         "stock": 4,
         "sold": 8
       },
@@ -6236,7 +6412,7 @@
         "colorName": "Sky Blue",
         "hex": "#38BDF8",
         "sku": "HO-LG-0913-SKY",
-        "image": "https://images.herzindagi.info/image/2024/Jan/Dolby-Atmos-Soundbar.jpg",
+        "image": "https://www.lg.com/ir/images/tvs/md07586276/DZ-3.jpg",
         "stock": 2,
         "sold": 9
       }
@@ -6246,10 +6422,10 @@
     "id": "PRD-0914",
     "sku": "HO-LG-0914",
     "organizationId": "home-electronics",
-    "name": "LG Soundbar SE",
+    "name": "LG S40T 2.1ch Soundbar",
     "category": "Soundbar",
     "brand": "LG",
-    "model": "Soundbar SE",
+    "model": "S40T 2.1ch Soundbar",
     "releaseOrder": 3,
     "price": 23390,
     "stock": 15,
@@ -6261,11 +6437,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic LG Soundbar SE from Home Electronics.",
+    "description": "Authentic LG S40T 2.1ch Soundbar. Product listing for Soundbar.",
     "specs": {
-      "Model": "Soundbar SE",
+      "Model": "S40T 2.1ch Soundbar",
       "Release": "2023",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "LG",
+      "Category": "Soundbar"
     },
     "variants": [
       {
@@ -6298,10 +6476,10 @@
     "id": "PRD-0915",
     "sku": "HO-LG-0915",
     "organizationId": "home-electronics",
-    "name": "LG Soundbar Classic",
+    "name": "LG S20A 2.0ch Soundbar",
     "category": "Soundbar",
     "brand": "LG",
-    "model": "Soundbar Classic",
+    "model": "S20A 2.0ch Soundbar",
     "releaseOrder": 4,
     "price": 16200,
     "stock": 18,
@@ -6313,11 +6491,13 @@
     "featured": false,
     "isNew": false,
     "warranty": "1 Year Official PH Warranty",
-    "description": "Authentic LG Soundbar Classic from Home Electronics.",
+    "description": "Authentic LG S20A 2.0ch Soundbar. Product listing for Soundbar.",
     "specs": {
-      "Model": "Soundbar Classic",
+      "Model": "S20A 2.0ch Soundbar",
       "Release": "2022",
-      "Warranty": "1 Year"
+      "Warranty": "1 Year",
+      "Brand": "LG",
+      "Category": "Soundbar"
     },
     "variants": [
       {
