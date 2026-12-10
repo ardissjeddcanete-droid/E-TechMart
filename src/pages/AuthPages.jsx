@@ -54,15 +54,9 @@ export function AuthPages({ onLoginSuccess }) {
       setError('Please fill in all required fields.');
       return;
     }
-    const res = await registerCustomer({ name, email, password, phone, address });
+    const res = await registerCustomer({ name, username: email, password, phone, address });
     if (!res.ok) {
       setError(res.error);
-      return;
-    }
-    if (res.needsEmailConfirmation) {
-      setMode('login');
-      setPassword('');
-      setInfo('Your account has been created. Please check your email to confirm your account, then sign in.');
       return;
     }
     onLoginSuccess(res.user);
@@ -187,13 +181,13 @@ export function AuthPages({ onLoginSuccess }) {
           {mode === 'login' && (
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-slate-200 mb-1.5">Email Address</label>
+                <label className="block text-xs font-medium text-slate-200 mb-1.5">Username</label>
                 <input
-                  type="email"
+                  type="text"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@etechmart.ph"
+                  placeholder="Enter your username"
                   className="w-full px-3.5 py-2.5 rounded-lg bg-white text-slate-900 placeholder:text-slate-400 text-sm outline-none focus:ring-2 focus:ring-cyan-400"
                 />
               </div>
@@ -265,11 +259,11 @@ export function AuthPages({ onLoginSuccess }) {
                 className="w-full px-3.5 py-2.5 rounded-lg bg-white text-slate-900 text-sm outline-none"
               />
               <input
-                type="email"
+                type="text"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email Address"
+                placeholder="Create a username (3–30 characters)"
                 className="w-full px-3.5 py-2.5 rounded-lg bg-white text-slate-900 text-sm outline-none"
               />
               <input
