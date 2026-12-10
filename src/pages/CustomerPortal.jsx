@@ -149,16 +149,21 @@ export function CustomerPortal() {
     });
   }, [activeProducts, selectedOrg, selectedCategory, selectedBrand, selectedColor, maxPrice, search, sortBy]);
 
-  const cartSubtotal = cart.reduce((sum, item) => sum + item.product.price * item.qty, 0);
+  const safeCart = Array.isArray(cart) ? cart : [];
+  const safeOrders = Array.isArray(orders) ? orders : [];
+  const safePromotions = Array.isArray(promotions) ? promotions : [];
+  const safeOrganizations = Array.isArray(organizations) ? organizations : [];
+
+  const cartSubtotal = safeCart.reduce((sum, item) => sum + item.product.price * item.qty, 0);
   const discountAmount = appliedPromo
     ? appliedPromo.type === 'Percent'
       ? Math.round((cartSubtotal * appliedPromo.discount) / 100)
       : appliedPromo.discount
     : 0;
   const cartTotal = Math.max(0, cartSubtotal - discountAmount);
-  const cartCount = cart.reduce((sum, i) => sum + i.qty, 0);
+  const cartCount = safeCart.reduce((sum, i) => sum + i.qty, 0);
 
-  const myOrders = orders.filter(
+  const myOrders = safeOrders.filter(
     (o) => o.customerName === currentUser?.name || o.customerId === currentUser?.id
   );
 
@@ -177,7 +182,7 @@ export function CustomerPortal() {
 
   const handleApplyPromo = () => {
     setPromoError('');
-    const found = promotions.find(
+    const found = safePromotions.find(
       (pr) => pr.code.toUpperCase() === promoInput.trim().toUpperCase() && pr.status === 'Active'
     );
     if (!found) {
@@ -231,7 +236,7 @@ export function CustomerPortal() {
             >
               All Gadgets
             </button>
-            {organizations.map((org) => (
+            {safeOrganizations.map((org) => (
               <button
                 key={org.id}
                 onClick={() => {
@@ -623,9 +628,10 @@ export function CustomerPortal() {
 
           {/* PRODUCT DETAILS */}
           {view === 'details' && activeProduct && (() => {
-            const currentVariant = detailVariant || activeProduct.variants?.[0];
+            const detailVariants = Array.isArray(activeProduct.variants) ? activeProduct.variants.filter(Boolean) : [];
+            const currentVariant = detailVariant || detailVariants[0] || null;
             const currentStock = currentVariant?.stock ?? activeProduct.stock;
-            const orgAccent = organizations.find((o) => o.id === activeProduct.organizationId)?.hex || '#22D3EE';
+            const orgAccent = (Array.isArray(organizations) ? organizations : []).find((o) => o?.id === activeProduct.organizationId)?.hex || '#22D3EE';
 
             return (
             <motion.div
@@ -714,7 +720,7 @@ export function CustomerPortal() {
                           Color: <span className="text-cyan-300">{currentVariant?.colorName}</span>
                         </div>
                         <div className="flex flex-wrap items-center gap-3">
-                          {activeProduct.variants.map((v) => {
+                          {detailVariants.map((v) => {
                             const selected = currentVariant?.sku === v.sku;
                             return (
                               <button
@@ -1055,7 +1061,7 @@ export function CustomerPortal() {
                       </div>
 
                       <div className="text-xs text-slate-300 space-y-1">
-                        {o.items.map((item, idx) => (
+                        {(Array.isArray(o.items) ? o.items : []).map((item, idx) => (
                           <div key={idx} className="flex items-center gap-2">
                             {item.hex && (
                               <span className="w-2.5 h-2.5 rounded-full border border-white/40 inline-block shrink-0" style={{ backgroundColor: item.hex }} />
