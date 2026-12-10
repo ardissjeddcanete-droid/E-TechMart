@@ -4,7 +4,7 @@ import { AppProvider, useApp } from './context/AppContext';
 import { AuthPages } from './pages/AuthPages';
 import { CustomerPortal } from './pages/CustomerPortal';
 import { OrgAdminPortal } from './pages/OrgAdminPortal';
-import { SuperAdminPortal } from './pages/SuperAdminPortal';
+import { AdminPortal } from './pages/AdminPortal';
 
 function AppRouter() {
   const { currentUser, authReady } = useApp();
@@ -25,8 +25,8 @@ function AppRouter() {
     return <OrgAdminPortal organizationId={currentUser.organizationId} />;
   }
 
-  if (currentUser.role === 'super_admin') {
-    return <SuperAdminPortal />;
+  if (currentUser.role === 'admin') {
+    return <AdminPortal />;
   }
 
   return <AuthPages onLoginSuccess={() => {}} />;
