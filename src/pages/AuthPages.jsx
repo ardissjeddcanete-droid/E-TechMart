@@ -179,13 +179,14 @@ export function AuthPages({ onLoginSuccess }) {
           {mode === 'login' && (
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-slate-200 mb-1.5">Email Address</label>
+                <label className="block text-xs font-medium text-slate-200 mb-1.5">Email Address or Username</label>
                 <input
-                  type="email"
+                  type="text"
+                  autoComplete="username"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@etechmart.ph"
+                  placeholder="Enter your email or username"
                   className="w-full px-3.5 py-2.5 rounded-lg bg-white text-slate-900 placeholder:text-slate-400 text-sm outline-none focus:ring-2 focus:ring-cyan-400"
                 />
               </div>
