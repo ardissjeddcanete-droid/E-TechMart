@@ -55,6 +55,8 @@ export function AdminPortal() {
     deleteProduct,
     customers,
     orders,
+    updateOrderStatus,
+    updateOrderDetails,
     users,
     toggleUserStatus,
     auditLogs,
@@ -72,6 +74,10 @@ export function AdminPortal() {
   const [productSearch, setProductSearch] = useState('');
   const [productError, setProductError] = useState('');
   const [productSaving, setProductSaving] = useState(false);
+  const [selectedTransaction, setSelectedTransaction] = useState(null);
+  const [transactionForm, setTransactionForm] = useState(null);
+  const [transactionSaving, setTransactionSaving] = useState(false);
+  const [transactionError, setTransactionError] = useState('');
   const [productForm, setProductForm] = useState({
     organizationId: organizations[0]?.id || '', sku: '', name: '', category: '',
     brand: '', model: '', price: '', originalPrice: '', discountPct: 0,
@@ -247,6 +253,47 @@ export function AdminPortal() {
       await deleteProduct(product.id);
     } catch (error) {
       window.alert(error.message || 'Could not delete product.');
+    }
+  };
+
+  const openTransactionEditor = (order) => {
+    setSelectedTransaction(order);
+    setTransactionForm({
+      customerName: order.customerName || '',
+      paymentMethod: order.paymentMethod || 'Cash on Delivery',
+      total: String(order.total ?? 0),
+      address: order.address || '',
+      phone: order.phone || '',
+      status: order.status || 'Pending Approval',
+    });
+    setTransactionError('');
+  };
+
+  const handleSaveTransaction = async (event) => {
+    event.preventDefault();
+    if (!selectedTransaction || !transactionForm) return;
+    if (!Number.isFinite(Number(transactionForm.total)) || Number(transactionForm.total) < 0) {
+      setTransactionError('Enter a valid transaction amount.');
+      return;
+    }
+    setTransactionSaving(true);
+    setTransactionError('');
+    try {
+      await updateOrderDetails(selectedTransaction.id, transactionForm);
+      setSelectedTransaction(null);
+      setTransactionForm(null);
+    } catch (error) {
+      setTransactionError(error.message || 'Could not update this transaction.');
+    } finally {
+      setTransactionSaving(false);
+    }
+  };
+
+  const handleQuickApproval = async (order) => {
+    try {
+      await updateOrderStatus(order.id, 'Approved');
+    } catch (error) {
+      window.alert(error.message || 'Could not approve this transaction.');
     }
   };
 
@@ -572,30 +619,34 @@ export function AdminPortal() {
         {/* ALL TRANSACTIONS */}
         {tab === 'transactions' && (
           <div className="space-y-4">
-            <h1 className="text-2xl font-display font-bold">All Transactions</h1>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h1 className="text-2xl font-display font-bold">Transaction Management</h1>
+                <p className="text-xs text-slate-400 mt-1">Review customer purchases, approve orders, and update payment or delivery details.</p>
+              </div>
+              <div className="text-xs text-slate-400">{orders.length} total orders • {orders.filter((o) => ['Pending Approval', 'Placed'].includes(o.status)).length} awaiting approval</div>
+            </div>
             <div className="glass-card rounded-2xl overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full text-left text-xs min-w-[850px]">
                 <thead className="border-b border-slate-700/60 text-slate-400">
-                  <tr>
-                    <th className="p-3">Order ID</th>
-                    <th className="p-3">Organization</th>
-                    <th className="p-3">Customer</th>
-                    <th className="p-3">Payment</th>
-                    <th className="p-3">Amount</th>
-                    <th className="p-3">Status</th>
-                  </tr>
+                  <tr><th className="p-3">Order ID</th><th className="p-3">Organization</th><th className="p-3">Customer</th><th className="p-3">Payment</th><th className="p-3">Amount</th><th className="p-3">Status</th><th className="p-3 text-right">Manage</th></tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/60">
                   {orders.map((o) => (
-                    <tr key={o.id}>
+                    <tr key={o.id} className="hover:bg-slate-800/30">
                       <td className="p-3 font-mono text-cyan-300">{o.id}</td>
-                      <td className="p-3 text-slate-400">{o.organizationId}</td>
+                      <td className="p-3 text-slate-400">{organizations.find((org) => org.id === o.organizationId)?.shortName || o.organizationId}</td>
                       <td className="p-3">{o.customerName}</td>
                       <td className="p-3">{o.paymentMethod}</td>
                       <td className="p-3 font-semibold">{formatPeso(o.total)}</td>
-                      <td className="p-3">{o.status}</td>
+                      <td className="p-3"><span className={`px-2 py-1 rounded-full ${['Pending Approval', 'Placed'].includes(o.status) ? 'bg-amber-500/15 text-amber-300' : ['Cancelled', 'Refunded'].includes(o.status) ? 'bg-rose-500/15 text-rose-300' : 'bg-emerald-500/15 text-emerald-300'}`}>{o.status}</span></td>
+                      <td className="p-3 text-right whitespace-nowrap">
+                        {['Pending Approval', 'Placed'].includes(o.status) && <button onClick={() => handleQuickApproval(o)} className="mr-2 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25">Approve</button>}
+                        <button onClick={() => openTransactionEditor(o)} className="px-2.5 py-1.5 rounded-lg bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25"><Edit3 className="w-3.5 h-3.5 inline mr-1" />Manage</button>
+                      </td>
                     </tr>
                   ))}
+                  {!orders.length && <tr><td colSpan={7} className="p-8 text-center text-slate-400">No customer transactions yet.</td></tr>}
                 </tbody>
               </table>
             </div>
@@ -653,6 +704,37 @@ export function AdminPortal() {
           </div>
         )}
       </main>
+
+      {selectedTransaction && transactionForm && (
+        <div className="fixed inset-0 z-[60] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <form onSubmit={handleSaveTransaction} className="glass-card rounded-2xl p-6 max-w-2xl w-full space-y-4 my-8">
+            <div className="flex items-start justify-between gap-3">
+              <div><h2 className="text-xl font-display font-bold">Manage Transaction</h2><p className="text-xs text-cyan-300 font-mono mt-1">{selectedTransaction.id}</p></div>
+              <button type="button" onClick={() => { setSelectedTransaction(null); setTransactionForm(null); }} className="p-2 rounded-lg hover:bg-slate-800"><X className="w-4 h-4" /></button>
+            </div>
+            <div className="rounded-xl bg-slate-900/50 p-3">
+              <div className="text-xs font-semibold text-slate-200 mb-2">Purchased items</div>
+              {(Array.isArray(selectedTransaction.items) ? selectedTransaction.items : []).map((item, index) => (
+                <div key={`${item.productId}-${index}`} className="flex justify-between gap-3 py-1.5 text-xs border-b border-slate-700/40 last:border-0"><span>{item.name} • {item.colorName || 'Default'} × {item.qty}</span><span className="text-slate-300">{formatPeso(Number(item.price || 0) * Number(item.qty || 0))}</span></div>
+              ))}
+              {!selectedTransaction.items?.length && <p className="text-xs text-slate-500">No item details recorded for this order.</p>}
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <label className="text-xs text-slate-400">Customer name<input required value={transactionForm.customerName} onChange={(e) => setTransactionForm((v) => ({ ...v, customerName: e.target.value }))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+              <label className="text-xs text-slate-400">Contact number<input value={transactionForm.phone} onChange={(e) => setTransactionForm((v) => ({ ...v, phone: e.target.value }))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+              <label className="text-xs text-slate-400">Payment method<select value={transactionForm.paymentMethod} onChange={(e) => setTransactionForm((v) => ({ ...v, paymentMethod: e.target.value }))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100"><option>GCash</option><option>Cash on Delivery</option><option>Bank Transfer</option><option>Credit/Debit Card</option></select></label>
+              <label className="text-xs text-slate-400">Order total (₱)<input required min="0" step="0.01" type="number" value={transactionForm.total} onChange={(e) => setTransactionForm((v) => ({ ...v, total: e.target.value }))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+              <label className="text-xs text-slate-400 md:col-span-2">Delivery address<textarea rows="2" value={transactionForm.address} onChange={(e) => setTransactionForm((v) => ({ ...v, address: e.target.value }))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+              <label className="text-xs text-slate-400 md:col-span-2">Transaction status<select value={transactionForm.status} onChange={(e) => setTransactionForm((v) => ({ ...v, status: e.target.value }))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100">{['Pending Approval', 'Approved', 'Processing', 'Packed', 'Shipped', 'Delivered', 'Cancelled', 'Refunded'].map((status) => <option key={status}>{status}</option>)}</select></label>
+            </div>
+            {transactionError && <p className="text-xs text-rose-300">{transactionError}</p>}
+            <div className="flex justify-end gap-2">
+              <button type="button" onClick={() => { setSelectedTransaction(null); setTransactionForm(null); }} className="px-4 py-2 rounded-xl bg-slate-800 text-xs">Cancel</button>
+              <button disabled={transactionSaving} type="submit" className="px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 font-semibold text-xs disabled:opacity-50">{transactionSaving ? 'Saving...' : 'Save Transaction'}</button>
+            </div>
+          </form>
+        </div>
+      )}
 
       {showLogoutModal && (
         <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
