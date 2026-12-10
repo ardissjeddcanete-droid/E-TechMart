@@ -37,8 +37,8 @@ export function AppProvider({ children }) {
       try {
         const [orgsRes, prodsRes, varsRes, ordersRes, itemsRes] = await Promise.all([
           supabase.from('organizations').select('*'),
-          supabase.from('products').select('*'),
-          supabase.from('product_variants').select('*'),
+          supabase.from('products').select('*').range(0, 4999),
+          supabase.from('product_variants').select('*').range(0, 4999),
           supabase.from('orders').select('*').order('created_at', { ascending: false }),
           supabase.from('order_items').select('*'),
         ]);
