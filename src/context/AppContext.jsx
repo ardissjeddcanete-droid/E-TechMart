@@ -517,49 +517,86 @@ export function AppProvider({ children }) {
     }
   };
 
-  // Product CRUD for Organization Admin
-  const saveProduct = (productData) => {
-    if (productData.id) {
-      setProducts((prev) => prev.map((p) => (p.id === productData.id ? { ...p, ...productData } : p)));
-      if (currentUser) {
-        addAuditLog(
-          currentUser.name,
-          'Organization Admin',
-          productData.organizationId,
-          `Updated product ${productData.name}`
-        );
-      }
-    } else {
-      const newProduct = {
-        ...productData,
-        id: `PRD-${Date.now()}`,
-        sold: 0,
-        rating: 4.8,
-        reviews: 0,
-        isNew: true,
+  // Shared product CRUD for central Admin and organization admins.
+  const saveProduct = async (productData) => {
+    const isNew = !productData.id;
+    const id = productData.id || `PRD-${Date.now()}`;
+    const normalized = {
+      ...productData,
+      id,
+      sold: productData.sold || 0,
+      rating: productData.rating ?? 4.8,
+      reviews: productData.reviews || 0,
+      isNew: isNew ? true : !!productData.isNew,
+      variants: (productData.variants || []).map((variant) => ({ ...variant, stock: Number(variant.stock) || 0, sold: Number(variant.sold) || 0 })),
+    };
+
+    if (isSupabaseConfigured && supabase) {
+      const productRow = {
+        id,
+        sku: normalized.sku,
+        organization_id: normalized.organizationId,
+        name: normalized.name,
+        category: normalized.category,
+        brand: normalized.brand,
+        model: normalized.model,
+        release_order: Number(normalized.releaseOrder) || 0,
+        price: Number(normalized.price) || 0,
+        original_price: normalized.originalPrice == null ? null : Number(normalized.originalPrice),
+        discount_pct: Number(normalized.discountPct) || 0,
+        stock: Number(normalized.stock) || normalized.variants.reduce((sum, v) => sum + v.stock, 0),
+        sold: Number(normalized.sold) || 0,
+        restock_level: Number(normalized.restockLevel) || 10,
+        rating: Number(normalized.rating) || 4.8,
+        reviews: Number(normalized.reviews) || 0,
+        status: normalized.status || 'Active',
+        featured: !!normalized.featured,
+        is_new: !!normalized.isNew,
+        warranty: normalized.warranty || null,
+        description: normalized.description || null,
+        specs: normalized.specs || {},
       };
-      setProducts((prev) => [newProduct, ...prev]);
-      if (currentUser) {
-        addAuditLog(
-          currentUser.name,
-          'Organization Admin',
-          productData.organizationId,
-          `Added new product ${productData.name}`
-        );
+      const { error: productError } = await supabase.from('products').upsert(productRow, { onConflict: 'id' });
+      if (productError) throw productError;
+
+      const { error: clearError } = await supabase.from('product_variants').delete().eq('product_id', id);
+      if (clearError) throw clearError;
+      if (normalized.variants.length) {
+        const rows = normalized.variants.map((v) => ({
+          product_id: id,
+          color_name: v.colorName || 'Default',
+          hex: v.hex || '#64748b',
+          sku: v.sku || normalized.sku,
+          image: v.image || null,
+          stock: v.stock,
+          sold: v.sold,
+        }));
+        const { error: variantError } = await supabase.from('product_variants').insert(rows);
+        if (variantError) throw variantError;
       }
     }
+
+    setProducts((prev) => isNew
+      ? [{ ...normalized }, ...prev]
+      : prev.map((product) => product.id === id ? { ...normalized } : product)
+    );
+    if (currentUser) {
+      addAuditLog(currentUser.name, currentUser.role === 'admin' ? 'Administrator' : 'Organization Admin',
+        normalized.organizationId, `${isNew ? 'Added' : 'Updated'} product ${normalized.name}`);
+    }
+    return normalized;
   };
 
-  const deleteProduct = (productId) => {
-    const target = products.find((p) => p.id === productId);
-    setProducts((prev) => prev.filter((p) => p.id !== productId));
+  const deleteProduct = async (productId) => {
+    const target = products.find((product) => product.id === productId);
+    if (isSupabaseConfigured && supabase) {
+      const { error } = await supabase.from('products').delete().eq('id', productId);
+      if (error) throw error;
+    }
+    setProducts((prev) => prev.filter((product) => product.id !== productId));
     if (target && currentUser) {
-      addAuditLog(
-        currentUser.name,
-        'Organization Admin',
-        target.organizationId,
-        `Removed product ${target.name}`
-      );
+      addAuditLog(currentUser.name, currentUser.role === 'admin' ? 'Administrator' : 'Organization Admin',
+        target.organizationId, `Removed product ${target.name}`);
     }
   };
 
