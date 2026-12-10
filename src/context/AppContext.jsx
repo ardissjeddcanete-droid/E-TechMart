@@ -476,6 +476,36 @@ export function AppProvider({ children }) {
       }
     }
 
+    const updatedProducts = products.map((product) => {
+      const boughtItems = cart.filter((item) => item.product.id === product.id);
+      if (!boughtItems.length) return product;
+      const updatedVariants = Array.isArray(product.variants) ? product.variants.map((variant) => {
+        const purchased = boughtItems.filter((item) => (item.variant?.sku || item.product.sku) === variant.sku);
+        const qty = purchased.reduce((sum, item) => sum + item.qty, 0);
+        return qty ? { ...variant, stock: Math.max(0, Number(variant.stock || 0) - qty), sold: Number(variant.sold || 0) + qty } : variant;
+      }) : [];
+      const qtyBought = boughtItems.reduce((sum, item) => sum + item.qty, 0);
+      const stock = updatedVariants.length
+        ? updatedVariants.reduce((sum, variant) => sum + Number(variant.stock || 0), 0)
+        : Math.max(0, Number(product.stock || 0) - qtyBought);
+      return { ...product, variants: updatedVariants.length ? updatedVariants : product.variants, stock, sold: Number(product.sold || 0) + qtyBought };
+    });
+    setProducts(updatedProducts);
+    if (isSupabaseConfigured && supabase) {
+      for (const product of updatedProducts) {
+        const previous = products.find((item) => item.id === product.id);
+        if (!previous || previous.stock === product.stock) continue;
+        const { error: stockError } = await supabase.from('products').update({ stock: product.stock, sold: product.sold }).eq('id', product.id);
+        if (stockError) console.error('Order saved, but product stock sync failed:', stockError.message);
+        for (const variant of product.variants || []) {
+          const oldVariant = (previous.variants || []).find((item) => item.sku === variant.sku);
+          if (oldVariant && (oldVariant.stock !== variant.stock || oldVariant.sold !== variant.sold)) {
+            const { error: variantError } = await supabase.from('product_variants').update({ stock: variant.stock, sold: variant.sold }).eq('product_id', product.id).eq('sku', variant.sku);
+            if (variantError) console.error('Order saved, but variant stock sync failed:', variantError.message);
+          }
+        }
+      }
+    }
     setOrders((prev) => [...createdOrders, ...prev]);
     setCart([]);
     createdOrders.forEach((order, idx) => {
