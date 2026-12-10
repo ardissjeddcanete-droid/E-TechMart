@@ -68,9 +68,14 @@ export function AppProvider({ children }) {
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === 'INITIAL_SESSION' || event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'SIGNED_OUT' || event === 'USER_UPDATED') {
-        void restoreUser(session).finally(() => {
-          if (active) setAuthReady(true);
-        });
+        // Defer the profile query until Supabase finishes its auth-state callback.
+        setTimeout(() => {
+          void restoreUser(session)
+            .catch((error) => console.error('Session restoration failed:', error))
+            .finally(() => {
+              if (active) setAuthReady(true);
+            });
+        }, 0);
       }
     });
 
