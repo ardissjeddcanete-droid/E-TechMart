@@ -18,6 +18,7 @@ import {
   ArrowRight,
   Download,
   RefreshCw,
+  Plus, Search, Edit3, Trash2, X,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -40,7 +41,7 @@ import {
   cascadeContainer,
   cascadeItem,
 } from '../components/WaterfallUI';
-import { OrgAdminPortal } from './OrgAdminPortal';
+import { supabase, isSupabaseConfigured } from '../lib/supabase';
 
 export function AdminPortal() {
   const {
@@ -50,6 +51,8 @@ export function AdminPortal() {
     logout,
     organizations,
     products,
+    saveProduct,
+    deleteProduct,
     customers,
     orders,
     users,
@@ -60,11 +63,25 @@ export function AdminPortal() {
   } = useApp();
 
   const [tab, setTab] = useState('dashboard');
-  const [drillOrgId, setDrillOrgId] = useState(null);
   const [orgFilter, setOrgFilter] = useState('all');
   const [dateRange, setDateRange] = useState('30d');
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [etlRunning, setEtlRunning] = useState(false);
+  const [showProductForm, setShowProductForm] = useState(false);
+  const [editingProduct, setEditingProduct] = useState(null);
+  const [productSearch, setProductSearch] = useState('');
+  const [productError, setProductError] = useState('');
+  const [productSaving, setProductSaving] = useState(false);
+  const [productForm, setProductForm] = useState({
+    organizationId: organizations[0]?.id || '', sku: '', name: '', category: '',
+    brand: '', model: '', price: '', originalPrice: '', discountPct: 0,
+    restockLevel: 10, status: 'Active', description: '', warranty: '1 Year Official Warranty',
+    variants: [
+      { colorName: 'Black', hex: '#1E293B', sku: '', stock: 0, sold: 0, image: '' },
+      { colorName: 'Silver', hex: '#CBD5E1', sku: '', stock: 0, sold: 0, image: '' },
+      { colorName: 'Blue', hex: '#38BDF8', sku: '', stock: 0, sold: 0, image: '' },
+    ],
+  });
 
   const totalRevenue = useMemo(
     () => orders.reduce((s, o) => s + (o.status !== 'Cancelled' ? o.total : 0), 0),
@@ -241,26 +258,13 @@ export function AdminPortal() {
     }, 900);
   };
 
-  if (drillOrgId) {
-    return (
-      <OrgAdminPortal
-        organizationId={drillOrgId}
-        onBackToOrganizations={() => setDrillOrgId(null)}
-      />
-    );
-  }
-
   const navItems = [
     { id: 'dashboard', label: 'Central Dashboard', icon: LayoutDashboard },
     { id: 'dwbi', label: 'DW & BI Data Flow', icon: Database },
-    { id: 'organizations', label: 'Organizations', icon: Building2 },
     { id: 'products', label: 'All Products', icon: Package },
     { id: 'customers', label: 'All Customers', icon: Users },
     { id: 'transactions', label: 'All Transactions', icon: Receipt },
-    { id: 'inventory', label: 'Consolidated Inventory', icon: Boxes },
-    { id: 'reports', label: 'Consolidated Reports', icon: BarChart3 },
     { id: 'users', label: 'Users & Roles', icon: Shield },
-    { id: 'audit', label: 'Audit Log', icon: History },
     { id: 'settings', label: 'System Settings', icon: Settings },
   ];
 
@@ -469,102 +473,66 @@ export function AdminPortal() {
           </div>
         )}
 
-        {/* ORGANIZATIONS */}
-        {tab === 'organizations' && (
-          <div className="space-y-4">
-            <h1 className="text-2xl font-display font-bold">Organization Management</h1>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {orgMetrics.map((org) => (
-                <div key={org.id} className="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
-                  <div>
-                    <div className="text-xs font-bold uppercase tracking-wider" style={{ color: org.hex }}>
-                      {org.name}
-                    </div>
-                    <div className="text-sm text-slate-300 mt-1">Manager: <strong>{org.manager}</strong></div>
-                    <p className="text-xs text-slate-400 mt-1">{org.description}</p>
-                    <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
-                      <div className="p-2 rounded-xl bg-slate-900/50">
-                        <div className="text-slate-400">Sales</div>
-                        <div className="font-bold text-cyan-300">{formatPeso(org.sales)}</div>
-                      </div>
-                      <div className="p-2 rounded-xl bg-slate-900/50">
-                        <div className="text-slate-400">Products</div>
-                        <div className="font-bold">{org.productCount}</div>
-                      </div>
-                      <div className="p-2 rounded-xl bg-slate-900/50">
-                        <div className="text-slate-400">Orders</div>
-                        <div className="font-bold">{org.orderCount}</div>
-                      </div>
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => setDrillOrgId(org.id)}
-                    className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold flex items-center justify-center gap-2"
-                  >
-                    Open Organization Dashboard <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* ALL PRODUCTS */}
+        {/* ADMIN SELLER PRODUCT MANAGEMENT */}
         {tab === 'products' && (
-          <div className="space-y-4">
+          <div className="space-y-4 max-w-[1600px] mx-auto">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h1 className="text-2xl font-display font-bold">All Products (Cross-Organization)</h1>
-              <select
-                value={orgFilter}
-                onChange={(e) => setOrgFilter(e.target.value)}
-                className="px-3 py-2 rounded-xl glass-card text-xs outline-none"
-              >
-                <option value="all">All Organizations</option>
-                {organizations.map((o) => (
-                  <option key={o.id} value={o.id}>{o.name}</option>
-                ))}
-              </select>
+              <div><h1 className="text-2xl font-display font-bold">Product Management</h1><p className="text-xs text-slate-400 mt-1">Manage products across all four organizations.</p></div>
+              <button onClick={() => openProductForm()} className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white text-xs font-semibold flex items-center gap-2"><Plus className="w-4 h-4" /> Add New Product</button>
+            </div>
+            <div className="flex flex-wrap gap-3 items-center">
+              <div className="relative flex-1 min-w-[220px]"><Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" /><input value={productSearch} onChange={(e) => setProductSearch(e.target.value)} placeholder="Search name, SKU, brand, or model..." className="w-full pl-9 pr-3 py-2.5 rounded-xl glass-card text-xs outline-none" /></div>
+              <select value={orgFilter} onChange={(e) => setOrgFilter(e.target.value)} className="px-3 py-2.5 rounded-xl glass-card text-xs outline-none"><option value="all">All Organizations</option>{organizations.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</select>
+              <div className="text-xs text-slate-400">{products.filter((p) => (orgFilter === 'all' || p.organizationId === orgFilter) && [p.name,p.sku,p.brand,p.model].some((v) => String(v || '').toLowerCase().includes(productSearch.toLowerCase()))).length} products</div>
             </div>
             <div className="glass-card rounded-2xl overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-700/60 text-slate-400">
-                  <tr>
-                    <th className="p-3">SKU</th>
-                    <th className="p-3">Product</th>
-                    <th className="p-3">Colors</th>
-                    <th className="p-3">Organization</th>
-                    <th className="p-3">Price</th>
-                    <th className="p-3">Stock</th>
-                  </tr>
-                </thead>
+              <table className="w-full text-left text-xs min-w-[900px]"><thead className="border-b border-slate-700/60 text-slate-400"><tr><th className="p-3">Product</th><th className="p-3">SKU</th><th className="p-3">Organization</th><th className="p-3">Category</th><th className="p-3">Price</th><th className="p-3">Stock</th><th className="p-3">Status</th><th className="p-3 text-right">Actions</th></tr></thead>
                 <tbody className="divide-y divide-slate-800/60">
-                  {sortProductsCanonical(products)
-                    .filter((p) => (orgFilter === 'all' ? true : p.organizationId === orgFilter))
-                    .slice(0, 80)
-                    .map((p) => (
-                      <tr key={p.id}>
-                        <td className="p-3 font-mono text-slate-400">{p.sku}</td>
-                        <td className="p-3 font-semibold">{p.name}</td>
-                        <td className="p-3">
-                          <div className="flex items-center gap-1">
-                            {(p.variants || []).map((v) => (
-                              <span
-                                key={v.sku}
-                                title={`${v.colorName}: ${v.stock}`}
-                                className="w-3.5 h-3.5 rounded-full border border-white/40 inline-block"
-                                style={{ backgroundColor: v.hex }}
-                              />
-                            ))}
-                          </div>
-                        </td>
-                        <td className="p-3 text-slate-400">{p.organizationId}</td>
-                        <td className="p-3 text-cyan-300 font-semibold">{formatPeso(p.price)}</td>
-                        <td className="p-3"><WaterLevelGauge stock={p.stock} restockLevel={p.restockLevel} /></td>
-                      </tr>
-                    ))}
+                  {products.filter((p) => (orgFilter === 'all' || p.organizationId === orgFilter) && [p.name,p.sku,p.brand,p.model].some((v) => String(v || '').toLowerCase().includes(productSearch.toLowerCase()))).map((p) => (
+                    <tr key={p.id} className="hover:bg-slate-800/30">
+                      <td className="p-3"><div className="flex items-center gap-3"><img src={p.variants?.[0]?.image || ''} alt="" className="w-11 h-11 rounded-lg object-contain bg-white/90" onError={(e) => { e.currentTarget.style.display = 'none'; }} /><div><div className="font-semibold">{p.name}</div><div className="text-[10px] text-slate-400">{p.brand} {p.model}</div></div></div></td>
+                      <td className="p-3 font-mono text-slate-400">{p.sku}</td><td className="p-3 text-slate-400">{organizations.find((o) => o.id === p.organizationId)?.shortName || p.organizationId}</td><td className="p-3 text-slate-400">{p.category}</td><td className="p-3 text-cyan-300 font-semibold">{formatPeso(p.price)}</td><td className="p-3"><WaterLevelGauge stock={p.stock} restockLevel={p.restockLevel} /></td><td className="p-3">{p.status}</td>
+                      <td className="p-3 text-right whitespace-nowrap"><button onClick={() => openProductForm(p)} className="text-cyan-400 mr-3" title="Edit"><Edit3 className="w-4 h-4 inline" /></button><button onClick={() => handleDeleteProduct(p)} className="text-rose-400" title="Delete"><Trash2 className="w-4 h-4 inline" /></button></td>
+                    </tr>
+                  ))}
+                  {products.filter((p) => (orgFilter === 'all' || p.organizationId === orgFilter) && [p.name,p.sku,p.brand,p.model].some((v) => String(v || '').toLowerCase().includes(productSearch.toLowerCase()))).length === 0 && <tr><td colSpan="8" className="p-8 text-center text-slate-400">No products found.</td></tr>}
                 </tbody>
               </table>
             </div>
+            {showProductForm && (
+              <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-start justify-center overflow-y-auto p-4">
+                <form onSubmit={handleSaveProduct} className="glass-card rounded-2xl p-5 md:p-6 w-full max-w-4xl my-6 space-y-4">
+                  <div className="flex items-center justify-between"><div><h2 className="text-xl font-display font-bold">{editingProduct ? 'Edit Product' : 'Add New Product'}</h2><p className="text-xs text-slate-400 mt-1">Enter product details and upload a picture for each color variant.</p></div><button type="button" onClick={() => setShowProductForm(false)} className="p-2 rounded-lg hover:bg-slate-800"><X className="w-5 h-5" /></button></div>
+                  {productError && <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">{productError}</div>}
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <label className="text-xs text-slate-400 md:col-span-3">Organization<select required value={productForm.organizationId} onChange={(e) => setProductField('organizationId',e.target.value)} className="mt-1 w-full px-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100">{organizations.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</select></label>
+                    <label className="text-xs text-slate-400">Product name<input required value={productForm.name} onChange={(e) => setProductField('name',e.target.value)} className="mt-1 w-full px-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+                    <label className="text-xs text-slate-400">SKU<input required value={productForm.sku} onChange={(e) => { const sku=e.target.value; setProductField('sku',sku); setProductForm((prev) => ({...prev,sku,variants:prev.variants.map((v,i) => ({...v,sku:v.sku || (sku ? sku+'-C'+(i+1) : '')}))})); }} className="mt-1 w-full px-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+                    <label className="text-xs text-slate-400">Category<input required value={productForm.category} onChange={(e) => setProductField('category',e.target.value)} className="mt-1 w-full px-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+                    <label className="text-xs text-slate-400">Brand<input required value={productForm.brand} onChange={(e) => setProductField('brand',e.target.value)} className="mt-1 w-full px-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+                    <label className="text-xs text-slate-400">Model<input required value={productForm.model} onChange={(e) => setProductField('model',e.target.value)} className="mt-1 w-full px-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+                    <label className="text-xs text-slate-400">Price (₱)<input required min="0" type="number" step="0.01" value={productForm.price} onChange={(e) => setProductField('price',e.target.value)} className="mt-1 w-full px-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+                    <label className="text-xs text-slate-400">Original price<input min="0" type="number" step="0.01" value={productForm.originalPrice} onChange={(e) => setProductField('originalPrice',e.target.value)} className="mt-1 w-full px-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+                    <label className="text-xs text-slate-400">Discount %<input min="0" max="100" type="number" value={productForm.discountPct} onChange={(e) => setProductField('discountPct',e.target.value)} className="mt-1 w-full px-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+                    <label className="text-xs text-slate-400">Restock level<input min="0" type="number" value={productForm.restockLevel} onChange={(e) => setProductField('restockLevel',e.target.value)} className="mt-1 w-full px-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+                    <label className="text-xs text-slate-400">Status<select value={productForm.status} onChange={(e) => setProductField('status',e.target.value)} className="mt-1 w-full px-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100"><option>Active</option><option>Inactive</option></select></label>
+                    <label className="text-xs text-slate-400 md:col-span-3">Description<textarea rows="2" value={productForm.description} onChange={(e) => setProductField('description',e.target.value)} className="mt-1 w-full px-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+                  </div>
+                  <div className="border-t border-slate-700 pt-4 space-y-3"><div><h3 className="text-sm font-bold text-cyan-300">Variants & product pictures</h3><p className="text-[11px] text-slate-400">Add up to three color variants with separate pictures.</p></div>
+                    {productForm.variants.map((v,i) => (
+                      <div key={i} className="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl bg-slate-900/50">
+                        <label className="md:col-span-2 text-[11px] text-slate-400">Color<input required value={v.colorName} onChange={(e) => setVariantField(i,'colorName',e.target.value)} className="mt-1 w-full px-2 py-2 rounded bg-slate-950 border border-slate-700 text-slate-100" /></label>
+                        <label className="md:col-span-1 text-[11px] text-slate-400">Color code<input type="color" value={v.hex} onChange={(e) => setVariantField(i,'hex',e.target.value)} className="mt-1 w-full h-9 rounded bg-slate-950 border border-slate-700" /></label>
+                        <label className="md:col-span-3 text-[11px] text-slate-400">Variant SKU<input required value={v.sku} onChange={(e) => setVariantField(i,'sku',e.target.value)} className="mt-1 w-full px-2 py-2 rounded bg-slate-950 border border-slate-700 text-slate-100" /></label>
+                        <label className="md:col-span-1 text-[11px] text-slate-400">Stock<input min="0" type="number" value={v.stock} onChange={(e) => setVariantField(i,'stock',e.target.value)} className="mt-1 w-full px-2 py-2 rounded bg-slate-950 border border-slate-700 text-slate-100" /></label>
+                        <div className="md:col-span-5 flex items-center gap-3 min-w-0">{v.image && <img src={v.image} alt={v.colorName} className="w-16 h-16 rounded-lg object-contain bg-white p-1" />}<div className="min-w-0 flex-1"><label className="text-[11px] text-slate-400">Upload picture<input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => handleVariantImageUpload(i,e.target.files?.[0])} className="block mt-1 w-full text-[10px] text-slate-300 file:mr-2 file:rounded file:border-0 file:bg-cyan-500 file:px-2 file:py-1.5 file:text-slate-950" /></label><input value={v.image || ''} onChange={(e) => setVariantField(i,'image',e.target.value)} placeholder="Or paste image URL" className="mt-2 w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-700 text-slate-100 text-[10px]" /></div></div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="flex justify-end gap-2 pt-2"><button type="button" onClick={() => setShowProductForm(false)} className="px-4 py-2 rounded-xl bg-slate-800 text-xs">Cancel</button><button disabled={productSaving} type="submit" className="px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 font-semibold text-xs disabled:opacity-50">{productSaving ? 'Saving...' : editingProduct ? 'Save Changes' : 'Create Product'}</button></div>
+                </form>
+              </div>
+            )}
           </div>
         )}
 
@@ -634,101 +602,6 @@ export function AdminPortal() {
           </div>
         )}
 
-        {/* CONSOLIDATED INVENTORY */}
-        {tab === 'inventory' && (
-          <div className="space-y-4">
-            <h1 className="text-2xl font-display font-bold">Consolidated Inventory</h1>
-            <div className="glass-card rounded-2xl overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-700/60 text-slate-400">
-                  <tr>
-                    <th className="p-3">SKU</th>
-                    <th className="p-3">Product</th>
-                    <th className="p-3">Org</th>
-                    <th className="p-3">Water-Level Stock</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-800/60">
-                  {products.map((p) => (
-                    <tr key={p.id}>
-                      <td className="p-3 font-mono text-slate-400">{p.sku}</td>
-                      <td className="p-3 font-semibold">{p.name}</td>
-                      <td className="p-3 text-slate-400">{p.organizationId}</td>
-                      <td className="p-3"><WaterLevelGauge stock={p.stock} restockLevel={p.restockLevel} /></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
-
-        {/* CONSOLIDATED REPORTS */}
-        {tab === 'reports' && (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between">
-              <h1 className="text-2xl font-display font-bold">Consolidated Reports</h1>
-              <button className="px-3 py-2 rounded-xl glass-card text-xs font-semibold flex items-center gap-1.5">
-                <Download className="w-3.5 h-3.5 text-cyan-400" /> Export Consolidated Report
-              </button>
-            </div>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="glass-card rounded-2xl p-5">
-                <h2 className="font-display font-bold text-sm mb-4">Sales by Payment Method</h2>
-                <div className="h-64">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie data={paymentBreakdown} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={85} label>
-                        {paymentBreakdown.map((_, idx) => (
-                          <Cell key={idx} fill={COLORS[idx % COLORS.length]} />
-                        ))}
-                      </Pie>
-                      <Tooltip formatter={(v) => formatPeso(v)} />
-                    </PieChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-              <div className="glass-card rounded-2xl p-5 space-y-3">
-                <h2 className="font-display font-bold text-sm">Best-Selling Colors</h2>
-                <div className="h-64">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart
-                      data={(() => {
-                        const colorMap = {};
-                        products.forEach((p) =>
-                          (p.variants || []).forEach((v) => {
-                            if (!colorMap[v.colorName]) colorMap[v.colorName] = { name: v.colorName, sold: 0, hex: v.hex };
-                            colorMap[v.colorName].sold += v.sold || 0;
-                          })
-                        );
-                        return Object.values(colorMap).sort((a, b) => b.sold - a.sold).slice(0, 6);
-                      })()}
-                    >
-                      <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                      <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} />
-                      <YAxis stroke="#94a3b8" fontSize={11} />
-                      <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: 12 }} />
-                      <Bar dataKey="sold" radius={[8, 8, 0, 0]} fill="#22D3EE" />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-              <div className="glass-card rounded-2xl p-5 space-y-3 lg:col-span-2">
-                <h2 className="font-display font-bold text-sm">Best-Selling Products</h2>
-                {[...products]
-                  .sort((a, b) => b.sold - a.sold)
-                  .slice(0, 5)
-                  .map((p) => (
-                    <div key={p.id} className="flex items-center justify-between text-xs p-2.5 rounded-xl bg-slate-900/50">
-                      <span className="font-semibold">{p.name}</span>
-                      <span className="text-cyan-300 font-bold">{p.sold} sold</span>
-                    </div>
-                  ))}
-              </div>
-            </div>
-          </div>
-        )}
-
         {/* USERS & ROLES */}
         {tab === 'users' && (
           <div className="space-y-4">
@@ -758,35 +631,6 @@ export function AdminPortal() {
                           </button>
                         )}
                       </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
-
-        {/* AUDIT LOG */}
-        {tab === 'audit' && (
-          <div className="space-y-4">
-            <h1 className="text-2xl font-display font-bold">Audit & Activity Log</h1>
-            <div className="glass-card rounded-2xl overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-700/60 text-slate-400">
-                  <tr>
-                    <th className="p-3">Timestamp</th>
-                    <th className="p-3">Actor</th>
-                    <th className="p-3">Role</th>
-                    <th className="p-3">Action</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-800/60">
-                  {auditLogs.map((log) => (
-                    <tr key={log.id}>
-                      <td className="p-3 font-mono text-slate-400">{log.timestamp}</td>
-                      <td className="p-3 font-semibold">{log.actor}</td>
-                      <td className="p-3">{log.role}</td>
-                      <td className="p-3 text-cyan-300">{log.action}</td>
                     </tr>
                   ))}
                 </tbody>
