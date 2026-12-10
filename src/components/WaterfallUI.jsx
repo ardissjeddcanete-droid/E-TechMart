@@ -217,7 +217,7 @@ export function ProductVisual({ organizationId, category = '', name = '', varian
   const [imageFailed, setImageFailed] = useState(false);
   const hex = variant?.hex || '#22D3EE';
   const colorName = variant?.colorName || '';
-  const catLower = category.toLowerCase();
+  const catLower = String(category || '').toLowerCase();
   const productImage = typeof variant?.image === 'string' && (variant.image.startsWith('https://') || variant.image.startsWith('http://'))
     ? variant.image
     : null;
