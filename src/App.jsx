@@ -6,6 +6,33 @@ import { CustomerPortal } from './pages/CustomerPortal';
 import { OrgAdminPortal } from './pages/OrgAdminPortal';
 import { AdminPortal } from './pages/AdminPortal';
 
+class CustomerErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  componentDidCatch(error) {
+    console.error('Customer module render failed:', error);
+  }
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen bg-[#0B1220] text-slate-100 flex items-center justify-center p-6">
+          <div className="max-w-lg w-full glass-card rounded-2xl p-7 text-center space-y-3">
+            <h1 className="text-xl font-bold">Customer Store Temporarily Unavailable</h1>
+            <p className="text-sm text-slate-400">The store encountered a display error. Your account and orders have not been deleted. Please refresh to try again.</p>
+            <button onClick={() => window.location.reload()} className="px-5 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-semibold text-sm">Refresh Store</button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 function AppRouter() {
   const { currentUser, authReady } = useApp();
 
@@ -21,11 +48,11 @@ function AppRouter() {
     return <CustomerPortal />;
   }
 
-  if (currentUser.role === 'org_admin') {
+  if (role === 'org_admin') {
     return <OrgAdminPortal organizationId={currentUser.organizationId} />;
   }
 
-  if (currentUser.role === 'admin') {
+  if (role === 'admin' || role === 'super_admin') {
     return <AdminPortal />;
   }
 
