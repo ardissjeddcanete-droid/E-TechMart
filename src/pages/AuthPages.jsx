@@ -27,10 +27,11 @@ export function AuthPages({ onLoginSuccess }) {
   const [phone, setPhone] = useState('');
   const [address, setAddress] = useState('');
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
     setError('');
-    const res = login(email, password);
+    setInfo('');
+    const res = await login(email, password);
     if (!res.ok) {
       setError(res.error);
       return;
@@ -38,23 +39,30 @@ export function AuthPages({ onLoginSuccess }) {
     onLoginSuccess(res.user);
   };
 
-  const handleQuickDemo = (demoUser) => {
+  const handleQuickDemo = async (demoUser) => {
     setEmail(demoUser.email);
     setPassword(demoUser.password);
-    const res = login(demoUser.email, demoUser.password);
+    const res = await login(demoUser.email, demoUser.password);
     if (res.ok) onLoginSuccess(res.user);
+    else setError(res.error);
   };
 
-  const handleRegister = (e) => {
+  const handleRegister = async (e) => {
     e.preventDefault();
     setError('');
     if (!name || !email || !password) {
       setError('Please fill in all required fields.');
       return;
     }
-    const res = registerCustomer({ name, email, password, phone, address });
+    const res = await registerCustomer({ name, email, password, phone, address });
     if (!res.ok) {
       setError(res.error);
+      return;
+    }
+    if (res.needsEmailConfirmation) {
+      setMode('login');
+      setPassword('');
+      setInfo('Your account has been created. Please check your email to confirm your account, then sign in.');
       return;
     }
     onLoginSuccess(res.user);
