@@ -196,7 +196,7 @@ export function AppProvider({ children }) {
       const usernameMatch = u.username?.toLowerCase() === identifier
         || u.email?.split('@')[0]?.toLowerCase() === identifier;
       // Backward-compatible demo credential for the central Admin account.
-      const adminDemoMatch = identifier === 'admin123' && u.role === 'super_admin' && password === 'admin123';
+      const adminDemoMatch = identifier === 'admin123' && u.role === 'super_admin' && password === 'password123';
       return (emailMatch || usernameMatch || adminDemoMatch) && (u.password === password || adminDemoMatch);
     });
     if (!found) return { ok: false, error: 'Invalid email/username or password.' };
