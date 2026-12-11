@@ -7,6 +7,9 @@ import {
   Package,
   Users,
   Receipt,
+  Truck,
+  CreditCard,
+  RotateCcw,
   Boxes,
   BarChart3,
   Shield,
@@ -265,6 +268,23 @@ export function AdminPortal() {
       address: order.address || '',
       phone: order.phone || '',
       status: order.status || 'Pending Approval',
+      paymentStatus: order.paymentStatus || (String(order.paymentMethod || '').toLowerCase().includes('cash on delivery') ? 'Pending Collection' : 'Pending Verification'),
+      paymentReference: order.paymentReference || '',
+      paymentProofUrl: order.paymentProofUrl || '',
+      paymentVerifiedAt: order.paymentVerifiedAt || '',
+      paymentNotes: order.paymentNotes || '',
+      fulfillmentStatus: order.fulfillmentStatus || 'Unfulfilled',
+      courier: order.courier || '',
+      trackingNumber: order.trackingNumber || '',
+      shippedAt: order.shippedAt || '',
+      deliveredAt: order.deliveredAt || '',
+      returnStatus: order.returnStatus || 'None',
+      returnReason: order.returnReason || '',
+      returnResolution: order.returnResolution || '',
+      refundAmount: order.refundAmount == null ? '' : String(order.refundAmount),
+      refundStatus: order.refundStatus || 'Not Requested',
+      refundReference: order.refundReference || '',
+      adminNotes: order.adminNotes || '',
     });
     setTransactionError('');
   };
@@ -289,6 +309,14 @@ export function AdminPortal() {
     }
   };
 
+  const handleManagementUpdate = async (order, changes) => {
+    try {
+      await updateOrderDetails(order.id, changes);
+    } catch (error) {
+      window.alert(error.message || 'Could not update this order.');
+    }
+  };
+
   const handleQuickApproval = async (order) => {
     try {
       await updateOrderStatus(order.id, 'Approved');
@@ -310,6 +338,9 @@ export function AdminPortal() {
     { id: 'products', label: 'All Products', icon: Package },
     { id: 'customers', label: 'All Customers', icon: Users },
     { id: 'transactions', label: 'All Transactions', icon: Receipt },
+    { id: 'fulfillment', label: 'Order Fulfillment', icon: Truck },
+    { id: 'payments', label: 'Payment Verification', icon: CreditCard },
+    { id: 'returns', label: 'Returns & Refunds', icon: RotateCcw },
     { id: 'inventory', label: 'Inventory Management', icon: Boxes },
     { id: 'reports', label: 'Sales & Reports', icon: BarChart3 },
     { id: 'settings', label: 'System Settings', icon: Settings },
@@ -594,6 +625,104 @@ export function AdminPortal() {
           </div>
         )}
 
+        {/* ORDER FULFILLMENT MANAGEMENT */}
+        {tab === 'fulfillment' && (
+          <div className="space-y-5 max-w-[1600px] mx-auto">
+            <div>
+              <h1 className="text-2xl font-display font-bold">Order Fulfillment Management</h1>
+              <p className="text-xs text-slate-400 mt-1">Approve, prepare, dispatch, and track customer orders through delivery.</p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="glass-card rounded-2xl p-4"><div className="text-xs text-slate-400">Awaiting Approval</div><div className="text-2xl font-bold text-amber-300 mt-1">{orders.filter(o => ['Pending Approval','Placed'].includes(o.status)).length}</div></div>
+              <div className="glass-card rounded-2xl p-4"><div className="text-xs text-slate-400">Being Prepared</div><div className="text-2xl font-bold text-cyan-300 mt-1">{orders.filter(o => ['Processing','Packed'].includes(o.fulfillmentStatus || o.status)).length}</div></div>
+              <div className="glass-card rounded-2xl p-4"><div className="text-xs text-slate-400">In Transit</div><div className="text-2xl font-bold text-indigo-300 mt-1">{orders.filter(o => (o.fulfillmentStatus || o.status) === 'Shipped').length}</div></div>
+            </div>
+            <div className="glass-card rounded-2xl overflow-x-auto">
+              <table className="w-full min-w-[900px] text-left text-xs">
+                <thead className="border-b border-slate-700/60 text-slate-400"><tr><th className="p-3">Order</th><th className="p-3">Customer</th><th className="p-3">Courier / Tracking</th><th className="p-3">Fulfillment</th><th className="p-3">Order Total</th><th className="p-3 text-right">Manage</th></tr></thead>
+                <tbody className="divide-y divide-slate-800/60">
+                  {orders.map(o => <tr key={o.id}>
+                    <td className="p-3"><div className="font-mono text-cyan-300">{o.id}</div><div className="text-slate-500 mt-1">{o.date || 'Date unavailable'}</div></td>
+                    <td className="p-3"><div className="font-semibold">{o.customerName || 'Customer'}</div><div className="text-slate-500">{o.phone || 'No contact number'}</div></td>
+                    <td className="p-3"><div>{o.courier || 'Not assigned'}</div><div className="font-mono text-slate-500 mt-1">{o.trackingNumber || 'No tracking number'}</div></td>
+                    <td className="p-3"><select value={o.fulfillmentStatus || 'Unfulfilled'} onChange={e => { const value=e.target.value; const now=new Date().toISOString(); handleManagementUpdate(o,{fulfillmentStatus:value,status:value==='Unfulfilled'?o.status:value,shippedAt:value==='Shipped'?now:o.shippedAt,deliveredAt:value==='Delivered'?now:o.deliveredAt}); }} className="px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100">{['Unfulfilled','Processing','Packed','Shipped','Delivered','Cancelled'].map(v=><option key={v}>{v}</option>)}</select></td>
+                    <td className="p-3 font-semibold">{formatPeso(o.total || 0)}</td>
+                    <td className="p-3 text-right"><button onClick={() => openTransactionEditor(o)} className="px-3 py-1.5 rounded-lg bg-cyan-500/15 text-cyan-300">Edit delivery</button></td>
+                  </tr>)}
+                  {!orders.length && <tr><td colSpan={6} className="p-8 text-center text-slate-400">No orders to fulfill yet.</td></tr>}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {/* PAYMENT VERIFICATION */}
+        {tab === 'payments' && (
+          <div className="space-y-5 max-w-[1600px] mx-auto">
+            <div>
+              <h1 className="text-2xl font-display font-bold">Payment Verification</h1>
+              <p className="text-xs text-slate-400 mt-1">Review payment references and proof links, then record verification decisions.</p>
+              <p className="text-[11px] text-amber-300 mt-2">Manual recording only: this does not collect money or connect to a payment gateway.</p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="glass-card rounded-2xl p-4"><div className="text-xs text-slate-400">Needs Verification</div><div className="text-2xl font-bold text-amber-300 mt-1">{orders.filter(o => ['Pending Verification','Pending Collection'].includes(o.paymentStatus || 'Pending Verification')).length}</div></div>
+              <div className="glass-card rounded-2xl p-4"><div className="text-xs text-slate-400">Verified / Paid</div><div className="text-2xl font-bold text-emerald-300 mt-1">{orders.filter(o => ['Verified','Paid','Collected'].includes(o.paymentStatus)).length}</div></div>
+              <div className="glass-card rounded-2xl p-4"><div className="text-xs text-slate-400">Failed / Disputed</div><div className="text-2xl font-bold text-rose-300 mt-1">{orders.filter(o => ['Failed','Disputed'].includes(o.paymentStatus)).length}</div></div>
+            </div>
+            <div className="glass-card rounded-2xl overflow-x-auto">
+              <table className="w-full min-w-[950px] text-left text-xs">
+                <thead className="border-b border-slate-700/60 text-slate-400"><tr><th className="p-3">Order / Customer</th><th className="p-3">Method</th><th className="p-3">Amount</th><th className="p-3">Reference</th><th className="p-3">Proof</th><th className="p-3">Payment Status</th><th className="p-3 text-right">Action</th></tr></thead>
+                <tbody className="divide-y divide-slate-800/60">
+                  {orders.map(o => <tr key={o.id}>
+                    <td className="p-3"><div className="font-mono text-cyan-300">{o.id}</div><div className="mt-1">{o.customerName || 'Customer'}</div></td>
+                    <td className="p-3">{o.paymentMethod}</td><td className="p-3 font-semibold">{formatPeso(o.total || 0)}</td>
+                    <td className="p-3 font-mono text-slate-400">{o.paymentReference || '—'}</td>
+                    <td className="p-3">{o.paymentProofUrl ? <a href={o.paymentProofUrl} target="_blank" rel="noreferrer" className="text-cyan-300 underline">View proof</a> : <span className="text-slate-500">Not provided</span>}</td>
+                    <td className="p-3"><span className={`px-2 py-1 rounded-full ${['Verified','Paid','Collected'].includes(o.paymentStatus) ? 'bg-emerald-500/15 text-emerald-300' : ['Failed','Disputed'].includes(o.paymentStatus) ? 'bg-rose-500/15 text-rose-300' : 'bg-amber-500/15 text-amber-300'}`}>{o.paymentStatus || 'Pending Verification'}</span></td>
+                    <td className="p-3 text-right whitespace-nowrap"><button onClick={() => handleManagementUpdate(o,{paymentStatus:o.paymentMethod==='Cash on Delivery'?'Collected':'Verified',paymentVerifiedAt:new Date().toISOString()})} className="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 mr-1">{o.paymentMethod==='Cash on Delivery'?'Mark Collected':'Verify'}</button><button onClick={() => openTransactionEditor(o)} className="px-2.5 py-1.5 rounded-lg bg-cyan-500/15 text-cyan-300">Manage</button></td>
+                  </tr>)}
+                  {!orders.length && <tr><td colSpan={7} className="p-8 text-center text-slate-400">No payment records yet.</td></tr>}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {/* RETURNS AND REFUNDS */}
+        {tab === 'returns' && (
+          <div className="space-y-5 max-w-[1600px] mx-auto">
+            <div>
+              <h1 className="text-2xl font-display font-bold">Returns & Refunds Management</h1>
+              <p className="text-xs text-slate-400 mt-1">Record return requests, review reasons, and track refund decisions.</p>
+              <p className="text-[11px] text-amber-300 mt-2">Refund statuses are administrative records only; no money is transferred automatically.</p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="glass-card rounded-2xl p-4"><div className="text-xs text-slate-400">Return Requests</div><div className="text-2xl font-bold text-amber-300 mt-1">{orders.filter(o => !['None','Rejected','Completed'].includes(o.returnStatus || 'None')).length}</div></div>
+              <div className="glass-card rounded-2xl p-4"><div className="text-xs text-slate-400">Approved Returns</div><div className="text-2xl font-bold text-cyan-300 mt-1">{orders.filter(o => o.returnStatus === 'Approved').length}</div></div>
+              <div className="glass-card rounded-2xl p-4"><div className="text-xs text-slate-400">Refunded</div><div className="text-2xl font-bold text-emerald-300 mt-1">{orders.filter(o => o.refundStatus === 'Refunded').length}</div></div>
+            </div>
+            <div className="glass-card rounded-2xl overflow-x-auto">
+              <table className="w-full min-w-[1000px] text-left text-xs">
+                <thead className="border-b border-slate-700/60 text-slate-400"><tr><th className="p-3">Order / Customer</th><th className="p-3">Order Total</th><th className="p-3">Return Reason</th><th className="p-3">Return Status</th><th className="p-3">Refund Status</th><th className="p-3 text-right">Actions</th></tr></thead>
+                <tbody className="divide-y divide-slate-800/60">
+                  {orders.map(o => <tr key={o.id}>
+                    <td className="p-3"><div className="font-mono text-cyan-300">{o.id}</div><div className="mt-1">{o.customerName || 'Customer'}</div></td>
+                    <td className="p-3 font-semibold">{formatPeso(o.total || 0)}</td><td className="p-3 text-slate-400 max-w-[220px] truncate">{o.returnReason || 'No reason recorded'}</td>
+                    <td className="p-3">{o.returnStatus || 'None'}</td><td className="p-3">{o.refundStatus || 'Not Requested'}</td>
+                    <td className="p-3 text-right whitespace-nowrap">
+                      {(!o.returnStatus || o.returnStatus==='None') && <button onClick={() => { openTransactionEditor(o); setTransactionForm(v => ({...v,returnStatus:'Requested'})); }} className="px-2 py-1.5 rounded-lg bg-amber-500/15 text-amber-300 mr-1">Record Return</button>}
+                      {o.returnStatus==='Requested' && <><button onClick={() => handleManagementUpdate(o,{returnStatus:'Approved',refundStatus:'Pending'})} className="px-2 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 mr-1">Approve</button><button onClick={() => handleManagementUpdate(o,{returnStatus:'Rejected'})} className="px-2 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 mr-1">Reject</button></>}
+                      {o.returnStatus==='Approved' && <button onClick={() => handleManagementUpdate(o,{returnStatus:'Completed',refundStatus:'Refunded',refundAmount:o.refundAmount===''||o.refundAmount==null?o.total:o.refundAmount})} className="px-2 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 mr-1">Record Refund</button>}
+                      <button onClick={() => openTransactionEditor(o)} className="px-2 py-1.5 rounded-lg bg-cyan-500/15 text-cyan-300">Manage</button>
+                    </td>
+                  </tr>)}
+                  {!orders.length && <tr><td colSpan={6} className="p-8 text-center text-slate-400">No orders are available for return management.</td></tr>}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
         {/* INVENTORY MANAGEMENT */}
         {tab === 'inventory' && (
           <div className="space-y-5 max-w-[1600px] mx-auto">
@@ -686,7 +815,7 @@ export function AdminPortal() {
 
       {selectedTransaction && transactionForm && (
         <div className="fixed inset-0 z-[60] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <form onSubmit={handleSaveTransaction} className="glass-card rounded-2xl p-6 max-w-2xl w-full space-y-4 my-8">
+          <form onSubmit={handleSaveTransaction} className="glass-card rounded-2xl p-6 max-w-4xl w-full space-y-4 my-8">
             <div className="flex items-start justify-between gap-3">
               <div><h2 className="text-xl font-display font-bold">Manage Transaction</h2><p className="text-xs text-cyan-300 font-mono mt-1">{selectedTransaction.id}</p></div>
               <button type="button" onClick={() => { setSelectedTransaction(null); setTransactionForm(null); }} className="p-2 rounded-lg hover:bg-slate-800"><X className="w-4 h-4" /></button>
@@ -704,6 +833,20 @@ export function AdminPortal() {
               <label className="text-xs text-slate-400">Payment method<select value={transactionForm.paymentMethod} onChange={(e) => setTransactionForm((v) => ({ ...v, paymentMethod: e.target.value }))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100"><option>GCash</option><option>Cash on Delivery</option><option>Bank Transfer</option><option>Credit/Debit Card</option></select></label>
               <label className="text-xs text-slate-400">Order total (₱)<input required min="0" step="0.01" type="number" value={transactionForm.total} onChange={(e) => setTransactionForm((v) => ({ ...v, total: e.target.value }))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
               <label className="text-xs text-slate-400 md:col-span-2">Delivery address<textarea rows="2" value={transactionForm.address} onChange={(e) => setTransactionForm((v) => ({ ...v, address: e.target.value }))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+              <label className="text-xs text-slate-400">Payment status<select value={transactionForm.paymentStatus} onChange={(e) => setTransactionForm(v => ({...v,paymentStatus:e.target.value}))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100">{['Pending Verification','Verified','Pending Collection','Collected','Failed','Disputed'].map(v=><option key={v}>{v}</option>)}</select></label>
+              <label className="text-xs text-slate-400">Payment reference<input value={transactionForm.paymentReference} onChange={e=>setTransactionForm(v=>({...v,paymentReference:e.target.value}))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+              <label className="text-xs text-slate-400 md:col-span-2">Payment proof URL<input type="url" value={transactionForm.paymentProofUrl} onChange={e=>setTransactionForm(v=>({...v,paymentProofUrl:e.target.value}))} placeholder="https://..." className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+              <label className="text-xs text-slate-400 md:col-span-2">Payment notes<textarea rows="2" value={transactionForm.paymentNotes} onChange={e=>setTransactionForm(v=>({...v,paymentNotes:e.target.value}))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+              <label className="text-xs text-slate-400">Fulfillment status<select value={transactionForm.fulfillmentStatus} onChange={e=>setTransactionForm(v=>({...v,fulfillmentStatus:e.target.value}))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100">{['Unfulfilled','Processing','Packed','Shipped','Delivered','Cancelled'].map(v=><option key={v}>{v}</option>)}</select></label>
+              <label className="text-xs text-slate-400">Courier<input value={transactionForm.courier} onChange={e=>setTransactionForm(v=>({...v,courier:e.target.value}))} placeholder="e.g. J&T Express" className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+              <label className="text-xs text-slate-400 md:col-span-2">Tracking number<input value={transactionForm.trackingNumber} onChange={e=>setTransactionForm(v=>({...v,trackingNumber:e.target.value}))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+              <label className="text-xs text-slate-400">Return status<select value={transactionForm.returnStatus} onChange={e=>setTransactionForm(v=>({...v,returnStatus:e.target.value}))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100">{['None','Requested','Approved','Rejected','Completed'].map(v=><option key={v}>{v}</option>)}</select></label>
+              <label className="text-xs text-slate-400">Refund status<select value={transactionForm.refundStatus} onChange={e=>setTransactionForm(v=>({...v,refundStatus:e.target.value}))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100">{['Not Requested','Pending','Processing','Refunded','Rejected'].map(v=><option key={v}>{v}</option>)}</select></label>
+              <label className="text-xs text-slate-400 md:col-span-2">Return reason<textarea rows="2" value={transactionForm.returnReason} onChange={e=>setTransactionForm(v=>({...v,returnReason:e.target.value}))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+              <label className="text-xs text-slate-400 md:col-span-2">Return resolution<textarea rows="2" value={transactionForm.returnResolution} onChange={e=>setTransactionForm(v=>({...v,returnResolution:e.target.value}))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+              <label className="text-xs text-slate-400">Refund amount (₱)<input type="number" min="0" step="0.01" value={transactionForm.refundAmount} onChange={e=>setTransactionForm(v=>({...v,refundAmount:e.target.value}))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+              <label className="text-xs text-slate-400">Refund reference<input value={transactionForm.refundReference} onChange={e=>setTransactionForm(v=>({...v,refundReference:e.target.value}))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
+              <label className="text-xs text-slate-400 md:col-span-2">Admin notes<textarea rows="2" value={transactionForm.adminNotes} onChange={e=>setTransactionForm(v=>({...v,adminNotes:e.target.value}))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
               <label className="text-xs text-slate-400 md:col-span-2">Transaction status<select value={transactionForm.status} onChange={(e) => setTransactionForm((v) => ({ ...v, status: e.target.value }))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100">{['Pending Approval', 'Approved', 'Processing', 'Packed', 'Shipped', 'Delivered', 'Cancelled', 'Refunded'].map((status) => <option key={status}>{status}</option>)}</select></label>
             </div>
             {transactionError && <p className="text-xs text-rose-300">{transactionError}</p>}
