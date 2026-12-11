@@ -307,11 +307,11 @@ export function AdminPortal() {
 
   const navItems = [
     { id: 'dashboard', label: 'Central Dashboard', icon: LayoutDashboard },
-    { id: 'dwbi', label: 'DW & BI Data Flow', icon: Database },
     { id: 'products', label: 'All Products', icon: Package },
     { id: 'customers', label: 'All Customers', icon: Users },
     { id: 'transactions', label: 'All Transactions', icon: Receipt },
-    { id: 'users', label: 'Users & Roles', icon: Shield },
+    { id: 'inventory', label: 'Inventory Management', icon: Boxes },
+    { id: 'reports', label: 'Sales & Reports', icon: BarChart3 },
     { id: 'settings', label: 'System Settings', icon: Settings },
   ];
 
@@ -322,9 +322,9 @@ export function AdminPortal() {
         <div>
           <ETechMartLogo size="sm" animated={false} />
           <div className="admin-profile mt-4 mb-4 p-3 rounded-xl">
-            <div className="text-[10px] uppercase tracking-[0.16em] text-blue-400 font-semibold">Administrator</div>
+            <div className="text-[10px] uppercase tracking-[0.16em] text-blue-400 font-semibold">Main Administrator</div>
             <div className="font-display font-bold text-sm mt-0.5">{currentUser?.name || 'Saldo, Gabriel'}</div>
-            <div className="text-[11px] text-slate-400">Company Owner • All 4 Orgs</div>
+            <div className="text-[11px] text-slate-400">Store Owner • Full Access • All 4 Orgs</div>
           </div>
 
           <nav className="admin-nav space-y-1">
@@ -443,81 +443,6 @@ export function AdminPortal() {
               </div>
             </div>
           </motion.div>
-        )}
-
-        {/* DW AND BI DATA FLOW SCREEN */}
-        {tab === 'dwbi' && (
-          <div className="space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <h1 className="text-2xl font-display font-bold">DW & BI Waterfall Architecture</h1>
-                <p className="text-xs text-slate-400">Organization Databases → ETL Pipeline → Central Data Warehouse → BI Dashboard</p>
-              </div>
-              <select
-                value={dateRange}
-                onChange={(e) => setDateRange(e.target.value)}
-                className="px-3 py-2 rounded-xl glass-card text-xs outline-none"
-              >
-                <option value="7d">Last 7 Days</option>
-                <option value="30d">Last 30 Days</option>
-                <option value="90d">Last 90 Days</option>
-              </select>
-            </div>
-
-            {/* BI KPIs */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="glass-card rounded-2xl p-4">
-                <div className="text-xs text-slate-400">DW Total Revenue</div>
-                <div className="text-2xl font-display font-bold text-cyan-300 mt-1">{formatPeso(totalRevenue)}</div>
-              </div>
-              <div className="glass-card rounded-2xl p-4">
-                <div className="text-xs text-slate-400">Average Order Value</div>
-                <div className="text-2xl font-display font-bold text-indigo-300 mt-1">{formatPeso(avgOrderValue)}</div>
-              </div>
-              <div className="glass-card rounded-2xl p-4">
-                <div className="text-xs text-slate-400">Conversion Rate</div>
-                <div className="text-2xl font-display font-bold text-teal-300 mt-1">4.8%</div>
-              </div>
-              <div className="glass-card rounded-2xl p-4">
-                <div className="text-xs text-slate-400">Stock Turnover</div>
-                <div className="text-2xl font-display font-bold text-sky-300 mt-1">{stockTurnover}×</div>
-              </div>
-            </div>
-
-            {/* Animated Waterfall Data-Flow Diagram */}
-            <div className="glass-card rounded-2xl p-6 space-y-6">
-              <h2 className="font-display font-bold text-sm">Live ETL Waterfall Pipeline</h2>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-                {orgMetrics.map((org) => (
-                  <div key={org.id} className="p-3 rounded-xl bg-slate-900/60 border border-slate-700/60 space-y-1">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold" style={{ color: org.hex }}>{org.dbNode}</span>
-                      <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-                    </div>
-                    <div className="text-xs font-semibold">{org.shortName}</div>
-                    <div className="text-[11px] text-slate-400">Synced: {org.lastSynced}</div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex justify-center">
-                <motion.div
-                  animate={{ y: [0, 6, 0] }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
-                  className="px-6 py-2.5 rounded-full bg-gradient-to-r from-cyan-500/20 to-indigo-500/20 border border-cyan-400/40 text-xs font-semibold text-cyan-300"
-                >
-                  ↓ ETL Extract, Transform & Load (Schema Harmonization) ↓
-                </motion.div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-cyan-500/15 via-indigo-500/15 to-sky-500/15 border border-cyan-400/30 text-center">
-                <div className="font-display font-bold text-base text-cyan-300">Central E-TechMart Data Warehouse</div>
-                <div className="text-xs text-slate-400 mt-1">
-                  Fact_Sales • Dim_Product • Dim_Customer • Dim_Organization • Dim_Time
-                </div>
-              </div>
-            </div>
-          </div>
         )}
 
         {/* ADMIN SELLER PRODUCT MANAGEMENT */}
@@ -653,39 +578,77 @@ export function AdminPortal() {
           </div>
         )}
 
-        {/* USERS & ROLES */}
-        {tab === 'users' && (
-          <div className="space-y-4">
-            <h1 className="text-2xl font-display font-bold">User & Role Management</h1>
+        {/* INVENTORY MANAGEMENT */}
+        {tab === 'inventory' && (
+          <div className="space-y-5 max-w-[1600px] mx-auto">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h1 className="text-2xl font-display font-bold">Inventory Management</h1>
+                <p className="text-xs text-slate-400 mt-1">Central stock control across all four organizations.</p>
+              </div>
+              <button onClick={() => { setOrgFilter('all'); setTab('products'); }} className="px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 text-xs font-semibold">Manage Products</button>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="glass-card rounded-2xl p-4"><div className="text-xs text-slate-400">Total Units in Stock</div><div className="text-2xl font-display font-bold text-cyan-300 mt-1">{totalStock.toLocaleString()}</div></div>
+              <div className="glass-card rounded-2xl p-4"><div className="text-xs text-slate-400">Products Tracked</div><div className="text-2xl font-display font-bold mt-1">{products.length}</div></div>
+              <div className="glass-card rounded-2xl p-4"><div className="text-xs text-slate-400">Low-stock Products</div><div className="text-2xl font-display font-bold text-amber-300 mt-1">{products.filter((p) => Number(p.stock || 0) <= Number(p.restockLevel || 0)).length}</div></div>
+            </div>
             <div className="glass-card rounded-2xl overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-700/60 text-slate-400">
-                  <tr>
-                    <th className="p-3">Name</th>
-                    <th className="p-3">Email</th>
-                    <th className="p-3">Role</th>
-                    <th className="p-3">Status</th>
-                    <th className="p-3 text-right">Action</th>
-                  </tr>
-                </thead>
+              <table className="w-full min-w-[760px] text-left text-xs">
+                <thead className="border-b border-slate-700/60 text-slate-400"><tr><th className="p-3">Product</th><th className="p-3">Organization</th><th className="p-3">SKU</th><th className="p-3">Stock</th><th className="p-3">Restock Level</th><th className="p-3">Status</th><th className="p-3 text-right">Action</th></tr></thead>
                 <tbody className="divide-y divide-slate-800/60">
-                  {users.map((u) => (
-                    <tr key={u.id}>
-                      <td className="p-3 font-semibold">{u.name}</td>
-                      <td className="p-3 text-slate-400">{u.email}</td>
-                      <td className="p-3 capitalize">{u.role.replace('_', ' ')}</td>
-                      <td className="p-3">{u.status}</td>
-                      <td className="p-3 text-right">
-                        {u.role !== 'admin' && (
-                          <button onClick={() => toggleUserStatus(u.id)} className="text-cyan-400 hover:underline">
-                            {u.status === 'Active' ? 'Deactivate' : 'Activate'}
-                          </button>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
+                  {[...products].sort((a,b) => Number(a.stock || 0) - Number(b.stock || 0)).map((product) => {
+                    const low = Number(product.stock || 0) <= Number(product.restockLevel || 0);
+                    return <tr key={product.id} className="hover:bg-slate-800/30">
+                      <td className="p-3"><div className="font-semibold">{product.name}</div><div className="text-slate-500">{product.brand} {product.model}</div></td>
+                      <td className="p-3 text-slate-400">{organizations.find((org) => org.id === product.organizationId)?.shortName || product.organizationId}</td>
+                      <td className="p-3 font-mono text-slate-400">{product.sku}</td>
+                      <td className={`p-3 font-bold ${low ? 'text-amber-300' : 'text-emerald-300'}`}>{Number(product.stock || 0)}</td>
+                      <td className="p-3 text-slate-400">{Number(product.restockLevel || 0)}</td>
+                      <td className="p-3"><span className={`px-2 py-1 rounded-full ${low ? 'bg-amber-500/15 text-amber-300' : 'bg-emerald-500/15 text-emerald-300'}`}>{low ? 'Low Stock' : 'In Stock'}</span></td>
+                      <td className="p-3 text-right"><button onClick={() => openProductForm(product)} className="px-2.5 py-1.5 rounded-lg bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25"><Edit3 className="w-3.5 h-3.5 inline mr-1" />Adjust</button></td>
+                    </tr>;
+                  })}
+                  {!products.length && <tr><td colSpan={7} className="p-8 text-center text-slate-400">No products found.</td></tr>}
                 </tbody>
               </table>
+            </div>
+          </div>
+        )}
+
+        {/* SALES & REPORTS */}
+        {tab === 'reports' && (
+          <div className="space-y-5 max-w-[1600px] mx-auto">
+            <div>
+              <h1 className="text-2xl font-display font-bold">Sales & Reports</h1>
+              <p className="text-xs text-slate-400 mt-1">Business performance overview for the entire E-TechMart store.</p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="glass-card rounded-2xl p-4"><div className="text-xs text-slate-400">Recorded Revenue</div><div className="text-2xl font-display font-bold text-cyan-300 mt-1">{formatPeso(totalRevenue)}</div></div>
+              <div className="glass-card rounded-2xl p-4"><div className="text-xs text-slate-400">Total Orders</div><div className="text-2xl font-display font-bold mt-1">{orders.length}</div></div>
+              <div className="glass-card rounded-2xl p-4"><div className="text-xs text-slate-400">Average Order Value</div><div className="text-2xl font-display font-bold text-indigo-300 mt-1">{formatPeso(avgOrderValue)}</div></div>
+            </div>
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+              <div className="glass-card rounded-2xl p-5">
+                <h2 className="font-display font-bold text-sm mb-4">Revenue by Organization</h2>
+                <div className="h-72">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={orgMetrics}><CartesianGrid strokeDasharray="3 3" stroke="#334155" /><XAxis dataKey="shortName" stroke="#94A3B8" tick={{fontSize:10}} /><YAxis stroke="#94A3B8" tick={{fontSize:10}} /><Tooltip formatter={(value) => formatPeso(value)} contentStyle={{background:'#0F172A',border:'1px solid #334155',borderRadius:12}} /><Bar dataKey="sales" name="Revenue" fill="#22D3EE" radius={[6,6,0,0]} /></BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+              <div className="glass-card rounded-2xl p-5">
+                <h2 className="font-display font-bold text-sm mb-4">Order Status Breakdown</h2>
+                <div className="h-72">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart><Pie data={Object.entries(orders.reduce((acc, order) => { const status = order.status || 'Unknown'; acc[status] = (acc[status] || 0) + 1; return acc; }, {})).map(([name, value]) => ({name, value}))} dataKey="value" nameKey="name" outerRadius={95} label>{Object.keys(orders.reduce((acc, order) => { acc[order.status || 'Unknown'] = true; return acc; }, {})).map((status, index) => <Cell key={status} fill={COLORS[index % COLORS.length]} />)}</Pie><Tooltip contentStyle={{background:'#0F172A',border:'1px solid #334155',borderRadius:12}} /></PieChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
+            <div className="glass-card rounded-2xl overflow-x-auto">
+              <h2 className="font-display font-bold text-sm p-4">Organization Performance</h2>
+              <table className="w-full min-w-[600px] text-left text-xs"><thead className="border-y border-slate-700/60 text-slate-400"><tr><th className="p-3">Organization</th><th className="p-3">Products</th><th className="p-3">Orders</th><th className="p-3">Recorded Sales</th><th className="p-3">Low Stock</th></tr></thead><tbody className="divide-y divide-slate-800/60">{orgMetrics.map((org) => <tr key={org.id}><td className="p-3 font-semibold">{org.shortName}</td><td className="p-3">{org.productCount}</td><td className="p-3">{org.orderCount}</td><td className="p-3 text-cyan-300 font-semibold">{formatPeso(org.sales)}</td><td className="p-3">{org.lowStockCount}</td></tr>)}</tbody></table>
             </div>
           </div>
         )}
