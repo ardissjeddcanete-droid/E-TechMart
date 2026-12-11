@@ -269,3 +269,233 @@ html.light .admin-shell .text-slate-500 {
     transition: none;
   }
 }
+
+
+/* E-TechMart global theme behavior */
+html.dark {
+  color-scheme: dark;
+}
+html.light {
+  color-scheme: light;
+}
+body {
+  min-width: 320px;
+  min-height: 100vh;
+}
+button, input, select, textarea {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+.app-shell {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+.app-shell .glass-card {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+}
+html.light .app-shell .text-slate-100,
+html.light .app-shell .text-slate-200,
+html.light .app-shell .text-slate-300 {
+  color: #1e293b;
+}
+html.light .app-shell .text-slate-400,
+html.light .app-shell .text-slate-500 {
+  color: #64748b;
+}
+html.light .app-shell .text-cyan-300,
+html.light .app-shell .text-cyan-400 {
+  color: #0369a1;
+}
+html.light .app-shell .bg-slate-950,
+html.light .app-shell .bg-slate-900,
+html.light .app-shell .bg-slate-900\/90,
+html.light .app-shell .bg-slate-900\/80,
+html.light .app-shell .bg-slate-900\/75,
+html.light .app-shell .bg-slate-900\/70,
+html.light .app-shell .bg-slate-900\/60,
+html.light .app-shell .bg-slate-900\/50,
+html.light .app-shell .bg-slate-900\/40,
+html.light .app-shell .bg-slate-800,
+html.light .app-shell .bg-slate-800\/80,
+html.light .app-shell .bg-slate-800\/60,
+html.light .app-shell .bg-slate-800\/50 {
+  background-color: #f1f5f9;
+  color: #172033;
+}
+html.light .app-shell .border-slate-800,
+html.light .app-shell .border-slate-700,
+html.light .app-shell .border-slate-700\/70,
+html.light .app-shell .border-slate-700\/60,
+html.light .app-shell .border-slate-700\/50 {
+  border-color: #dbe3ed;
+}
+html.light .app-shell input:not([type="checkbox"]):not([type="radio"]),
+html.light .app-shell select,
+html.light .app-shell textarea {
+  background-color: #ffffff;
+  color: #172033;
+  border-color: #cbd5e1;
+}
+html.light .app-shell input::placeholder,
+html.light .app-shell textarea::placeholder {
+  color: #94a3b8;
+}
+.app-shell :focus-visible {
+  outline-color: #06b6d4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell, .app-shell *, button, input, select, textarea {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Glassmorphism authentication page */
+.auth-shell {
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #081322;
+  color: #f8fafc;
+  isolation: isolate;
+}
+.auth-cover {
+  opacity: 0.22;
+  filter: saturate(0.8);
+  transition: opacity 220ms ease, filter 220ms ease;
+}
+.auth-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, rgba(5, 14, 29, 0.94), rgba(8, 22, 42, 0.78) 52%, rgba(5, 14, 29, 0.96));
+  transition: background 220ms ease;
+}
+.auth-shell > :not(.auth-cover):not(.auth-tint) {
+  position: relative;
+  z-index: 1;
+}
+.auth-heading {
+  color: #f8fafc;
+}
+.auth-copy {
+  color: #cbd5e1;
+}
+.auth-label {
+  color: #e2e8f0;
+}
+.auth-muted {
+  color: #94a3b8;
+}
+.auth-link {
+  color: #cbd5e1;
+}
+.auth-accent-link {
+  color: #67e8f9;
+}
+.auth-input {
+  min-height: 48px;
+  color: #f8fafc;
+  background: rgba(15, 30, 50, 0.58);
+  border: 1px solid rgba(148, 197, 224, 0.26);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+.auth-input::placeholder {
+  color: rgba(203, 213, 225, 0.66);
+}
+.auth-input:hover {
+  border-color: rgba(103, 232, 249, 0.48);
+  background: rgba(20, 42, 65, 0.68);
+}
+.auth-input:focus {
+  outline: none;
+  border-color: #22d3ee;
+  background: rgba(15, 35, 57, 0.82);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16), 0 8px 28px rgba(0, 0, 0, 0.12);
+}
+.auth-demo {
+  background: rgba(15, 30, 50, 0.58);
+  border-color: rgba(148, 197, 224, 0.2);
+}
+.auth-demo:hover {
+  background: rgba(20, 42, 65, 0.78);
+  border-color: rgba(34, 211, 238, 0.45);
+}
+.auth-demo-name {
+  color: #f8fafc;
+}
+html.light .auth-shell {
+  background: #eaf1f8;
+  color: #172033;
+}
+html.light .auth-cover {
+  opacity: 0.12;
+  filter: saturate(0.65);
+}
+html.light .auth-tint {
+  background: linear-gradient(120deg, rgba(239, 246, 255, 0.96), rgba(226, 240, 250, 0.82) 52%, rgba(248, 250, 252, 0.96));
+}
+html.light .auth-heading {
+  color: #0f172a;
+}
+html.light .auth-copy {
+  color: #475569;
+}
+html.light .auth-label {
+  color: #334155;
+}
+html.light .auth-muted {
+  color: #64748b;
+}
+html.light .auth-link {
+  color: #475569;
+}
+html.light .auth-accent-link {
+  color: #0369a1;
+}
+html.light .auth-input {
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.58);
+  border-color: rgba(100, 116, 139, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 8px 24px rgba(15, 23, 42, 0.045);
+}
+html.light .auth-input::placeholder {
+  color: #94a3b8;
+}
+html.light .auth-input:hover,
+html.light .auth-input:focus {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: #06b6d4;
+}
+html.light .auth-demo {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(100, 116, 139, 0.2);
+}
+html.light .auth-demo:hover {
+  background: #ffffff;
+  border-color: rgba(8, 145, 178, 0.4);
+}
+html.light .auth-demo-name {
+  color: #0f172a;
+}
+@media (max-width: 767px) {
+  .auth-shell {
+    align-items: flex-start;
+    padding-top: 6.5rem;
+    padding-bottom: 2rem;
+  }
+  .auth-shell > .relative.z-10 {
+    margin-top: 0;
+    gap: 2rem;
+  }
+  .auth-intro {
+    text-align: center;
+  }
+  .auth-intro > p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
