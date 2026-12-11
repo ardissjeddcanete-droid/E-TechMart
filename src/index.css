@@ -395,9 +395,6 @@ html.light .app-shell textarea::placeholder {
 .auth-shell > .fixed button {
   flex: 0 0 auto;
 }
-  position: relative;
-  z-index: 1;
-}
 .auth-heading {
   color: #f8fafc;
 }
