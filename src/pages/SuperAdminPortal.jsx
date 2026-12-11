@@ -58,6 +58,8 @@ export function SuperAdminPortal() {
     auditLogs,
     addAuditLog,
     dbStatus,
+    notifications,
+    markNotificationRead,
   } = useApp();
 
   const [tab, setTab] = useState('dashboard');
@@ -106,6 +108,16 @@ export function SuperAdminPortal() {
   }, [orders]);
 
   const COLORS = ['#22D3EE', '#6366F1', '#14B8A6', '#38BDF8'];
+  const unreadOrderCount = notifications.filter((n) => n.type === 'new_order' && !n.read).length;
+
+  const handleNavChange = (nextTab) => {
+    if (nextTab === 'transactions') {
+      notifications
+        .filter((n) => n.type === 'new_order' && !n.read)
+        .forEach((n) => markNotificationRead(n.id));
+    }
+    setTab(nextTab);
+  };
 
   const handleRunETL = () => {
     setEtlRunning(true);
@@ -130,7 +142,7 @@ export function SuperAdminPortal() {
     { id: 'organizations', label: 'Organizations', icon: Building2 },
     { id: 'products', label: 'All Products', icon: Package },
     { id: 'customers', label: 'All Customers', icon: Users },
-    { id: 'transactions', label: 'All Transactions', icon: Receipt },
+    { id: 'transactions', label: 'All Transactions', icon: Receipt, badge: unreadOrderCount },
     { id: 'inventory', label: 'Consolidated Inventory', icon: Boxes },
     { id: 'reports', label: 'Consolidated Reports', icon: BarChart3 },
     { id: 'users', label: 'Users & Roles', icon: Shield },
@@ -157,13 +169,20 @@ export function SuperAdminPortal() {
               return (
                 <button
                   key={item.id}
-                  onClick={() => setTab(item.id)}
-                  className={`admin-nav-link w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${
+                  onClick={() => handleNavChange(item.id)}
+                  className={`admin-nav-link w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${
                     active ? 'is-active' : ''
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
-                  {item.label}
+                  <span className="flex items-center gap-3 min-w-0">
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <span>{item.label}</span>
+                  </span>
+                  {item.badge > 0 && (
+                    <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-cyan-500 text-slate-950 text-[10px] font-bold inline-flex items-center justify-center shadow-sm shadow-cyan-500/20">
+                      {item.badge}
+                    </span>
+                  )}
                 </button>
               );
             })}
