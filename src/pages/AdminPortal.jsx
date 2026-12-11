@@ -362,90 +362,106 @@ export function AdminPortal() {
 
       {/* Main Content */}
       <main className="admin-main flex-1 min-w-0 p-5 md:p-8 xl:p-10 overflow-y-auto space-y-7">
-        {/* CENTRALIZED DASHBOARD */}
+        {/* STORE OWNER DASHBOARD */}
         {tab === 'dashboard' && (
           <motion.div variants={cascadeContainer} initial="hidden" animate="show" className="space-y-7 max-w-[1600px] mx-auto">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-500 mb-2">Company overview</div>
-                <h1 className="text-2xl md:text-3xl font-display font-bold tracking-tight">Centralized Executive Dashboard</h1>
-                <p className="text-sm text-slate-500 mt-1">A consolidated view of performance across all four organizations.</p>
+                <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-500 mb-2">My store • Owner workspace</div>
+                <h1 className="text-2xl md:text-3xl font-display font-bold tracking-tight">Store Owner Dashboard</h1>
+                <p className="text-sm text-slate-500 mt-1">Welcome back, {currentUser?.name || 'Store Owner'}. Here is your E-TechMart business at a glance.</p>
               </div>
-              <button
-                onClick={handleRunETL}
-                className="admin-primary-button px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2"
-              >
-                <RefreshCw className={`w-3.5 h-3.5 ${etlRunning ? 'animate-spin' : ''}`} />
-                {etlRunning ? 'Syncing DW...' : 'Sync All Orgs'}
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <button onClick={() => { setOrgFilter('all'); setTab('products'); openProductForm(); }} className="admin-primary-button px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2"><Plus className="w-4 h-4" /> Add Product</button>
+                <button onClick={() => setTab('transactions')} className="admin-panel px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2"><Receipt className="w-4 h-4" /> Manage Orders</button>
+              </div>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 md:gap-4">
               {[
-                { label: 'Combined Revenue', value: totalRevenue, prefix: '₱' },
-                { label: 'Total Orders', value: orders.length },
-                { label: 'Total Customers', value: customers.length },
-                { label: 'Total Products', value: products.length },
-              ].map((kpi, i) => (
-                <motion.div key={i} variants={cascadeItem} className="admin-panel admin-kpi rounded-xl p-5">
-                  <div className="text-sm text-slate-500 font-medium">{kpi.label}</div>
-                  <div className="text-2xl md:text-3xl font-display font-bold text-blue-500 mt-2 tracking-tight">
-                    <CountUpNumber value={kpi.value} prefix={kpi.prefix || ''} />
-                  </div>
-                </motion.div>
-              ))}
+                { label: 'Recorded Sales', value: totalRevenue, prefix: '₱', note: 'Excludes cancelled orders', icon: BarChart3 },
+                { label: 'Total Orders', value: orders.length, note: 'All customer transactions', icon: Receipt },
+                { label: 'Pending Approval', value: orders.filter((o) => ['Pending Approval', 'Placed'].includes(o.status)).length, note: 'Orders needing your review', icon: Shield },
+                { label: 'Total Customers', value: customers.length, note: 'Registered customers', icon: Users },
+                { label: 'Products Listed', value: products.length, note: 'Across all 4 organizations', icon: Package },
+                { label: 'Low-stock Products', value: products.filter((p) => Number(p.stock || 0) <= Number(p.restockLevel || 0)).length, note: 'At or below restock level', icon: Boxes },
+              ].map((kpi, i) => {
+                const Icon = kpi.icon;
+                return (
+                  <motion.div key={kpi.label} variants={cascadeItem} className="admin-panel admin-kpi rounded-xl p-4 md:p-5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="text-xs md:text-sm text-slate-500 font-medium">{kpi.label}</div>
+                      <Icon className="w-4 h-4 text-blue-500 shrink-0" />
+                    </div>
+                    <div className="text-2xl md:text-3xl font-display font-bold text-blue-500 mt-2 tracking-tight"><CountUpNumber value={kpi.value} prefix={kpi.prefix || ''} /></div>
+                    <div className="text-[10px] md:text-xs text-slate-500 mt-1">{kpi.note}</div>
+                  </motion.div>
+                );
+              })}
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-8 admin-panel rounded-xl p-5 md:p-6">
-                <h2 className="font-display font-bold text-base mb-5">Organization Sales Comparison</h2>
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+              <div className="xl:col-span-8 admin-panel rounded-xl p-5 md:p-6">
+                <div className="flex items-center justify-between gap-3 mb-5">
+                  <div><h2 className="font-display font-bold text-base">Sales by Organization</h2><p className="text-xs text-slate-500 mt-1">Recorded order value across your four business units.</p></div>
+                  <button onClick={() => setTab('reports')} className="text-xs text-blue-500 font-semibold">View reports <ArrowRight className="w-3 h-3 inline ml-1" /></button>
+                </div>
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={orgMetrics}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                       <XAxis dataKey="shortName" stroke="#94a3b8" fontSize={11} />
                       <YAxis stroke="#94a3b8" fontSize={11} />
-                      <Tooltip
-                        contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: 12 }}
-                        formatter={(v) => formatPeso(v)}
-                      />
-                      <Bar dataKey="sales" radius={[8, 8, 0, 0]}>
-                        {orgMetrics.map((entry, idx) => (
-                          <Cell key={idx} fill={entry.hex} />
-                        ))}
+                      <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: 12 }} formatter={(v) => formatPeso(v)} />
+                      <Bar dataKey="sales" name="Recorded Sales" radius={[8, 8, 0, 0]}>
+                        {orgMetrics.map((entry, idx) => <Cell key={idx} fill={entry.hex} />)}
                       </Bar>
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
               </div>
-
-              <div className="lg:col-span-4 admin-panel rounded-xl p-5 md:p-6 space-y-5">
-                <h2 className="font-display font-bold text-base">Top-Performing Organization</h2>
-                {topOrg && (
-                  <div className="admin-highlight p-4 rounded-lg">
-                    <div className="text-sm text-blue-500 font-semibold">{topOrg.name}</div>
-                    <div className="text-2xl font-display font-bold mt-2 tracking-tight">{formatPeso(topOrg.sales)}</div>
-                    <div className="text-xs text-slate-400 mt-1">Manager: {topOrg.manager}</div>
+              <div className="xl:col-span-4 admin-panel rounded-xl p-5 md:p-6 space-y-4">
+                <div><h2 className="font-display font-bold text-base">Store Snapshot</h2><p className="text-xs text-slate-500 mt-1">Quick overview of each organization.</p></div>
+                {orgMetrics.map((org) => (
+                  <div key={org.id} className="flex items-center justify-between gap-3 text-xs">
+                    <div className="min-w-0"><div className="font-semibold flex items-center gap-2"><span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: org.hex }} />{org.shortName}</div><div className="text-slate-500 mt-1">{org.productCount} products • {org.orderCount} orders</div></div>
+                    <div className="text-right shrink-0"><div className="font-semibold">{formatPeso(org.sales)}</div><div className={org.lowStockCount ? 'text-amber-500 mt-1' : 'text-emerald-500 mt-1'}>{org.lowStockCount} low stock</div></div>
                   </div>
-                )}
-                <div className="space-y-2">
-                  <div className="text-sm font-semibold">Organization activity</div>
-                  {orgMetrics.map((o) => (
-                    <div key={o.id} className="flex items-center justify-between text-xs">
-                      <span className="flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: o.hex }} />
-                        {o.shortName}
-                      </span>
-                      <span className="text-slate-400">{o.lastSynced.slice(11)}</span>
+                ))}
+                {topOrg && <div className="admin-highlight p-3 rounded-lg mt-2"><div className="text-[10px] uppercase tracking-wider text-blue-500 font-semibold">Leading organization</div><div className="font-bold mt-1">{topOrg.name}</div><div className="text-sm mt-1">{formatPeso(topOrg.sales)} recorded sales</div></div>}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
+              <div className="admin-panel rounded-xl p-5">
+                <div className="flex items-center justify-between gap-3 mb-4"><div><h2 className="font-display font-bold text-base">Recent Transactions</h2><p className="text-xs text-slate-500 mt-1">Latest customer orders for your review.</p></div><button onClick={() => setTab('transactions')} className="text-xs text-blue-500 font-semibold">View all <ArrowRight className="w-3 h-3 inline ml-1" /></button></div>
+                <div className="space-y-3">
+                  {orders.slice(0, 5).map((order) => (
+                    <div key={order.id} className="flex items-center justify-between gap-3 border-b border-slate-700/40 last:border-0 pb-3 last:pb-0">
+                      <div className="min-w-0"><div className="text-xs font-semibold truncate">{order.customerName || 'Customer'} <span className="font-mono text-slate-500">· {order.id}</span></div><div className="text-[10px] text-slate-500 mt-1">{order.paymentMethod || 'Payment not specified'}</div></div>
+                      <div className="text-right shrink-0"><div className="text-xs font-semibold">{formatPeso(order.total || 0)}</div><div className={`text-[10px] mt-1 ${['Pending Approval','Placed'].includes(order.status) ? 'text-amber-500' : ['Cancelled','Refunded'].includes(order.status) ? 'text-rose-500' : 'text-emerald-500'}`}>{order.status || 'Unknown'}</div></div>
                     </div>
                   ))}
+                  {!orders.length && <div className="text-xs text-slate-500 py-5 text-center">No customer transactions have been recorded yet.</div>}
+                </div>
+              </div>
+              <div className="admin-panel rounded-xl p-5">
+                <div className="flex items-center justify-between gap-3 mb-4"><div><h2 className="font-display font-bold text-base">Inventory Attention</h2><p className="text-xs text-slate-500 mt-1">Products that may need replenishment.</p></div><button onClick={() => setTab('inventory')} className="text-xs text-blue-500 font-semibold">Manage stock <ArrowRight className="w-3 h-3 inline ml-1" /></button></div>
+                <div className="space-y-3">
+                  {products.filter((p) => Number(p.stock || 0) <= Number(p.restockLevel || 0)).sort((a,b) => Number(a.stock || 0) - Number(b.stock || 0)).slice(0,5).map((product) => (
+                    <div key={product.id} className="flex items-center justify-between gap-3 border-b border-slate-700/40 last:border-0 pb-3 last:pb-0">
+                      <div className="min-w-0"><div className="text-xs font-semibold truncate">{product.name}</div><div className="text-[10px] text-slate-500 mt-1">{organizations.find((org) => org.id === product.organizationId)?.shortName || product.organizationId}</div></div>
+                      <div className="text-right shrink-0"><div className="text-xs font-bold text-amber-500">{Number(product.stock || 0)} left</div><div className="text-[10px] text-slate-500 mt-1">Restock at {Number(product.restockLevel || 0)}</div></div>
+                    </div>
+                  ))}
+                  {!products.some((p) => Number(p.stock || 0) <= Number(p.restockLevel || 0)) && <div className="text-xs text-emerald-500 py-5 text-center">All products are above their restock levels.</div>}
                 </div>
               </div>
             </div>
           </motion.div>
         )}
 
-        {/* ADMIN SELLER PRODUCT MANAGEMENT */}
+                {/* ADMIN SELLER PRODUCT MANAGEMENT */}
         {tab === 'products' && (
           <div className="space-y-4 max-w-[1600px] mx-auto">
             <div className="flex flex-wrap items-center justify-between gap-3">
