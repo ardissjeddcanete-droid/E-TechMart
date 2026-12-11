@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <rect width="1000" height="1000" fill="#fff"/>
+  <path d="M500 105 775 265 775 385 835 415 775 415 775 720 500 890 225 720 225 415 165 415 225 385 225 265Z" fill="none" stroke="#050505" stroke-width="20" stroke-linejoin="miter"/>
+  <path d="M500 105 775 265 775 385 775 415 M225 415 225 385 225 265 500 105" fill="none" stroke="#050505" stroke-width="20"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="13">
+    <path d="M340 280 260 325 260 405" stroke="#102849"/>
+    <path d="M340 340 295 365 295 405" stroke="#102849"/>
+    <path d="M340 390 310 410" stroke="#102849"/>
+    <path d="M660 280 740 325 740 405" stroke="#1686cf"/>
+    <path d="M660 340 705 365 705 405" stroke="#1686cf"/>
+    <path d="M660 390 690 410" stroke="#1686cf"/>
+  </g>
+  <g fill="#fff" stroke-width="10">
+    <circle cx="350" cy="275" r="12" stroke="#102849"/><circle cx="350" cy="340" r="12" stroke="#102849"/><circle cx="350" cy="390" r="12" stroke="#102849"/>
+    <circle cx="650" cy="275" r="12" stroke="#1686cf"/><circle cx="650" cy="340" r="12" stroke="#1686cf"/><circle cx="650" cy="390" r="12" stroke="#1686cf"/>
+  </g>
+  <circle cx="500" cy="300" r="82" fill="#fff" stroke="#050505" stroke-width="15"/>
+  <path d="M500 225 535 300 500 375 465 300Z" fill="#050505"/>
+  <g fill="#050505"><path d="M448 260 458 270 448 280 438 270Z"/><path d="M552 260 562 270 552 280 542 270Z"/><path d="M430 300h16v16h-16z"/><path d="M554 300h16v16h-16z"/><path d="M448 340 458 350 448 360 438 350Z"/><path d="M552 340 562 350 552 360 542 350Z"/></g>
+  <text x="500" y="565" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="155" font-weight="800" letter-spacing="2" fill="#050505">E-TECH</text>
+  <text x="500" y="685" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="105" font-weight="700" letter-spacing="18" fill="#102849">MART</text>
+  <path d="M365 730 430 780 500 830 570 780 635 730 M500 830 500 880 M430 780 480 745 M570 780 620 745" fill="none" stroke="#1686cf" stroke-width="13" stroke-linejoin="miter"/>
+</svg>
