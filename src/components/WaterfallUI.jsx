@@ -10,25 +10,24 @@ import {
 
 export function ETechMartLogo({ size = 'md', animated = true }) {
   const sizes = {
-    sm: 'w-8 h-8 text-lg',
-    md: 'w-10 h-10 text-xl',
-    lg: 'w-14 h-14 text-2xl',
+    sm: 'w-14 h-14',
+    md: 'w-16 h-16',
+    lg: 'w-20 h-20',
   };
 
   return (
-    <div className="flex items-center gap-3 select-none">
+    <div className="flex items-center select-none">
       <motion.div
         animate={animated ? { y: [0, -3, 0] } : undefined}
         transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-        className={`${sizes[size]} rounded-xl overflow-hidden shadow-lg shadow-cyan-500/25 border border-cyan-400/30 bg-white shrink-0`}
+        className={`${sizes[size]} rounded-xl overflow-hidden border border-slate-200/70 bg-white shrink-0`}
       >
-        <img src="/logo.jpg" alt="E-TechMart Logo" className="w-full h-full object-cover" />
+        <img
+          src="/e-techmart-logo.svg"
+          alt="E-TechMart emblem"
+          className="w-full h-full object-contain"
+        />
       </motion.div>
-      <div>
-        <span className="font-display font-bold tracking-tight text-xl bg-gradient-to-r from-cyan-300 via-sky-300 to-indigo-400 bg-clip-text text-transparent">
-          E-TechMart
-        </span>
-      </div>
     </div>
   );
 }
