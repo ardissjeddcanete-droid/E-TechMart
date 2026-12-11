@@ -372,7 +372,29 @@ html.light .app-shell textarea::placeholder {
   background: linear-gradient(120deg, rgba(5, 14, 29, 0.94), rgba(8, 22, 42, 0.78) 52%, rgba(5, 14, 29, 0.96));
   transition: background 220ms ease;
 }
-.auth-shell > :not(.auth-cover):not(.auth-tint) {
+.auth-shell > :not(.auth-cover):not(.auth-tint):not(.fixed) {
+  position: relative;
+  z-index: 1;
+}
+.auth-shell > .fixed {
+  position: fixed;
+  top: 1.25rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  pointer-events: none;
+}
+.auth-shell > .fixed > * {
+  pointer-events: auto;
+}
+/* Keep the top-bar theme control anchored to the viewport, not the form layout. */
+.auth-shell > .fixed button {
+  flex: 0 0 auto;
+}
   position: relative;
   z-index: 1;
 }
