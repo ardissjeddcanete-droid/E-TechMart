@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
   LayoutDashboard,
@@ -123,17 +123,29 @@ export function OrgAdminPortal({ organizationId, onBackToOrganizations }) {
     { day: 'Sun', sales: Math.round(totalSales * 0.24) },
   ];
 
+  const unreadOrderCount = orgNotifs.filter((n) => n.type === 'new_order' && !n.read).length;
+  const unreadNotificationCount = orgNotifs.filter((n) => !n.read).length;
+
+  const handleNavChange = (nextTab) => {
+    if (nextTab === 'orders') {
+      orgNotifs
+        .filter((n) => n.type === 'new_order' && !n.read)
+        .forEach((n) => markNotificationRead(n.id));
+    }
+    setTab(nextTab);
+  };
+
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { id: 'products', label: 'Products', icon: Package },
-    { id: 'orders', label: 'Orders', icon: ClipboardList },
+    { id: 'orders', label: 'Orders', icon: ClipboardList, badge: unreadOrderCount },
     { id: 'customers', label: 'Customers', icon: Users },
     { id: 'transactions', label: 'Transactions', icon: Receipt },
     { id: 'inventory', label: 'Inventory', icon: Boxes },
     { id: 'reports', label: 'Reports', icon: BarChart3 },
     { id: 'suppliers', label: 'Suppliers', icon: Truck },
     { id: 'promotions', label: 'Promotions', icon: Tag },
-    { id: 'notifications', label: 'Notifications', icon: Bell, badge: orgNotifs.filter((n) => !n.read).length },
+    { id: 'notifications', label: 'Notifications', icon: Bell, badge: unreadNotificationCount },
     { id: 'settings', label: 'Profile & Settings', icon: Settings },
   ];
 
@@ -209,7 +221,7 @@ export function OrgAdminPortal({ organizationId, onBackToOrganizations }) {
               return (
                 <button
                   key={item.id}
-                  onClick={() => setTab(item.id)}
+                  onClick={() => handleNavChange(item.id)}
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition ${
                     active
                       ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/30'
@@ -221,7 +233,7 @@ export function OrgAdminPortal({ organizationId, onBackToOrganizations }) {
                     {item.label}
                   </span>
                   {item.badge > 0 && (
-                    <span className="px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-bold">
+                    <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-cyan-500 text-slate-950 text-[10px] font-bold inline-flex items-center justify-center shadow-sm shadow-cyan-500/20">
                       {item.badge}
                     </span>
                   )}
