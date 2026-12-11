@@ -525,6 +525,7 @@ export function CustomerPortal() {
                   </button>
                 </div>
               ) : (
+              <>
               <motion.div
                 variants={cascadeContainer}
                 initial="hidden"
@@ -695,6 +696,7 @@ export function CustomerPortal() {
                     </button>
                   </div>
                 </div>
+              </>
               )}
             </motion.div>
           )}
