@@ -78,7 +78,7 @@ export function AuthPages({ onLoginSuccess }) {
       <WaterfallBackground />
 
       {/* Top Bar: Logo + Theme Toggle */}
-      <div className="fixed top-5 left-6 right-6 z-30 flex items-center justify-between">
+      <div className="fixed top-4 left-4 right-4 sm:top-5 sm:left-6 sm:right-6 z-30 flex items-center justify-between gap-4">
         <ETechMartLogo size="sm" animated />
         <button
           onClick={toggleTheme}
