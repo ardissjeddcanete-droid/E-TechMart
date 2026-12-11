@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search,
@@ -11,6 +11,8 @@ import {
   Moon,
   Star,
   ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
   CheckCircle2,
   Truck,
   ShieldCheck,
@@ -62,6 +64,8 @@ export function CustomerPortal() {
   const [selectedColor, setSelectedColor] = useState('All');
   const [maxPrice, setMaxPrice] = useState(120000);
   const [sortBy, setSortBy] = useState('default');
+  const [currentPage, setCurrentPage] = useState(1);
+  const productsPerPage = 12;
   const [activeProduct, setActiveProduct] = useState(null);
   const [detailVariant, setDetailVariant] = useState(null);
   const [detailQty, setDetailQty] = useState(1);
@@ -150,6 +154,21 @@ export function CustomerPortal() {
       return b.sold - a.sold;
     });
   }, [activeProducts, selectedOrg, selectedCategory, selectedBrand, selectedColor, maxPrice, search, sortBy]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / productsPerPage));
+  const safeCurrentPage = Math.min(currentPage, totalPages);
+  const paginatedProducts = useMemo(() => {
+    const start = (safeCurrentPage - 1) * productsPerPage;
+    return filteredProducts.slice(start, start + productsPerPage);
+  }, [filteredProducts, safeCurrentPage]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedOrg, search, selectedCategory, selectedBrand, selectedColor, maxPrice, sortBy]);
+
+  useEffect(() => {
+    if (currentPage > totalPages) setCurrentPage(totalPages);
+  }, [currentPage, totalPages]);
 
   const safeCart = Array.isArray(cart) ? cart : [];
   const safeOrders = Array.isArray(orders) ? orders : [];
@@ -440,7 +459,9 @@ export function CustomerPortal() {
                     <span className="shrink-0 font-semibold text-cyan-300">Max: {formatPeso(maxPrice)}</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span>Showing <strong className="text-slate-200">{filteredProducts.length}</strong> products</span>
+                    <span>
+                      Showing <strong className="text-slate-200">{filteredProducts.length ? (safeCurrentPage - 1) * productsPerPage + 1 : 0}–{Math.min(safeCurrentPage * productsPerPage, filteredProducts.length)}</strong> of <strong className="text-slate-200">{filteredProducts.length}</strong> products
+                    </span>
                     {(selectedOrg !== 'all' || selectedCategory !== 'All' || selectedBrand !== 'All' || selectedColor !== 'All' || search || maxPrice < 120000) && (
                       <button
                         type="button"
@@ -510,7 +531,7 @@ export function CustomerPortal() {
                 animate="show"
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
               >
-                {filteredProducts.map((p) => {
+                {paginatedProducts.map((p) => {
                   const isWished = wishlist.includes(p.id);
                   const productVariants = Array.isArray(p.variants) ? p.variants.filter(Boolean) : [];
                   const activeVariant =
@@ -634,6 +655,46 @@ export function CustomerPortal() {
                   );
                 })}
               </motion.div>
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2" aria-label="Product pagination">
+                  <p className="text-xs text-slate-400">
+                    Page <span className="font-semibold text-slate-200">{safeCurrentPage}</span> of <span className="font-semibold text-slate-200">{totalPages}</span>
+                  </p>
+                  <div className="flex flex-wrap items-center justify-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+                      disabled={safeCurrentPage === 1}
+                      className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-slate-700/70 text-xs font-medium text-slate-300 hover:border-cyan-400/60 hover:text-cyan-300 disabled:opacity-40 disabled:cursor-not-allowed"
+                      aria-label="Previous page"
+                    >
+                      <ChevronLeft className="w-4 h-4" /> Previous
+                    </button>
+                    {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => (
+                      <button
+                        key={page}
+                        type="button"
+                        onClick={() => setCurrentPage(page)}
+                        aria-current={safeCurrentPage === page ? 'page' : undefined}
+                        className={`min-w-9 h-9 px-2 rounded-lg text-xs font-semibold border transition ${
+                          safeCurrentPage === page
+                            ? 'bg-cyan-500 text-slate-950 border-cyan-400'
+                            : 'border-slate-700/70 text-slate-300 hover:border-cyan-400/60 hover:text-cyan-300'
+                        }`}
+                      >
+                        {page}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
+                      disabled={safeCurrentPage === totalPages}
+                      className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-slate-700/70 text-xs font-medium text-slate-300 hover:border-cyan-400/60 hover:text-cyan-300 disabled:opacity-40 disabled:cursor-not-allowed"
+                      aria-label="Next page"
+                    >
+                      Next <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
               )}
             </motion.div>
           )}
