@@ -68,13 +68,13 @@ export function AuthPages({ onLoginSuccess }) {
   };
 
   return (
-    <div className="min-h-screen relative flex items-center justify-center p-6 md:p-12 overflow-hidden bg-[#0B1220] text-slate-100">
+    <div className="auth-shell min-h-screen relative flex items-center justify-center p-5 sm:p-6 md:p-12 overflow-hidden">
       {/* Sleek Cover Image with Reduced Opacity + Tech Waterfall Overlay */}
       <div
-        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25"
+        className="auth-cover pointer-events-none absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: "url('/login-cover.jpg')" }}
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0B1220]/90 via-[#0B1220]/70 to-[#0B1220]/95" />
+      <div className="auth-tint pointer-events-none absolute inset-0" />
       <WaterfallBackground />
 
       {/* Top Bar: Logo + Theme Toggle */}
@@ -96,7 +96,7 @@ export function AuthPages({ onLoginSuccess }) {
           initial={{ opacity: 0, x: -24 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}
-          className="md:col-span-6 space-y-5"
+          className="md:col-span-6 space-y-5 auth-intro"
         >
           <BlurText
             text="Welcome Back"
@@ -108,9 +108,9 @@ export function AuthPages({ onLoginSuccess }) {
             stepDuration={0.4}
             blur={10}
             distance={40}
-            className="text-4xl md:text-6xl font-display font-extrabold tracking-tight leading-[1.05] text-white"
+            className="text-4xl md:text-6xl font-display font-extrabold tracking-tight leading-[1.05] auth-heading"
           />
-          <p className="text-sm md:text-base text-slate-300 max-w-md leading-relaxed">
+          <p className="text-sm md:text-base max-w-md leading-relaxed auth-copy">
             Your centralized all-gadgets marketplace and business intelligence hub—connecting Smartphones, Laptops, Accessories, and Home Electronics in one live waterfall stream.
           </p>
 
@@ -137,9 +137,9 @@ export function AuthPages({ onLoginSuccess }) {
                     key={u.id}
                     type="button"
                     onClick={() => handleQuickDemo(u)}
-                    className="text-left p-2.5 rounded-xl bg-slate-900/75 hover:bg-slate-800 border border-slate-700/70 hover:border-cyan-400/50 transition"
+                    className="auth-demo text-left p-2.5 rounded-xl border transition"
                   >
-                    <div className="text-xs font-semibold text-white truncate">{u.name}</div>
+                    <div className="text-xs font-semibold truncate auth-demo-name">{u.name}</div>
                     <div className="text-[10px] text-cyan-300 capitalize">
                       {u.role === 'super_admin'
                         ? 'Super Admin (Owner)'
@@ -159,9 +159,9 @@ export function AuthPages({ onLoginSuccess }) {
           initial={{ opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.08 }}
-          className="md:col-span-6 w-full max-w-md md:ml-auto"
+          className="md:col-span-6 w-full min-w-0 max-w-md md:ml-auto"
         >
-          <h2 className="text-2xl md:text-3xl font-display font-bold text-white mb-6">
+          <h2 className="text-2xl md:text-3xl font-display font-bold mb-6 auth-heading">
             {mode === 'login' && 'Sign in'}
             {mode === 'register' && 'Create Account'}
             {mode === 'forgot' && 'Reset Password'}
@@ -181,14 +181,14 @@ export function AuthPages({ onLoginSuccess }) {
           {mode === 'login' && (
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-slate-200 mb-1.5">Username</label>
+                <label className="block text-xs font-medium mb-1.5 auth-label">Username</label>
                 <input
                   type="text"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your username"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-white text-slate-900 placeholder:text-slate-400 text-sm outline-none focus:ring-2 focus:ring-cyan-400"
+                  className="auth-input w-full px-3.5 py-2.5 rounded-lg text-sm outline-none"
                 />
               </div>
 
@@ -227,23 +227,23 @@ export function AuthPages({ onLoginSuccess }) {
                 <button
                   type="button"
                   onClick={() => { setMode('forgot'); setError(''); setInfo(''); }}
-                  className="text-slate-300 hover:text-cyan-300 hover:underline"
+                  className="auth-link hover:underline"
                 >
                   Lost your password?
                 </button>
                 <button
                   type="button"
                   onClick={() => { setMode('register'); setError(''); setInfo(''); }}
-                  className="text-cyan-300 hover:underline font-medium"
+                  className="auth-accent-link hover:underline font-medium"
                 >
                   Register as Customer
                 </button>
               </div>
 
-              <p className="pt-3 text-[11px] text-slate-400">
+              <p className="pt-3 text-[11px] auth-muted">
                 By clicking on &ldquo;Sign in now&rdquo; you agree to{' '}
-                <span className="underline cursor-pointer text-slate-300">Terms of Service</span> |{' '}
-                <span className="underline cursor-pointer text-slate-300">Privacy Policy</span>
+                <span className="underline cursor-pointer auth-link">Terms of Service</span> |{' '}
+                <span className="underline cursor-pointer auth-link">Privacy Policy</span>
               </p>
             </form>
           )}
@@ -256,7 +256,7 @@ export function AuthPages({ onLoginSuccess }) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Full Name"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-white text-slate-900 text-sm outline-none"
+                className="auth-input w-full px-3.5 py-2.5 rounded-lg text-sm outline-none"
               />
               <input
                 type="text"
@@ -264,7 +264,7 @@ export function AuthPages({ onLoginSuccess }) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Create a username (3–30 characters)"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-white text-slate-900 text-sm outline-none"
+                className="auth-input w-full px-3.5 py-2.5 rounded-lg text-sm outline-none"
               />
               <input
                 type="text"
