@@ -15,7 +15,16 @@ export const formatPeso = (amount) =>
   }).format(amount || 0);
 
 export function AppProvider({ children }) {
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState(() => {
+    if (typeof window === 'undefined') return 'dark';
+    try {
+      const savedTheme = window.localStorage.getItem('e-tech-mart-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme;
+      return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
   const [organizations, setOrganizations] = useState(organizationsData);
   const [users, setUsers] = useState(usersData);
   const [currentUser, setCurrentUser] = useState(null);
@@ -232,12 +241,13 @@ export function AppProvider({ children }) {
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'light') {
-      root.classList.add('light');
-      root.classList.remove('dark');
-    } else {
-      root.classList.add('dark');
-      root.classList.remove('light');
+    root.classList.toggle('light', theme === 'light');
+    root.classList.toggle('dark', theme === 'dark');
+    root.style.colorScheme = theme;
+    try {
+      window.localStorage.setItem('e-tech-mart-theme', theme);
+    } catch {
+      // Theme still works for this session when browser storage is unavailable.
     }
   }, [theme]);
 
