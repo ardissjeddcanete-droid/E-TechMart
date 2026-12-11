@@ -347,7 +347,7 @@ export function AdminPortal() {
   ];
 
   return (
-    <div className="admin-shell min-h-screen flex flex-col md:flex-row">
+    <div className="app-shell admin-shell min-h-screen flex flex-col md:flex-row">
       {/* Sidebar */}
       <aside className="admin-sidebar w-full md:w-64 p-4 md:p-5 flex flex-col justify-between shrink-0 md:sticky md:top-0 md:h-screen">
         <div>
