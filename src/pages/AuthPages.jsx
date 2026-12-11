@@ -200,7 +200,7 @@ export function AuthPages({ onLoginSuccess }) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-white text-slate-900 placeholder:text-slate-400 text-sm outline-none focus:ring-2 focus:ring-cyan-400"
+                  className="auth-input w-full px-3.5 py-2.5 rounded-lg text-sm outline-none"
                 />
               </div>
 
@@ -271,14 +271,14 @@ export function AuthPages({ onLoginSuccess }) {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="Contact Number (+63 9XX...)"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-white text-slate-900 text-sm outline-none"
+                className="auth-input w-full px-3.5 py-2.5 rounded-lg text-sm outline-none"
               />
               <input
                 type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="Delivery Address"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-white text-slate-900 text-sm outline-none"
+                className="auth-input w-full px-3.5 py-2.5 rounded-lg text-sm outline-none"
               />
               <input
                 type="password"
@@ -286,7 +286,7 @@ export function AuthPages({ onLoginSuccess }) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Create Password"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-white text-slate-900 text-sm outline-none"
+                className="auth-input w-full px-3.5 py-2.5 rounded-lg text-sm outline-none"
               />
               <RippleButton
                 type="submit"
@@ -312,7 +312,7 @@ export function AuthPages({ onLoginSuccess }) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-white text-slate-900 text-sm outline-none"
+                className="auth-input w-full px-3.5 py-2.5 rounded-lg text-sm outline-none"
               />
               <RippleButton
                 type="submit"
