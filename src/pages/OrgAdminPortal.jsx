@@ -178,7 +178,7 @@ export function OrgAdminPortal({ organizationId, onBackToOrganizations }) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row">
+    <div className="app-shell min-h-screen flex flex-col md:flex-row">
       {/* Sidebar */}
       <aside className="w-full md:w-64 glass-card border-r border-slate-700/50 p-4 flex flex-col justify-between shrink-0">
         <div>
