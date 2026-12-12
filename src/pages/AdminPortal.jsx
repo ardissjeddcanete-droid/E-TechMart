@@ -1,3 +1,4 @@
+import HistoricalAnalytics from '../components/HistoricalAnalytics';
 import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -394,6 +395,7 @@ export function AdminPortal() {
       {/* Main Content */}
       <main className="admin-main flex-1 min-w-0 p-5 md:p-8 xl:p-10 overflow-y-auto space-y-7">
         {/* STORE OWNER DASHBOARD */}
+        {tab === 'dashboard' && <HistoricalAnalytics />}
         {tab === 'dashboard' && (
           <motion.div variants={cascadeContainer} initial="hidden" animate="show" className="space-y-7 max-w-[1600px] mx-auto">
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -762,6 +764,7 @@ export function AdminPortal() {
         )}
 
         {/* SALES & REPORTS */}
+        {tab === 'reports' && <HistoricalAnalytics />}
         {tab === 'reports' && (
           <div className="space-y-5 max-w-[1600px] mx-auto">
             <div>
