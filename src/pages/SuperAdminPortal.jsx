@@ -68,7 +68,7 @@ export function SuperAdminPortal() {
   const [orgFilter, setOrgFilter] = useState('all');
   const [dateRange, setDateRange] = useState('30d');
   const [showLogoutModal, setShowLogoutModal] = useState(false);
-  const [etlRunning, setEtlRunning] = useState(false);
+  const etlRunning = false;
 
   const totalRevenue = useMemo(
     () => orders.reduce((s, o) => s + (o.status !== 'Cancelled' ? o.total : 0), 0),
@@ -121,11 +121,7 @@ export function SuperAdminPortal() {
   };
 
   const handleRunETL = () => {
-    setEtlRunning(true);
-    setTimeout(() => {
-      setEtlRunning(false);
-      addAuditLog(currentUser?.name || 'Saldo, Gabriel', 'Admin', 'all', 'Triggered manual ETL sync across all 4 organizations');
-    }, 900);
+    window.alert('Warehouse refresh requires a verified database administrator. Run SELECT etech_dw.refresh_sales(); in the Supabase SQL Editor. Browser refresh is disabled until secure administrator authentication is configured.');
   };
 
   if (drillOrgId) {
@@ -221,7 +217,7 @@ export function SuperAdminPortal() {
                 className="admin-primary-button px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${etlRunning ? 'animate-spin' : ''}`} />
-                {etlRunning ? 'Syncing DW...' : 'Sync All Orgs'}
+                {etlRunning ? 'Syncing DW...' : 'Warehouse refresh instructions'}
               </button>
             </div>
 
