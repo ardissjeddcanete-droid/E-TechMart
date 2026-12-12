@@ -7,6 +7,17 @@ import operationsData from '../data/operations.json';
 
 const AppContext = createContext(null);
 
+async function readAllRows(table) {
+  const data = [];
+  const pageSize = 500;
+  for (let offset = 0; ; offset += pageSize) {
+    const page = await supabase.from(table).select('*').order('id', { ascending: true }).range(offset, offset + pageSize - 1);
+    if (page.error) return { data: null, error: page.error };
+    data.push(...(page.data || []));
+    if ((page.data || []).length < pageSize) return { data, error: null };
+  }
+}
+
 export const formatPeso = (amount) =>
   new Intl.NumberFormat('en-PH', {
     style: 'currency',
@@ -39,12 +50,12 @@ export function AppProvider({ children }) {
           supabase.from('organizations').select('*'),
           supabase.from('products').select('*').range(0, 4999),
           supabase.from('product_variants').select('*').range(0, 4999),
-          supabase.from('orders').select('*').order('created_at', { ascending: false }),
-          supabase.from('order_items').select('*'),
+          readAllRows('orders'),
+          readAllRows('order_items'),
         ]);
 
         if (cancelled) return;
-        if (orgsRes.error || prodsRes.error) {
+        if (orgsRes.error || prodsRes.error || varsRes.error || ordersRes.error || itemsRes.error) {
           setDbStatus('local-demo');
           return;
         }
@@ -108,7 +119,7 @@ export function AppProvider({ children }) {
           );
         }
 
-        if (ordersRes.data?.length) {
+        if (ordersRes.data) {
           const itemsByOrder = {};
           (itemsRes.data || []).forEach((it) => {
             if (!itemsByOrder[it.order_id]) itemsByOrder[it.order_id] = [];
@@ -123,13 +134,15 @@ export function AppProvider({ children }) {
             });
           });
           setOrders(
-            ordersRes.data.map((o) => ({
+            [...ordersRes.data].sort((a,b) => String(b.order_date).localeCompare(String(a.order_date)) || String(b.created_at).localeCompare(String(a.created_at))).map((o) => ({
               id: o.id,
               organizationId: o.organization_id,
               customerId: o.customer_id,
               customerName: o.customer_name,
               total: Number(o.total),
               paymentMethod: o.payment_method,
+              paymentStatus: o.payment_status,
+              historicalSource: o.id.startsWith('HIST-') ? 'generated' : 'existing',
               status: o.status,
               address: o.address,
               phone: o.phone,
