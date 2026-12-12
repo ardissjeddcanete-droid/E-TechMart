@@ -7,6 +7,18 @@ import operationsData from '../data/operations.json';
 
 const AppContext = createContext(null);
 
+async function readAllRows(table) {
+  const data = [];
+  const size = 500;
+  for (let offset = 0; ; offset += size) {
+    const page = await supabase.from(table).select('*').order('id', { ascending: true }).range(offset, offset + size - 1);
+    if (page.error) return { data: null, error: page.error };
+    const rows = page.data || [];
+    data.push(...rows);
+    if (rows.length < size) return { data, error: null };
+  }
+}
+
 export const formatPeso = (amount) =>
   new Intl.NumberFormat('en-PH', {
     style: 'currency',
@@ -98,6 +110,8 @@ export function AppProvider({ children }) {
   useEffect(() => {
     if (!isSupabaseConfigured || !supabase) return;
     let cancelled = false;
+    setOrders([]);
+    setDbStatus('connecting');
 
     async function loadFromSupabase() {
       try {
@@ -105,12 +119,13 @@ export function AppProvider({ children }) {
           supabase.from('organizations').select('*'),
           supabase.from('products').select('*').range(0, 4999),
           supabase.from('product_variants').select('*').range(0, 4999),
-          supabase.from('orders').select('*').order('created_at', { ascending: false }),
-          supabase.from('order_items').select('*'),
+          currentUser?.authUserId ? readAllRows('orders') : Promise.resolve({ data: [], error: null }),
+          currentUser?.authUserId ? readAllRows('order_items') : Promise.resolve({ data: [], error: null }),
         ]);
 
         if (cancelled) return;
-        if (orgsRes.error || prodsRes.error) {
+        if (orgsRes.error || prodsRes.error || varsRes.error || ordersRes.error || itemsRes.error) {
+          setOrders([]);
           setDbStatus('local-demo');
           return;
         }
@@ -174,7 +189,7 @@ export function AppProvider({ children }) {
           );
         }
 
-        if (ordersRes.data?.length) {
+        if (ordersRes.data) {
           const itemsByOrder = {};
           (itemsRes.data || []).forEach((it) => {
             if (!itemsByOrder[it.order_id]) itemsByOrder[it.order_id] = [];
@@ -189,13 +204,14 @@ export function AppProvider({ children }) {
             });
           });
           setOrders(
-            ordersRes.data.map((o) => ({
+            [...ordersRes.data].sort((a,b) => String(b.order_date).localeCompare(String(a.order_date)) || String(b.created_at).localeCompare(String(a.created_at))).map((o) => ({
               id: o.id,
               organizationId: o.organization_id,
               customerId: o.customer_id,
               customerName: o.customer_name,
               total: Number(o.total),
               paymentMethod: o.payment_method,
+              historicalSource: o.id.startsWith('HIST-') ? 'generated' : 'existing',
               status: o.status,
               address: o.address,
               phone: o.phone,
@@ -224,7 +240,7 @@ export function AppProvider({ children }) {
 
         setDbStatus('live');
       } catch {
-        if (!cancelled) setDbStatus('local-demo');
+        if (!cancelled) { setOrders([]); setDbStatus('local-demo'); }
       }
     }
 
@@ -232,7 +248,7 @@ export function AppProvider({ children }) {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [currentUser?.authUserId, authReady]);
 
   // Customer-specific state
   const [cart, setCart] = useState([]);
