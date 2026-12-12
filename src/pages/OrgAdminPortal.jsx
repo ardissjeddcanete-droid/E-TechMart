@@ -1,3 +1,4 @@
+import HistoricalAnalytics from '../components/HistoricalAnalytics';
 import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -261,6 +262,8 @@ export function OrgAdminPortal({ organizationId, onBackToOrganizations }) {
       {/* Main Content */}
       <main className="flex-1 p-5 md:p-8 overflow-y-auto space-y-6">
         {/* DASHBOARD */}
+        {tab === 'dashboard' && <HistoricalAnalytics organizationId={org.id} />}
+
         {tab === 'dashboard' && (
           <motion.div variants={cascadeContainer} initial="hidden" animate="show" className="space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
