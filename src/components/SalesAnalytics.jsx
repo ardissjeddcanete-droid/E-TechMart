@@ -1,3 +1,5 @@
+import { Overview } from './Overview';
+import { buildData, defaultScope, report } from '../utils/executive';
 import { OperationCards, Workbench } from './Workbench';
 import { prepare, filterOrders, emptyFilters, inRange } from '../utils/cube';
 import { useMemo, useState, useEffect } from 'react';
@@ -6,7 +8,7 @@ import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import { historicalOrders } from '../data/analyticsDemo';
-import { analyze, growth, period } from '../utils/olap';
+import { analyze, period } from '../utils/olap';
 
 const metrics = {
   revenue: 'Revenue',
@@ -30,10 +32,12 @@ const compact = new Intl.NumberFormat('en', { notation: 'compact' });
 const display = (key, n) => (['revenue', 'average'].includes(key) ? money.format(n) : n.toLocaleString());
 const palette = ['#4f8df7', '#22b8cf', '#8b83ec', '#16b88e'];
 
-function Change({ value }) {
+function Change({ value, inverse = false }) {
   if (value == null) return <span className="text-slate-400">N/A</span>;
   return (
-    <span className={value > 0 ? 'text-emerald-500' : value < 0 ? 'text-rose-500' : 'text-slate-400'}>
+    <span
+      className={!value ? 'text-slate-400' : value > 0 !== inverse ? 'text-emerald-500' : 'text-rose-500'}
+    >
       {value > 0 ? '+' : ''}
       {value.toFixed(1)}%
     </span>
@@ -64,7 +68,7 @@ function Chart({ data, metric, byOrg, onSelect }) {
             borderRadius: 10,
             border: '1px solid var(--admin-border)',
           }}
-          formatter={(v) => [display(metric, v), metrics[metric]]}
+          formatter={(v) => [display(metric, v), metrics[metric] ?? 'Cancelled orders']}
         />
         <Bar
           dataKey={metric}
@@ -82,7 +86,7 @@ function Chart({ data, metric, byOrg, onSelect }) {
 }
 
 export function SalesAnalytics() {
-  const { organizations, orders, customers, products } = useApp();
+  const { organizations, orders, products } = useApp();
   const [source, setSource] = useState('session');
   const [live, setLive] = useState(null);
   const [retry, setRetry] = useState(0);
@@ -92,7 +96,7 @@ export function SalesAnalytics() {
     async function load() {
       try {
         const { data, error } = await supabase.rpc('dashboard_cube_sales');
-        if (active) setLive(error || !Array.isArray(data) ? false : data);
+        if (active) setLive(error || !Array.isArray(data) || data.some((r) => !r.status) ? false : data);
       } catch {
         if (active) setLive(false);
       }
@@ -149,26 +153,11 @@ export function SalesAnalytics() {
       ) : rows == null ? (
         <p role="status">Loading sales…</p>
       ) : (
-        <Explorer key={source} rows={rows} organizations={organizations} />
+        <Dashboard key={source} {...{ rows, raw, organizations, products }} />
       )}
-      <div className={panel}>
-        <h2 className="font-display font-bold mb-2">Current app snapshot</h2>
-        <p className="text-sm text-slate-400">
-          All organizations · Outside sales filters · {customers.length} customers · {products.length}{' '}
-          products
-        </p>
-        <div className="mt-3 flex flex-wrap gap-4 text-xs">
-          {organizations.map((o) => (
-            <span key={o.id}>
-              {o.shortName} · Last sync {o.lastSynced?.slice(11, 19) || '—'}
-            </span>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }
-
 function Explorer({ rows, organizations }) {
   const [today] = useState(() => new Date().toISOString().slice(0, 10));
   const latest = useMemo(() => rows.reduce((d, r) => (r.date > d ? r.date : d), '') || today, [rows, today]);
@@ -196,11 +185,11 @@ function Explorer({ rows, organizations }) {
     [filters, organizations],
   );
   const years = useMemo(() => [...new Set(rows.map((r) => r.date.slice(0, 4)))].sort(), [rows]);
-  const { range, previous, summary, series, groups } = useMemo(
+  const { range, previous, summary, series } = useMemo(
     () => analyze(narrowed, scope, org, level, date, years, custom),
     [narrowed, scope, org, level, date, years, custom],
   );
-  const top = groups[0];
+
   const select = (r) => {
     if (custom) {
       setFilters({ ...filters, start: '', end: '' });
@@ -346,29 +335,46 @@ function Explorer({ rows, organizations }) {
         }}
         current={narrowed.filter((r) => inRange(r, range) && (org === 'all' || org === r.organizationId))}
       />
-      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
-        {Object.entries(metrics).map(([key, name]) => (
-          <div key={key} className={panel + ' admin-kpi'}>
-            <div className="text-sm text-slate-400">{name}</div>
-            <div className="font-display text-lg font-bold my-2 break-words">
-              {display(key, summary[key])}
-            </div>
-            {previous && (
-              <div className="text-xs">
-                <Change value={growth(summary[key], summary.past[key])} /> vs prior
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-      {!summary.orders && (
-        <p role="status" className={panel}>
-          No qualifying orders for this selection. Try a different period or organization.
+
+      {!summary.orders && <p className={panel}>No qualifying orders for this OLAP selection.</p>}
+    </>
+  );
+}
+function Dashboard({ rows, raw, organizations, products }) {
+  const [today] = useState(() => new Date().toISOString().slice(0, 10));
+  const data = useMemo(
+    () => buildData(rows, raw, organizations, products, today),
+    [rows, raw, organizations, products, today],
+  );
+  const [scope, update] = useState(() => defaultScope(data.latest));
+  const [metric, setMetric] = useState('revenue');
+  const result = useMemo(() => report(data, scope), [data, scope]);
+  const { level, org } = scope;
+  const { summary, groups, series, range } = result.sales;
+  const top = groups[0];
+  const custom = level === 'Custom range';
+  const select = (r) => update({ ...scope, level: custom ? 'Month' : next[level], date: r.date });
+  const setOrg = (org) => update({ ...scope, org });
+  return (
+    <>
+      <Overview {...{ data, scope, update, result, Chart, display, Change }} />
+      <div className="pt-3 border-t border-[var(--admin-border)]">
+        <h2 className="font-display font-bold text-xl">02 · Interactive OLAP analytics</h2>
+        <p className="text-sm text-slate-400 mt-1">
+          Explore independently. These selections only affect the cube and its operation results.
         </p>
-      )}
+      </div>
+      <Explorer rows={rows} organizations={organizations} />
+      <div className="pt-3 border-t border-[var(--admin-border)]">
+        <h2 className="font-display font-bold text-xl">03 · Sales performance</h2>
+        <p className="text-sm text-slate-400 mt-1">
+          Business overview filters · {range?.title || 'All time'} ·{' '}
+          {organizations.find((o) => o.id === org)?.shortName || 'All organizations'}
+        </p>
+      </div>
       <section className={panel}>
         <div className="flex flex-wrap gap-3 items-center justify-between mb-3">
-          <h2 className="font-display font-bold">Sales performance</h2>
+          <h2 className="font-display font-bold">Sales trend</h2>
           <select
             aria-label="Chart metric"
             className={control}
@@ -409,15 +415,11 @@ function Explorer({ rows, organizations }) {
           </p>
         )}
       </section>
+      <h2 className="font-display font-bold text-xl">04 · Organization performance</h2>
       <div className="grid lg:grid-cols-3 gap-4">
         <section className={panel + ' lg:col-span-2'}>
           <h2 className="font-display font-bold mb-3">Organization comparison · {metrics[metric]}</h2>
-          <Chart
-            data={groups}
-            metric={metric}
-            byOrg
-            onSelect={filters.orgs.length ? null : (o) => setOrg(o.id)}
-          />
+          <Chart data={groups} metric={metric} byOrg onSelect={(o) => setOrg(o.id)} />
         </section>
         <section className={panel}>
           <h2 className="font-display font-bold mb-4">
@@ -438,7 +440,7 @@ function Explorer({ rows, organizations }) {
         </section>
       </div>
       <section className={panel}>
-        <h2 className="font-display font-bold mb-4">OLAP summary</h2>
+        <h2 className="font-display font-bold mb-4">05 · Analytical summary</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-right whitespace-nowrap">
             <thead>
