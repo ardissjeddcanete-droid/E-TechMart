@@ -2,11 +2,11 @@ import { Overview } from './Overview';
 import { buildData, defaultScope, report } from '../utils/executive';
 import { OperationCards, Workbench } from './Workbench';
 import { prepare, filterOrders, emptyFilters, inRange } from '../utils/cube';
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState } from 'react';
 import { BarChart, Bar, Cell, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import { isSupabaseConfigured } from '../lib/supabase';
 import { historicalOrders } from '../data/analyticsDemo';
 import { analyze, period } from '../utils/olap';
 
@@ -86,31 +86,13 @@ function Chart({ data, metric, byOrg, onSelect }) {
 }
 
 export function SalesAnalytics() {
-  const { organizations, orders, products } = useApp();
-  const [source, setSource] = useState('session');
-  const [live, setLive] = useState(null);
-  const [retry, setRetry] = useState(0);
-  useEffect(() => {
-    if (source !== 'database') return;
-    let active = true;
-    async function load() {
-      try {
-        const { data, error } = await supabase.rpc('dashboard_cube_sales');
-        if (active) setLive(error || !Array.isArray(data) || data.some((r) => !r.status) ? false : data);
-      } catch {
-        if (active) setLive(false);
-      }
-    }
-    load();
-    return () => {
-      active = false;
-    };
-  }, [source, retry]);
+  const { organizations, orders, products, dbStatus, refreshStore } = useApp();
+  const [source, setSource] = useState(isSupabaseConfigured ? 'database' : 'session');
   const demo = useMemo(
     () => (source === 'demo' ? historicalOrders(organizations) : []),
     [source, organizations],
   );
-  const raw = source === 'demo' ? demo : source === 'session' ? orders : live;
+  const raw = source === 'demo' ? demo : orders;
   const rows = useMemo(() => (Array.isArray(raw) ? prepare(raw, products) : raw), [raw, products]);
   return (
     <div className="space-y-5">
@@ -120,38 +102,24 @@ export function SalesAnalytics() {
           <select
             className={control + ' max-w-full'}
             value={source}
-            onChange={(e) => {
-              setLive(null);
-              setSource(e.target.value);
-            }}
+            onChange={(e) => setSource(e.target.value)}
           >
             {isSupabaseConfigured && <option value="database">Supabase</option>}
-            <option value="session">App session (may include demo orders)</option>
+            {!isSupabaseConfigured && <option value="session">Local demo orders</option>}
             <option value="demo">Historical demo · 2024–2026</option>
           </select>
         </label>
         {source === 'database' && (
-          <button
-            className={control}
-            onClick={() => {
-              setLive(null);
-              setRetry((n) => n + 1);
-            }}
-          >
-            Refresh sales
+          <button className={control} onClick={refreshStore}>
+            Refresh store
           </button>
         )}
         {source === 'demo' && (
           <span className="text-amber-500">Simulated orders only · No database writes</span>
         )}
       </div>
-      {rows === false ? (
-        <div role="alert" className={panel}>
-          Sales unavailable. Check the Supabase connection, dashboard_cube_sales function and authorized admin
-          session. Choose Historical demo to explore sample data.
-        </div>
-      ) : rows == null ? (
-        <p role="status">Loading sales…</p>
+      {source === 'database' && dbStatus !== 'live' ? (
+        <p role="status">Waiting for verified store data…</p>
       ) : (
         <Dashboard key={source} {...{ rows, raw, organizations, products }} />
       )}

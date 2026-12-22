@@ -200,6 +200,11 @@ function Card({ id, result, display, Change, open }) {
       <div className="font-display font-bold text-lg xl:text-xl break-words w-full">
         <Counter amount={amount} format={format} />
       </div>
+      {id === 'customers' && result.current.some((r) => !r.customerId) && (
+        <span className={muted}>
+          {result.current.filter((r) => !r.customerId).length.toLocaleString()} orders without a customer ID
+        </span>
+      )}
       <div className={muted}>
         {snapshot ? (
           'Current inventory'
@@ -351,6 +356,12 @@ function SalesDetail({ id, result, display, Chart, Change }) {
         <p role="status">No matching orders for this period.</p>
       ) : (
         <>
+          {id === 'customers' && (
+            <p>
+              Only linked IDs are counted. {current.filter((r) => !r.customerId).length.toLocaleString()}{' '}
+              orders have no customer ID.
+            </p>
+          )}
           {id === 'customers' && (
             <p>
               Repeat customers ·{' '}

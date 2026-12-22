@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search,
@@ -11,6 +11,8 @@ import {
   Moon,
   Star,
   ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
   CheckCircle2,
   Truck,
   ShieldCheck,
@@ -62,6 +64,8 @@ export function CustomerPortal() {
   const [selectedColor, setSelectedColor] = useState('All');
   const [maxPrice, setMaxPrice] = useState(120000);
   const [sortBy, setSortBy] = useState('default');
+  const [currentPage, setCurrentPage] = useState(1);
+  const productsPerPage = 12;
   const [activeProduct, setActiveProduct] = useState(null);
   const [detailVariant, setDetailVariant] = useState(null);
   const [detailQty, setDetailQty] = useState(1);
@@ -79,11 +83,13 @@ export function CustomerPortal() {
     paymentMethod: 'GCash',
   });
   const [confirmedOrders, setConfirmedOrders] = useState([]);
+  const [checkoutSaving, setCheckoutSaving] = useState(false);
+  const [checkoutError, setCheckoutError] = useState('');
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [profileSaved, setProfileSaved] = useState(false);
 
   const activeProducts = useMemo(
-    () => products.filter((p) => p.status === 'Active'),
+    () => (Array.isArray(products) ? products : []).filter((p) => p && String(p.status || 'Active').toLowerCase() === 'active'),
     [products]
   );
 
@@ -92,14 +98,14 @@ export function CustomerPortal() {
       selectedOrg === 'all'
         ? activeProducts
         : activeProducts.filter((p) => p.organizationId === selectedOrg);
-    return ['All', ...new Set(base.map((p) => p.category))];
+    return ['All', ...new Set(base.map((p) => String(p.category || 'Uncategorized')))];
   }, [activeProducts, selectedOrg]);
 
   const brands = useMemo(() => {
     const base = activeProducts
       .filter((p) => (selectedOrg === 'all' ? true : p.organizationId === selectedOrg))
       .filter((p) => (selectedCategory === 'All' ? true : p.category === selectedCategory));
-    return ['All', ...new Set(base.map((p) => p.brand))];
+    return ['All', ...new Set(base.map((p) => String(p.brand || 'Other')))];
   }, [activeProducts, selectedOrg, selectedCategory]);
 
   const availableColors = useMemo(() => {
@@ -108,7 +114,7 @@ export function CustomerPortal() {
       .filter((p) => (selectedCategory === 'All' ? true : p.category === selectedCategory))
       .filter((p) => (selectedBrand === 'All' ? true : p.brand === selectedBrand));
     const colorSet = new Set();
-    base.forEach((p) => p.variants?.forEach((v) => colorSet.add(v.colorName)));
+    base.forEach((p) => (Array.isArray(p.variants) ? p.variants : []).forEach((v) => { if (v?.colorName) colorSet.add(v.colorName); }));
     return ['All', ...colorSet];
   }, [activeProducts, selectedOrg, selectedCategory, selectedBrand]);
 
@@ -130,14 +136,14 @@ export function CustomerPortal() {
       .filter((p) =>
         selectedColor === 'All'
           ? true
-          : p.variants?.some((v) => v.colorName === selectedColor)
+          : (Array.isArray(p.variants) ? p.variants : []).some((v) => v?.colorName === selectedColor)
       )
       .filter((p) => p.price <= maxPrice)
       .filter(
         (p) =>
-          p.name.toLowerCase().includes(search.toLowerCase()) ||
-          p.brand.toLowerCase().includes(search.toLowerCase()) ||
-          p.category.toLowerCase().includes(search.toLowerCase())
+          String(p.name || '').toLowerCase().includes(search.toLowerCase()) ||
+          String(p.brand || '').toLowerCase().includes(search.toLowerCase()) ||
+          String(p.category || '').toLowerCase().includes(search.toLowerCase())
       );
 
     if (sortBy === 'default') return sortProductsCanonical(filtered);
@@ -149,16 +155,36 @@ export function CustomerPortal() {
     });
   }, [activeProducts, selectedOrg, selectedCategory, selectedBrand, selectedColor, maxPrice, search, sortBy]);
 
-  const cartSubtotal = cart.reduce((sum, item) => sum + item.product.price * item.qty, 0);
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / productsPerPage));
+  const safeCurrentPage = Math.min(currentPage, totalPages);
+  const paginatedProducts = useMemo(() => {
+    const start = (safeCurrentPage - 1) * productsPerPage;
+    return filteredProducts.slice(start, start + productsPerPage);
+  }, [filteredProducts, safeCurrentPage]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedOrg, search, selectedCategory, selectedBrand, selectedColor, maxPrice, sortBy]);
+
+  useEffect(() => {
+    if (currentPage > totalPages) setCurrentPage(totalPages);
+  }, [currentPage, totalPages]);
+
+  const safeCart = Array.isArray(cart) ? cart : [];
+  const safeOrders = Array.isArray(orders) ? orders : [];
+  const safePromotions = Array.isArray(promotions) ? promotions : [];
+  const safeOrganizations = Array.isArray(organizations) ? organizations : [];
+
+  const cartSubtotal = safeCart.reduce((sum, item) => sum + item.product.price * item.qty, 0);
   const discountAmount = appliedPromo
     ? appliedPromo.type === 'Percent'
       ? Math.round((cartSubtotal * appliedPromo.discount) / 100)
       : appliedPromo.discount
     : 0;
   const cartTotal = Math.max(0, cartSubtotal - discountAmount);
-  const cartCount = cart.reduce((sum, i) => sum + i.qty, 0);
+  const cartCount = safeCart.reduce((sum, i) => sum + i.qty, 0);
 
-  const myOrders = orders.filter(
+  const myOrders = safeOrders.filter(
     (o) => o.customerName === currentUser?.name || o.customerId === currentUser?.id
   );
 
@@ -177,7 +203,7 @@ export function CustomerPortal() {
 
   const handleApplyPromo = () => {
     setPromoError('');
-    const found = promotions.find(
+    const found = safePromotions.find(
       (pr) => pr.code.toUpperCase() === promoInput.trim().toUpperCase() && pr.status === 'Active'
     );
     if (!found) {
@@ -192,27 +218,35 @@ export function CustomerPortal() {
     setAppliedPromo(found);
   };
 
-  const handlePlaceOrder = (e) => {
+  const handlePlaceOrder = async (e) => {
     e.preventDefault();
-    const created = placeOrder({
-      customerName: checkoutForm.name,
-      address: checkoutForm.address,
-      phone: checkoutForm.phone,
-      paymentMethod: checkoutForm.paymentMethod,
-      discount: discountAmount,
-    });
-    if (created) {
-      setConfirmedOrders(created);
-      setAppliedPromo(null);
-      setPromoInput('');
-      setView('confirmation');
+    setCheckoutSaving(true);
+    setCheckoutError('');
+    try {
+      const created = await placeOrder({
+        customerName: checkoutForm.name,
+        address: checkoutForm.address,
+        phone: checkoutForm.phone,
+        paymentMethod: checkoutForm.paymentMethod,
+        discount: discountAmount,
+      });
+      if (created?.length) {
+        setConfirmedOrders(created);
+        setAppliedPromo(null);
+        setPromoInput('');
+        setView('confirmation');
+      }
+    } catch (error) {
+      setCheckoutError(error.message || 'Your order could not be submitted. Please try again.');
+    } finally {
+      setCheckoutSaving(false);
     }
   };
 
-  const trackingSteps = ['Placed', 'Packed', 'Shipped', 'Delivered'];
+  const trackingSteps = ['Pending Approval', 'Approved', 'Packed', 'Shipped', 'Delivered'];
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="app-shell min-h-screen flex flex-col">
       {/* Top Navbar */}
       <header className="sticky top-0 z-40 glass-card border-b border-cyan-500/15">
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
@@ -231,7 +265,7 @@ export function CustomerPortal() {
             >
               All Gadgets
             </button>
-            {organizations.map((org) => (
+            {safeOrganizations.map((org) => (
               <button
                 key={org.id}
                 onClick={() => {
@@ -425,7 +459,9 @@ export function CustomerPortal() {
                     <span className="shrink-0 font-semibold text-cyan-300">Max: {formatPeso(maxPrice)}</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span>Showing <strong className="text-slate-200">{filteredProducts.length}</strong> products</span>
+                    <span>
+                      Showing <strong className="text-slate-200">{filteredProducts.length ? (safeCurrentPage - 1) * productsPerPage + 1 : 0}–{Math.min(safeCurrentPage * productsPerPage, filteredProducts.length)}</strong> of <strong className="text-slate-200">{filteredProducts.length}</strong> products
+                    </span>
                     {(selectedOrg !== 'all' || selectedCategory !== 'All' || selectedBrand !== 'All' || selectedColor !== 'All' || search || maxPrice < 120000) && (
                       <button
                         type="button"
@@ -489,19 +525,22 @@ export function CustomerPortal() {
                   </button>
                 </div>
               ) : (
+              <>
               <motion.div
                 variants={cascadeContainer}
                 initial="hidden"
                 animate="show"
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
               >
-                {filteredProducts.map((p) => {
+                {paginatedProducts.map((p) => {
                   const isWished = wishlist.includes(p.id);
+                  const productVariants = Array.isArray(p.variants) ? p.variants.filter(Boolean) : [];
                   const activeVariant =
                     hoveredVariants[p.id] ||
                     lockedVariants[p.id] ||
-                    (selectedColor !== 'All' && p.variants?.find((v) => v.colorName === selectedColor)) ||
-                    p.variants?.[0];
+                    (selectedColor !== 'All' && productVariants.find((v) => v?.colorName === selectedColor)) ||
+                    productVariants[0] ||
+                    null;
                   const variantStock = activeVariant?.stock ?? p.stock;
 
                   return (
@@ -534,13 +573,13 @@ export function CustomerPortal() {
                         </div>
 
                         {/* 3 Color Swatches */}
-                        {p.variants?.length > 0 && (
+                        {productVariants.length > 0 && (
                           <div className="mt-2.5 flex items-center gap-2">
-                            {p.variants.map((v) => {
+                            {productVariants.map((v, variantIndex) => {
                               const isSelected = activeVariant?.sku === v.sku;
                               return (
                                 <button
-                                  key={v.sku}
+                                  key={v.sku || `${p.id}-variant-${variantIndex}`}
                                   type="button"
                                   aria-label={v.colorName}
                                   title={v.colorName}
@@ -550,7 +589,7 @@ export function CustomerPortal() {
                                   className={`w-5 h-5 rounded-full border transition focus:outline-none focus:ring-2 focus:ring-cyan-400 ${
                                     isSelected ? 'ring-2 ring-cyan-400 ring-offset-2 ring-offset-slate-900 scale-110' : 'border-white/30 opacity-80 hover:opacity-100'
                                   }`}
-                                  style={{ backgroundColor: v.hex }}
+                                  style={{ backgroundColor: v.hex || '#64748b' }}
                                 />
                               );
                             })}
@@ -617,15 +656,57 @@ export function CustomerPortal() {
                   );
                 })}
               </motion.div>
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2" aria-label="Product pagination">
+                  <p className="text-xs text-slate-400">
+                    Page <span className="font-semibold text-slate-200">{safeCurrentPage}</span> of <span className="font-semibold text-slate-200">{totalPages}</span>
+                  </p>
+                  <div className="flex flex-wrap items-center justify-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+                      disabled={safeCurrentPage === 1}
+                      className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-slate-700/70 text-xs font-medium text-slate-300 hover:border-cyan-400/60 hover:text-cyan-300 disabled:opacity-40 disabled:cursor-not-allowed"
+                      aria-label="Previous page"
+                    >
+                      <ChevronLeft className="w-4 h-4" /> Previous
+                    </button>
+                    {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => (
+                      <button
+                        key={page}
+                        type="button"
+                        onClick={() => setCurrentPage(page)}
+                        aria-current={safeCurrentPage === page ? 'page' : undefined}
+                        className={`min-w-9 h-9 px-2 rounded-lg text-xs font-semibold border transition ${
+                          safeCurrentPage === page
+                            ? 'bg-cyan-500 text-slate-950 border-cyan-400'
+                            : 'border-slate-700/70 text-slate-300 hover:border-cyan-400/60 hover:text-cyan-300'
+                        }`}
+                      >
+                        {page}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
+                      disabled={safeCurrentPage === totalPages}
+                      className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-slate-700/70 text-xs font-medium text-slate-300 hover:border-cyan-400/60 hover:text-cyan-300 disabled:opacity-40 disabled:cursor-not-allowed"
+                      aria-label="Next page"
+                    >
+                      Next <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </>
               )}
             </motion.div>
           )}
 
           {/* PRODUCT DETAILS */}
           {view === 'details' && activeProduct && (() => {
-            const currentVariant = detailVariant || activeProduct.variants?.[0];
+            const detailVariants = Array.isArray(activeProduct.variants) ? activeProduct.variants.filter(Boolean) : [];
+            const currentVariant = detailVariant || detailVariants[0] || null;
             const currentStock = currentVariant?.stock ?? activeProduct.stock;
-            const orgAccent = organizations.find((o) => o.id === activeProduct.organizationId)?.hex || '#22D3EE';
+            const orgAccent = (Array.isArray(organizations) ? organizations : []).find((o) => o?.id === activeProduct.organizationId)?.hex || '#22D3EE';
 
             return (
             <motion.div
@@ -714,7 +795,7 @@ export function CustomerPortal() {
                           Color: <span className="text-cyan-300">{currentVariant?.colorName}</span>
                         </div>
                         <div className="flex flex-wrap items-center gap-3">
-                          {activeProduct.variants.map((v) => {
+                          {detailVariants.map((v) => {
                             const selected = currentVariant?.sku === v.sku;
                             return (
                               <button
@@ -988,8 +1069,9 @@ export function CustomerPortal() {
                     <div className="text-xs text-slate-400">Total Amount</div>
                     <div className="text-2xl font-display font-bold text-cyan-300">{formatPeso(cartTotal)}</div>
                   </div>
-                  <RippleButton type="submit" className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold">
-                    Place Order
+                  {checkoutError && <p className="text-xs text-rose-300" role="alert">{checkoutError}</p>}
+                  <RippleButton type="submit" disabled={checkoutSaving} className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold disabled:opacity-50">
+                    {checkoutSaving ? 'Submitting Order...' : 'Place Order'}
                   </RippleButton>
                 </div>
               </form>
@@ -1055,7 +1137,7 @@ export function CustomerPortal() {
                       </div>
 
                       <div className="text-xs text-slate-300 space-y-1">
-                        {o.items.map((item, idx) => (
+                        {(Array.isArray(o.items) ? o.items : []).map((item, idx) => (
                           <div key={idx} className="flex items-center gap-2">
                             {item.hex && (
                               <span className="w-2.5 h-2.5 rounded-full border border-white/40 inline-block shrink-0" style={{ backgroundColor: item.hex }} />

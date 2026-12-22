@@ -12,13 +12,13 @@ The eight overview cards open independent detail dialogs. The dashboard filters 
 
 Products and low stock use the current app catalog even when historical orders are selected. The restock threshold is inclusive. Organization, category, status and out-of-stock filters are available in the inventory dialogs as applicable.
 
-## Database prerequisites
+## Live integration
 
-The optional Supabase source requires applying supabase/cube.sql after schema.sql and a real Supabase Auth session with a trusted app_metadata.role of super_admin. The existing demo login does not establish this session. The function runs under caller permissions and requires access to orders, order_items and products. Review existing base-table RLS separately before production. The RPC does not restrict other access paths or persist checkout records.
+The active store uses the Supabase URL and VITE_SUPABASE_PUBLISHABLE_KEY (legacy VITE_SUPABASE_ANON_KEY is also accepted). The dashboard consumes the store's authenticated, paginated reads. No new RPC, permission changes, migration or seeds are required. Do not run the older olap.sql or cube.sql experiments as setup. Owner roles are admin and super_admin. The UI scope does not replace database policies.
 
-Reapply the updated cube.sql function before selecting Supabase. The dashboard requires order status and includes cancelled rows for the cancellation card only. The dashboard_cube_sales RPC returns a single JSON result containing orders with their category, quantity and price lines. The earlier dashboard_sales RPC is no longer required. Monitor payload size as sales volume grows. Refresh sales reloads the RPC. Errors never substitute demo orders.
+Refresh store reloads all five datasets. Exact counts, unique row IDs and stable order guard against truncated reads. Refresh if records change during loading. This is a point-in-time refresh, not a streaming subscription or a database transaction. Active customer counts require linked IDs. Imported rows with a different creation date have unknown purchase hours.
 
-Run node --test src/utils/*.test.js, npm run lint and npm run build to check the implementation.
+Run node --test src/utils/*.test.js src/lib/*.test.js and npm run build.
 
 ## Interactive operations
 
