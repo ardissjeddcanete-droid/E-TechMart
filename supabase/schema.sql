@@ -78,6 +78,23 @@ CREATE TABLE IF NOT EXISTS public.orders (
   address TEXT,
   phone TEXT,
   order_date DATE NOT NULL DEFAULT CURRENT_DATE,
+  payment_status TEXT NOT NULL DEFAULT 'Pending Verification',
+  payment_reference TEXT,
+  payment_proof_url TEXT,
+  payment_verified_at TIMESTAMPTZ,
+  payment_notes TEXT,
+  fulfillment_status TEXT NOT NULL DEFAULT 'Unfulfilled',
+  courier TEXT,
+  tracking_number TEXT,
+  shipped_at TIMESTAMPTZ,
+  delivered_at TIMESTAMPTZ,
+  return_status TEXT NOT NULL DEFAULT 'None',
+  return_reason TEXT,
+  return_resolution TEXT,
+  refund_amount NUMERIC(12, 2),
+  refund_status TEXT NOT NULL DEFAULT 'Not Requested',
+  refund_reference TEXT,
+  admin_notes TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 

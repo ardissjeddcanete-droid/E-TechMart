@@ -1,3 +1,4 @@
+import {loadStore,orderHour} from '../lib/liveData';
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import organizationsData from '../data/organizations.json';
@@ -15,41 +16,106 @@ export const formatPeso = (amount) =>
   }).format(amount || 0);
 
 export function AppProvider({ children }) {
-  const [theme, setTheme] = useState('dark');
-  const [organizations, setOrganizations] = useState(organizationsData);
-  const [users, setUsers] = useState(usersData);
+  const [theme, setTheme] = useState(() => {
+    if (typeof window === 'undefined') return 'dark';
+    try {
+      const savedTheme = window.localStorage.getItem('e-tech-mart-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme;
+      return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+  const [organizations, setOrganizations] = useState(isSupabaseConfigured ? [] : organizationsData);
+  const [users, setUsers] = useState(import.meta.env.DEV && !isSupabaseConfigured
+    ? [{id:'local-preview',role:'admin',status:'Active',name:'Local dashboard preview',email:'preview@local.invalid',password:''}]
+    : usersData);
   const [currentUser, setCurrentUser] = useState(null);
-  const [products, setProducts] = useState(productsData);
+  const [authReady, setAuthReady] = useState(!isSupabaseConfigured);
+  const [products, setProducts] = useState(isSupabaseConfigured ? [] : productsData);
   const [customers, setCustomers] = useState(operationsData.customers);
-  const [orders, setOrders] = useState(operationsData.orders);
+  const [orders, setOrders] = useState(isSupabaseConfigured ? [] : operationsData.orders);
   const [suppliers, setSuppliers] = useState(operationsData.suppliers);
   const [promotions, setPromotions] = useState(operationsData.promotions);
   const [notifications, setNotifications] = useState(operationsData.notifications);
   const [auditLogs, setAuditLogs] = useState(operationsData.auditLogs);
   const [dbStatus, setDbStatus] = useState(isSupabaseConfigured ? 'connecting' : 'local-demo');
 
-  // Sync initial data from Supabase when configured
+  // Restore the authenticated Supabase session whenever the app starts or auth changes.
   useEffect(() => {
     if (!isSupabaseConfigured || !supabase) return;
-    let cancelled = false;
 
-    async function loadFromSupabase() {
-      try {
-        const [orgsRes, prodsRes, varsRes, ordersRes, itemsRes] = await Promise.all([
-          supabase.from('organizations').select('*'),
-          supabase.from('products').select('*').range(0, 4999),
-          supabase.from('product_variants').select('*').range(0, 4999),
-          supabase.from('orders').select('*').order('created_at', { ascending: false }),
-          supabase.from('order_items').select('*'),
-        ]);
+    let active = true;
+    const restoreUser = async (session) => {
+      if (!session?.user) {
+        if (active) setCurrentUser(null);
+        return;
+      }
 
-        if (cancelled) return;
-        if (orgsRes.error || prodsRes.error) {
-          setDbStatus('local-demo');
-          return;
-        }
+      const { data: profile, error } = await supabase
+        .from('profiles')
+        .select('id, name, email, role, organization_id, phone, address, status')
+        .eq('id', session.user.id)
+        .single();
 
-        if (orgsRes.data?.length) {
+      if (!active) return;
+      if (error || !profile || profile.status !== 'Active') {
+        setCurrentUser(null);
+        if (error) console.error('Unable to load account profile:', error.message);
+        return;
+      }
+
+      setCurrentUser({
+        id: profile.id,
+        name: profile.name,
+        email: profile.email,
+        role: profile.role,
+        organizationId: profile.organization_id,
+        phone: profile.phone || '',
+        address: profile.address || '',
+        status: profile.status,
+        authUserId: session.user.id,
+      });
+    };
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'INITIAL_SESSION' || event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'SIGNED_OUT' || event === 'USER_UPDATED') {
+        // Defer the profile query until Supabase finishes its auth-state callback.
+        setTimeout(() => {
+          void restoreUser(session)
+            .catch((error) => console.error('Session restoration failed:', error))
+            .finally(() => {
+              if (active) setAuthReady(true);
+            });
+        }, 0);
+      }
+    });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  const [revision,refresh]=useState(0)
+ const accountId=currentUser?.authUserId
+ const role=currentUser?.role
+ const orgId=currentUser?.organizationId
+ const [loadedAccount,setLoadedAccount]=useState(null)
+ // Re-read after authentication and invalidate a prior identity's results.
+  useEffect(() => {
+    if(!isSupabaseConfigured)return
+    setLoadedAccount(null)
+    setOrders([])
+    setDbStatus('connecting')
+    if(!accountId)return
+    const controller=new AbortController()
+    let cancelled=false
+    async function loadFromSupabase(){
+      try{
+        const [orgsRes,prodsRes,varsRes,ordersRes,itemsRes]=await loadStore(supabase,{id:accountId,role,organizationId:orgId},controller.signal)
+        if(cancelled)return
+        {
           setOrganizations(
             orgsRes.data.map((o) => ({
               id: o.id,
@@ -65,7 +131,7 @@ export function AppProvider({ children }) {
           );
         }
 
-        if (prodsRes.data?.length) {
+        {
           const varsByProduct = {};
           (varsRes.data || []).forEach((v) => {
             if (!varsByProduct[v.product_id]) varsByProduct[v.product_id] = [];
@@ -108,7 +174,7 @@ export function AppProvider({ children }) {
           );
         }
 
-        if (ordersRes.data?.length) {
+        {
           const itemsByOrder = {};
           (itemsRes.data || []).forEach((it) => {
             if (!itemsByOrder[it.order_id]) itemsByOrder[it.order_id] = [];
@@ -134,22 +200,40 @@ export function AppProvider({ children }) {
               address: o.address,
               phone: o.phone,
               date: o.order_date,
+              hour:orderHour(o),
+              paymentStatus: o.payment_status || (String(o.payment_method || '').toLowerCase().includes('cash on delivery') ? 'Pending Collection' : 'Pending Verification'),
+              paymentReference: o.payment_reference || '',
+              paymentProofUrl: o.payment_proof_url || '',
+              paymentVerifiedAt: o.payment_verified_at || '',
+              paymentNotes: o.payment_notes || '',
+              fulfillmentStatus: o.fulfillment_status || 'Unfulfilled',
+              courier: o.courier || '',
+              trackingNumber: o.tracking_number || '',
+              shippedAt: o.shipped_at || '',
+              deliveredAt: o.delivered_at || '',
+              returnStatus: o.return_status || 'None',
+              returnReason: o.return_reason || '',
+              returnResolution: o.return_resolution || '',
+              refundAmount: o.refund_amount == null ? '' : Number(o.refund_amount),
+              refundStatus: o.refund_status || 'Not Requested',
+              refundReference: o.refund_reference || '',
+              adminNotes: o.admin_notes || '',
               items: itemsByOrder[o.id] || [],
             }))
           );
         }
 
-        setDbStatus('live');
+        setLoadedAccount(accountId);setDbStatus('live');
       } catch {
-        if (!cancelled) setDbStatus('local-demo');
+        if (!cancelled) setDbStatus('error');
       }
     }
 
     loadFromSupabase();
     return () => {
-      cancelled = true;
+      cancelled = true;controller.abort();
     };
-  }, []);
+  }, [accountId,role,orgId,revision]);
 
   // Customer-specific state
   const [cart, setCart] = useState([]);
@@ -158,12 +242,13 @@ export function AppProvider({ children }) {
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'light') {
-      root.classList.add('light');
-      root.classList.remove('dark');
-    } else {
-      root.classList.add('dark');
-      root.classList.remove('light');
+    root.classList.toggle('light', theme === 'light');
+    root.classList.toggle('dark', theme === 'dark');
+    root.style.colorScheme = theme;
+    try {
+      window.localStorage.setItem('e-tech-mart-theme', theme);
+    } catch {
+      // Theme still works for this session when browser storage is unavailable.
     }
   }, [theme]);
 
@@ -189,56 +274,107 @@ export function AppProvider({ children }) {
     }
   };
 
-  const login = (email, password) => {
-    const identifier = String(email || '').trim().toLowerCase();
-    const found = users.find((u) => {
-      const emailMatch = u.email?.toLowerCase() === identifier;
-      const usernameMatch = u.username?.toLowerCase() === identifier
-        || u.email?.split('@')[0]?.toLowerCase() === identifier;
-      // Backward-compatible demo credential for the central Admin account.
-      const adminDemoMatch = identifier === 'admin123' && u.role === 'super_admin' && password === 'password123';
-      return (emailMatch || usernameMatch || adminDemoMatch) && (u.password === password || adminDemoMatch);
-    });
-    if (!found) return { ok: false, error: 'Invalid email/username or password.' };
-    if (found.status !== 'Active') return { ok: false, error: 'Account is deactivated.' };
-    setCurrentUser(found);
-    return { ok: true, user: found };
-  };
+  const loadAuthenticatedProfile = async (authUser) => {
+    const { data: profile, error } = await supabase
+      .from('profiles')
+      .select('id, name, email, role, organization_id, phone, address, status')
+      .eq('id', authUser.id)
+      .single();
 
-  const registerCustomer = ({ name, email, password, phone, address }) => {
-    if (users.some((u) => u.email.toLowerCase() === email.toLowerCase())) {
-      return { ok: false, error: 'Email is already registered.' };
+    if (error || !profile) {
+      return { ok: false, error: 'Your account profile could not be loaded. Please contact the administrator.' };
     }
-    const newUser = {
-      id: `usr-cust-${Date.now()}`,
-      name,
-      email,
-      password,
-      role: 'customer',
-      organizationId: null,
-      phone: phone || '+63 917 000 0000',
-      address: address || 'Metro Manila, Philippines',
-      status: 'Active',
+    if (profile.status !== 'Active') return { ok: false, error: 'Account is deactivated.' };
+
+    const user = {
+      id: profile.id,
+      name: profile.name,
+      email: profile.email,
+      role: profile.role,
+      organizationId: profile.organization_id,
+      phone: profile.phone || '',
+      address: profile.address || '',
+      status: profile.status,
+      authUserId: authUser.id,
     };
-    setUsers((prev) => [...prev, newUser]);
-    setCustomers((prev) => [
-      ...prev,
-      {
-        id: `CUST-${String(prev.length + 1).padStart(3, '0')}`,
-        name,
-        email,
-        phone: newUser.phone,
-        address: newUser.address,
-        status: 'Active',
-        joinedDate: new Date().toISOString().slice(0, 10),
-      },
-    ]);
-    setCurrentUser(newUser);
-    return { ok: true, user: newUser };
+    setCurrentUser(user);
+    return { ok: true, user };
   };
 
-  const logout = () => {
+  const toAuthEmail = (identifier) => {
+    const value = identifier.trim().toLowerCase();
+    // Keep compatibility with accounts created before username-only registration.
+    if (value.includes('@')) return value;
+    return `${value}@accounts.etechmart.invalid`;
+  };
+
+  const login = async (username, password) => {
+    const normalizedUsername = username.trim().toLowerCase();
+    const demoUser = users.find((u) => u.email.toLowerCase() === normalizedUsername);
+    if (demoUser && !isSupabaseConfigured) {
+      if (demoUser.password !== password) return { ok: false, error: 'Invalid username or password.' };
+      if (demoUser.status !== 'Active') return { ok: false, error: 'Account is deactivated.' };
+      setCurrentUser(demoUser);
+      return { ok: true, user: demoUser, demo: true };
+    }
+
+    if (!isSupabaseConfigured || !supabase) {
+      return { ok: false, error: 'Account authentication is unavailable. Please try again later.' };
+    }
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: toAuthEmail(normalizedUsername),
+      password,
+    });
+    if (error) return { ok: false, error: 'Invalid username or password.' };
+    if (!data.user) return { ok: false, error: 'Sign in could not be completed.' };
+    return loadAuthenticatedProfile(data.user);
+  };
+
+  const registerCustomer = async ({ name, username, email, password, phone, address }) => {
+    if (!isSupabaseConfigured || !supabase) {
+      return { ok: false, error: 'Registration is unavailable because the database connection is not configured.' };
+    }
+
+    const normalizedUsername = (username || email || '').trim().toLowerCase();
+    if (!/^[a-z0-9._-]{3,30}$/.test(normalizedUsername)) {
+      return { ok: false, error: 'Username must be 3–30 characters and use only letters, numbers, dots, underscores, or hyphens.' };
+    }
+
+    const authEmail = toAuthEmail(normalizedUsername);
+    const { data, error } = await supabase.auth.signUp({
+      email: authEmail,
+      password,
+      options: {
+        data: {
+          name: name.trim(),
+          username: normalizedUsername,
+          phone: phone.trim(),
+          address: address.trim(),
+        },
+      },
+    });
+
+    if (error) {
+      const message = error.message.toLowerCase().includes('already')
+        ? 'That username is already taken.'
+        : error.message;
+      return { ok: false, error: message };
+    }
+    if (!data.session || !data.user) {
+      return { ok: false, error: 'Instant account creation is not enabled yet. Please disable email confirmation in Supabase Authentication settings, then try again.' };
+    }
+
+    return loadAuthenticatedProfile(data.user);
+  };
+
+  const logout = async () => {
+    const wasAuthenticated = Boolean(currentUser?.authUserId);
     setCurrentUser(null);
+    if (wasAuthenticated && supabase) {
+      const { error } = await supabase.auth.signOut();
+      if (error) console.error('Sign out failed:', error.message);
+    }
   };
 
   // Cart actions (variant-aware: same product in two colors = two separate cart lines)
@@ -299,122 +435,242 @@ export function AppProvider({ children }) {
     );
   };
 
-  // Place Order (creates per-organization orders so each Org Admin & Super Admin sees accurate data)
-  const placeOrder = ({ customerName, address, phone, paymentMethod, discount = 0 }) => {
-    if (cart.length === 0) return null;
+  // Create persistent per-organization orders so the central Admin can approve and manage them.
+  const placeOrder = async ({ customerName, address, phone, paymentMethod, discount = 0 }) => {
+    if (!cart.length) return null;
     const grouped = cart.reduce((acc, item) => {
       const orgId = item.product.organizationId;
       if (!acc[orgId]) acc[orgId] = [];
       acc[orgId].push(item);
       return acc;
     }, {});
-
-    const createdOrders = [];
     const today = new Date().toISOString().slice(0, 10);
-
-    Object.entries(grouped).forEach(([orgId, items], idx) => {
-      const subtotal = items.reduce((s, i) => s + i.product.price * i.qty, 0);
+    const createdOrders = Object.entries(grouped).map(([orgId, items], idx) => {
+      const subtotal = items.reduce((sum, item) => sum + item.product.price * item.qty, 0);
       const orderDiscount = idx === 0 ? Math.min(discount, subtotal) : 0;
-      const newOrder = {
-        id: `ORD-2026-${Math.floor(9010 + Math.random() * 900)}`,
+      return {
+        id: `ORD-${Date.now()}-${idx}-${Math.floor(Math.random() * 1000)}`,
         organizationId: orgId,
-        customerId: currentUser?.id || 'CUST-001',
-        customerName: customerName || currentUser?.name || 'Juan Dela Cruz',
-        items: items.map((i) => ({
-          productId: i.product.id,
-          name: i.product.name,
-          qty: i.qty,
-          price: i.product.price,
-          colorName: i.variant?.colorName || 'Default',
-          hex: i.variant?.hex || '#22D3EE',
-          sku: i.variant?.sku || i.product.sku,
+        customerId: currentUser?.id || null,
+        customerName: customerName || currentUser?.name || 'Customer',
+        items: items.map((item) => ({
+          productId: item.product.id,
+          name: item.product.name,
+          qty: item.qty,
+          price: item.product.price,
+          colorName: item.variant?.colorName || 'Default',
+          hex: item.variant?.hex || '#22D3EE',
+          sku: item.variant?.sku || item.product.sku,
         })),
         total: subtotal - orderDiscount,
         paymentMethod,
         date: today,
-        status: 'Placed',
+        status: 'Pending Approval',
         address,
         phone,
+        paymentStatus: String(paymentMethod || '').toLowerCase().includes('cash on delivery') ? 'Pending Collection' : 'Pending Verification',
+        paymentReference: '',
+        paymentProofUrl: '',
+        paymentNotes: '',
+        fulfillmentStatus: 'Unfulfilled',
+        courier: '',
+        trackingNumber: '',
+        returnStatus: 'None',
+        returnReason: '',
+        returnResolution: '',
+        refundAmount: '',
+        refundStatus: 'Not Requested',
+        refundReference: '',
+        adminNotes: '',
       };
-      createdOrders.push(newOrder);
-
-      // Update specific variant stock & total product stock + sold count
-      setProducts((prev) =>
-        prev.map((p) => {
-          const boughtItems = items.filter((i) => i.product.id === p.id);
-          if (boughtItems.length === 0) return p;
-
-          let totalBoughtQty = 0;
-          const updatedVariants = p.variants?.map((v) => {
-            const match = boughtItems.find((b) => b.variant?.sku === v.sku);
-            if (!match) return v;
-            totalBoughtQty += match.qty;
-            return {
-              ...v,
-              stock: Math.max(0, v.stock - match.qty),
-              sold: (v.sold || 0) + match.qty,
-            };
-          });
-
-          const newTotalStock = updatedVariants
-            ? updatedVariants.reduce((s, v) => s + v.stock, 0)
-            : Math.max(0, p.stock - boughtItems.reduce((s, b) => s + b.qty, 0));
-
-          return {
-            ...p,
-            variants: updatedVariants || p.variants,
-            stock: newTotalStock,
-            sold: p.sold + (totalBoughtQty || boughtItems.reduce((s, b) => s + b.qty, 0)),
-          };
-        })
-      );
-
-      // Add notification for org admin
-      setNotifications((prev) => [
-        {
-          id: `NOTIF-${Date.now()}-${idx}`,
-          organizationId: orgId,
-          type: 'new_order',
-          title: `New Order ${newOrder.id}`,
-          message: `${newOrder.customerName} placed an order worth ${formatPeso(newOrder.total)}.`,
-          time: 'Just now',
-          read: false,
-        },
-        ...prev,
-      ]);
-
-      addAuditLog(
-        newOrder.customerName,
-        'Customer',
-        orgId,
-        `Placed order ${newOrder.id} (${formatPeso(newOrder.total)})`
-      );
     });
 
+    if (isSupabaseConfigured && supabase) {
+      const orderRows = createdOrders.map((order) => ({
+        id: order.id,
+        organization_id: order.organizationId,
+        customer_id: order.customerId,
+        customer_name: order.customerName,
+        total: order.total,
+        payment_method: order.paymentMethod,
+        status: order.status,
+        address: order.address,
+        phone: order.phone,
+        order_date: order.date,
+        payment_status: order.paymentStatus,
+        payment_reference: order.paymentReference || null,
+        payment_proof_url: order.paymentProofUrl || null,
+        payment_notes: order.paymentNotes || null,
+        fulfillment_status: order.fulfillmentStatus,
+        courier: order.courier || null,
+        tracking_number: order.trackingNumber || null,
+        return_status: order.returnStatus,
+        return_reason: order.returnReason || null,
+        return_resolution: order.returnResolution || null,
+        refund_amount: order.refundAmount === '' ? null : Number(order.refundAmount),
+        refund_status: order.refundStatus,
+        refund_reference: order.refundReference || null,
+        admin_notes: order.adminNotes || null,
+      }));
+      const { error: orderError } = await supabase.from('orders').insert(orderRows);
+      if (orderError) throw new Error(`Could not save your order: ${orderError.message}`);
+
+      const itemRows = createdOrders.flatMap((order) => order.items.map((item) => ({
+        order_id: order.id,
+        product_id: item.productId,
+        variant_sku: item.sku || 'DEFAULT',
+        product_name: item.name,
+        color_name: item.colorName || 'Default',
+        hex: item.hex || '#22D3EE',
+        qty: item.qty,
+        unit_price: item.price,
+      })));
+      const { error: itemError } = await supabase.from('order_items').insert(itemRows);
+      if (itemError) {
+        await supabase.from('orders').delete().in('id', createdOrders.map((order) => order.id));
+        throw new Error(`Could not save order items: ${itemError.message}`);
+      }
+    }
+
+    const updatedProducts = products.map((product) => {
+      const boughtItems = cart.filter((item) => item.product.id === product.id);
+      if (!boughtItems.length) return product;
+      const updatedVariants = Array.isArray(product.variants) ? product.variants.map((variant) => {
+        const purchased = boughtItems.filter((item) => (item.variant?.sku || item.product.sku) === variant.sku);
+        const qty = purchased.reduce((sum, item) => sum + item.qty, 0);
+        return qty ? { ...variant, stock: Math.max(0, Number(variant.stock || 0) - qty), sold: Number(variant.sold || 0) + qty } : variant;
+      }) : [];
+      const qtyBought = boughtItems.reduce((sum, item) => sum + item.qty, 0);
+      const stock = updatedVariants.length
+        ? updatedVariants.reduce((sum, variant) => sum + Number(variant.stock || 0), 0)
+        : Math.max(0, Number(product.stock || 0) - qtyBought);
+      return { ...product, variants: updatedVariants.length ? updatedVariants : product.variants, stock, sold: Number(product.sold || 0) + qtyBought };
+    });
+    setProducts(updatedProducts);
+    if (isSupabaseConfigured && supabase) {
+      for (const product of updatedProducts) {
+        const previous = products.find((item) => item.id === product.id);
+        if (!previous || previous.stock === product.stock) continue;
+        const { error: stockError } = await supabase.from('products').update({ stock: product.stock, sold: product.sold }).eq('id', product.id);
+        if (stockError) console.error('Order saved, but product stock sync failed:', stockError.message);
+        for (const variant of product.variants || []) {
+          const oldVariant = (previous.variants || []).find((item) => item.sku === variant.sku);
+          if (oldVariant && (oldVariant.stock !== variant.stock || oldVariant.sold !== variant.sold)) {
+            const { error: variantError } = await supabase.from('product_variants').update({ stock: variant.stock, sold: variant.sold }).eq('product_id', product.id).eq('sku', variant.sku);
+            if (variantError) console.error('Order saved, but variant stock sync failed:', variantError.message);
+          }
+        }
+      }
+    }
     setOrders((prev) => [...createdOrders, ...prev]);
     setCart([]);
+    createdOrders.forEach((order, idx) => {
+      setNotifications((prev) => [{
+        id: `NOTIF-${Date.now()}-${idx}`,
+        organizationId: order.organizationId,
+        type: 'new_order',
+        title: `New Order ${order.id}`,
+        message: `${order.customerName} placed an order worth ${formatPeso(order.total)}.`,
+        time: 'Just now',
+        read: false,
+      }, ...prev]);
+      addAuditLog(order.customerName, 'Customer', order.organizationId, `Placed order ${order.id} (${formatPeso(order.total)})`);
+    });
     return createdOrders;
   };
 
-  const updateOrderStatus = (orderId, status) => {
-    setOrders((prev) => prev.map((o) => (o.id === orderId ? { ...o, status } : o)));
-    const target = orders.find((o) => o.id === orderId);
-    if (target && currentUser) {
-      addAuditLog(
-        currentUser.name,
-        currentUser.role === 'super_admin' ? 'Super Admin' : 'Organization Admin',
-        target.organizationId,
-        `Updated order ${orderId} status to ${status}`
-      );
+  const updateOrderStatus = async (orderId, status) => {
+    const target = orders.find((order) => order.id === orderId);
+    if (!target) throw new Error('Transaction not found.');
+    if (isSupabaseConfigured && supabase) {
+      const { error } = await supabase.from('orders').update({ status }).eq('id', orderId);
+      if (error) throw new Error(`Could not update transaction: ${error.message}`);
     }
+    setOrders((prev) => prev.map((order) => order.id === orderId ? { ...order, status } : order));
+    if (currentUser) addAuditLog(currentUser.name, 'Administrator', target.organizationId, `Updated order ${orderId} status to ${status}`);
+    return true;
   };
 
-  // Product CRUD shared by the central Admin seller workspace and organization admins.
-  const saveProduct = async (productData) => {
-    const id = productData.id || `PRD-${Date.now()}`;
-    const normalized = { ...productData, id };
+  const updateOrderDetails = async (orderId, changes) => {
+    const target = orders.find((order) => order.id === orderId);
+    if (!target) throw new Error('Transaction not found.');
+    const allowed = {
+      customer_name: changes.customerName,
+      payment_method: changes.paymentMethod,
+      total: changes.total === undefined ? undefined : Number(changes.total),
+      address: changes.address,
+      phone: changes.phone,
+      status: changes.status,
+      payment_status: changes.paymentStatus,
+      payment_reference: changes.paymentReference,
+      payment_proof_url: changes.paymentProofUrl,
+      payment_verified_at: changes.paymentVerifiedAt,
+      payment_notes: changes.paymentNotes,
+      fulfillment_status: changes.fulfillmentStatus,
+      courier: changes.courier,
+      tracking_number: changes.trackingNumber,
+      shipped_at: changes.shippedAt,
+      delivered_at: changes.deliveredAt,
+      return_status: changes.returnStatus,
+      return_reason: changes.returnReason,
+      return_resolution: changes.returnResolution,
+      refund_amount: changes.refundAmount === undefined ? undefined : (changes.refundAmount === '' || changes.refundAmount === null ? null : Number(changes.refundAmount)),
+      refund_status: changes.refundStatus,
+      refund_reference: changes.refundReference,
+      admin_notes: changes.adminNotes,
+    };
+    Object.keys(allowed).forEach((key) => allowed[key] === undefined && delete allowed[key]);
     if (isSupabaseConfigured && supabase) {
-      const { error: productError } = await supabase.from('products').upsert({
+      const { error } = await supabase.from('orders').update(allowed).eq('id', orderId);
+      if (error) throw new Error(`Could not save transaction changes: ${error.message}`);
+    }
+    const updated = {
+      ...target,
+      customerName: changes.customerName ?? target.customerName,
+      paymentMethod: changes.paymentMethod ?? target.paymentMethod,
+      total: changes.total === undefined ? target.total : Number(changes.total),
+      address: changes.address ?? target.address,
+      phone: changes.phone ?? target.phone,
+      status: changes.status ?? target.status,
+      paymentStatus: changes.paymentStatus ?? target.paymentStatus ?? 'Pending Verification',
+      paymentReference: changes.paymentReference ?? target.paymentReference ?? '',
+      paymentProofUrl: changes.paymentProofUrl ?? target.paymentProofUrl ?? '',
+      paymentVerifiedAt: changes.paymentVerifiedAt ?? target.paymentVerifiedAt ?? '',
+      paymentNotes: changes.paymentNotes ?? target.paymentNotes ?? '',
+      fulfillmentStatus: changes.fulfillmentStatus ?? target.fulfillmentStatus ?? 'Unfulfilled',
+      courier: changes.courier ?? target.courier ?? '',
+      trackingNumber: changes.trackingNumber ?? target.trackingNumber ?? '',
+      shippedAt: changes.shippedAt ?? target.shippedAt ?? '',
+      deliveredAt: changes.deliveredAt ?? target.deliveredAt ?? '',
+      returnStatus: changes.returnStatus ?? target.returnStatus ?? 'None',
+      returnReason: changes.returnReason ?? target.returnReason ?? '',
+      returnResolution: changes.returnResolution ?? target.returnResolution ?? '',
+      refundAmount: changes.refundAmount === undefined ? (target.refundAmount ?? '') : changes.refundAmount,
+      refundStatus: changes.refundStatus ?? target.refundStatus ?? 'Not Requested',
+      refundReference: changes.refundReference ?? target.refundReference ?? '',
+      adminNotes: changes.adminNotes ?? target.adminNotes ?? '',
+    };
+    setOrders((prev) => prev.map((order) => order.id === orderId ? updated : order));
+    if (currentUser) addAuditLog(currentUser.name, 'Administrator', target.organizationId, `Modified transaction ${orderId}`);
+    return updated;
+  };
+
+  // Shared product CRUD for central Admin and organization admins.
+  const saveProduct = async (productData) => {
+    const isNew = !productData.id;
+    const id = productData.id || `PRD-${Date.now()}`;
+    const normalized = {
+      ...productData,
+      id,
+      sold: productData.sold || 0,
+      rating: productData.rating ?? 4.8,
+      reviews: productData.reviews || 0,
+      isNew: isNew ? true : !!productData.isNew,
+      variants: (productData.variants || []).map((variant) => ({ ...variant, stock: Number(variant.stock) || 0, sold: Number(variant.sold) || 0 })),
+    };
+
+    if (isSupabaseConfigured && supabase) {
+      const productRow = {
         id,
         sku: normalized.sku,
         organization_id: normalized.organizationId,
@@ -422,72 +678,63 @@ export function AppProvider({ children }) {
         category: normalized.category,
         brand: normalized.brand,
         model: normalized.model,
-        release_order: normalized.releaseOrder || 0,
-        price: normalized.price,
-        original_price: normalized.originalPrice ?? null,
-        discount_pct: normalized.discountPct || 0,
-        stock: normalized.stock || 0,
-        sold: normalized.sold || 0,
-        restock_level: normalized.restockLevel ?? 10,
-        rating: normalized.rating ?? 4.8,
-        reviews: normalized.reviews || 0,
+        release_order: Number(normalized.releaseOrder) || 0,
+        price: Number(normalized.price) || 0,
+        original_price: normalized.originalPrice == null ? null : Number(normalized.originalPrice),
+        discount_pct: Number(normalized.discountPct) || 0,
+        stock: Number(normalized.stock) || normalized.variants.reduce((sum, v) => sum + v.stock, 0),
+        sold: Number(normalized.sold) || 0,
+        restock_level: Number(normalized.restockLevel) || 10,
+        rating: Number(normalized.rating) || 4.8,
+        reviews: Number(normalized.reviews) || 0,
         status: normalized.status || 'Active',
         featured: !!normalized.featured,
         is_new: !!normalized.isNew,
         warranty: normalized.warranty || null,
         description: normalized.description || null,
         specs: normalized.specs || {},
-      }, { onConflict: 'id' });
+      };
+      const { error: productError } = await supabase.from('products').upsert(productRow, { onConflict: 'id' });
       if (productError) throw productError;
 
-      // Replace only this product's variants so renamed variant SKUs cannot leave stale rows.
-      const { error: clearVariantsError } = await supabase.from('product_variants').delete().eq('product_id', id);
-      if (clearVariantsError) throw clearVariantsError;
-      if (normalized.variants?.length) {
-        const variantRows = normalized.variants.map((variant) => ({
+      const { error: clearError } = await supabase.from('product_variants').delete().eq('product_id', id);
+      if (clearError) throw clearError;
+      if (normalized.variants.length) {
+        const rows = normalized.variants.map((v) => ({
           product_id: id,
-          color_name: variant.colorName,
-          hex: variant.hex,
-          sku: variant.sku,
-          image: variant.image || null,
-          stock: Number(variant.stock) || 0,
-          sold: Number(variant.sold) || 0,
+          color_name: v.colorName || 'Default',
+          hex: v.hex || '#64748b',
+          sku: v.sku || normalized.sku,
+          image: v.image || null,
+          stock: v.stock,
+          sold: v.sold,
         }));
-        const { error: variantsError } = await supabase.from('product_variants').insert(variantRows);
-        if (variantsError) throw variantsError;
+        const { error: variantError } = await supabase.from('product_variants').insert(rows);
+        if (variantError) throw variantError;
       }
     }
 
-    if (productData.id) {
-      setProducts((prev) => prev.map((p) => (p.id === id ? normalized : p)));
-    } else {
-      setProducts((prev) => [{ ...normalized, sold: 0, rating: 4.8, reviews: 0, isNew: true }, ...prev]);
-    }
+    setProducts((prev) => isNew
+      ? [{ ...normalized }, ...prev]
+      : prev.map((product) => product.id === id ? { ...normalized } : product)
+    );
     if (currentUser) {
-      addAuditLog(
-        currentUser.name,
-        currentUser.role === 'super_admin' ? 'Admin' : 'Organization Admin',
-        normalized.organizationId,
-        `${productData.id ? 'Updated' : 'Added'} product ${normalized.name}`
-      );
+      addAuditLog(currentUser.name, currentUser.role === 'admin' ? 'Administrator' : 'Organization Admin',
+        normalized.organizationId, `${isNew ? 'Added' : 'Updated'} product ${normalized.name}`);
     }
     return normalized;
   };
 
   const deleteProduct = async (productId) => {
-    const target = products.find((p) => p.id === productId);
+    const target = products.find((product) => product.id === productId);
     if (isSupabaseConfigured && supabase) {
       const { error } = await supabase.from('products').delete().eq('id', productId);
       if (error) throw error;
     }
-    setProducts((prev) => prev.filter((p) => p.id !== productId));
+    setProducts((prev) => prev.filter((product) => product.id !== productId));
     if (target && currentUser) {
-      addAuditLog(
-        currentUser.name,
-        currentUser.role === 'super_admin' ? 'Admin' : 'Organization Admin',
-        target.organizationId,
-        `Removed product ${target.name}`
-      );
+      addAuditLog(currentUser.name, currentUser.role === 'admin' ? 'Administrator' : 'Organization Admin',
+        target.organizationId, `Removed product ${target.name}`);
     }
   };
 
@@ -510,7 +757,9 @@ export function AppProvider({ children }) {
   return (
     <AppContext.Provider
       value={{
-        dbStatus,
+        dbStatus: isSupabaseConfigured && dbStatus==='live' && loadedAccount!==accountId?'connecting':dbStatus,
+        refreshStore:()=>refresh(n=>n+1),
+        authReady,
         theme,
         toggleTheme,
         organizations,
@@ -526,6 +775,7 @@ export function AppProvider({ children }) {
         orders,
         placeOrder,
         updateOrderStatus,
+        updateOrderDetails,
         suppliers,
         promotions,
         addPromo,

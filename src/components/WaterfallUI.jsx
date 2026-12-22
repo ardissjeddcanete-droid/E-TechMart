@@ -10,24 +10,25 @@ import {
 
 export function ETechMartLogo({ size = 'md', animated = true }) {
   const sizes = {
-    sm: 'w-14 h-14',
-    md: 'w-16 h-16',
-    lg: 'w-20 h-20',
+    sm: 'w-8 h-8 text-lg',
+    md: 'w-10 h-10 text-xl',
+    lg: 'w-14 h-14 text-2xl',
   };
 
   return (
-    <div className="flex items-center select-none">
+    <div className="flex items-center gap-3 select-none">
       <motion.div
         animate={animated ? { y: [0, -3, 0] } : undefined}
         transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-        className={`${sizes[size]} rounded-xl overflow-hidden border border-slate-200/70 bg-white shrink-0`}
+        className={`${sizes[size]} rounded-xl overflow-hidden shadow-lg shadow-cyan-500/25 border border-cyan-400/30 bg-white shrink-0`}
       >
-        <img
-          src="/e-techmart-logo.svg"
-          alt="E-TechMart emblem"
-          className="w-full h-full object-contain"
-        />
+        <img src="/logo.jpg" alt="E-TechMart Logo" className="w-full h-full object-cover" />
       </motion.div>
+      <div>
+        <span className="font-display font-bold tracking-tight text-xl bg-gradient-to-r from-cyan-300 via-sky-300 to-indigo-400 bg-clip-text text-transparent">
+          E-TechMart
+        </span>
+      </div>
     </div>
   );
 }
@@ -213,9 +214,17 @@ const CATEGORY_IMAGES = {
 };
 
 export function ProductVisual({ organizationId, category = '', name = '', variant = null, className = 'h-40' }) {
+  const [imageFailed, setImageFailed] = useState(false);
   const hex = variant?.hex || '#22D3EE';
   const colorName = variant?.colorName || '';
-  const catLower = category.toLowerCase();
+  const catLower = String(category || '').toLowerCase();
+  const productImage = typeof variant?.image === 'string' && (variant.image.startsWith('https://') || variant.image.startsWith('http://'))
+    ? variant.image
+    : null;
+
+  useEffect(() => {
+    setImageFailed(false);
+  }, [productImage]);
 
   const renderDeviceSVG = () => {
     // Tablet / iPad
@@ -302,14 +311,23 @@ export function ProductVisual({ organizationId, category = '', name = '', varian
 
       <AnimatePresence mode="wait">
         <motion.div
-          key={colorName || hex}
+          key={productImage || colorName || hex}
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 8 }}
           transition={{ duration: 0.22 }}
-          className="flex flex-col items-center justify-center"
+          className="flex flex-col items-center justify-center w-full h-full"
         >
-          {renderDeviceSVG()}
+          {productImage && !imageFailed ? (
+            <img
+              src={productImage}
+              alt={name || category || 'Product photo'}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-contain drop-shadow-xl"
+              onError={() => setImageFailed(true)}
+            />
+          ) : renderDeviceSVG()}
         </motion.div>
       </AnimatePresence>
 
