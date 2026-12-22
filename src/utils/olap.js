@@ -33,7 +33,7 @@ export function growth(current, previous) {
   return previous ? ((current - previous) / previous) * 100 : null;
 }
 
-function totals(rows) {
+export function totals(rows) {
   const revenue = rows.reduce((sum, r) => sum + Math.round(r.total * 100), 0) / 100;
   const orders = rows.reduce((sum, r) => sum + (r.count ?? 1), 0);
   const units = rows.reduce((sum, r) => sum + (r.units ?? r.items.reduce((n, i) => n + i.qty, 0)), 0);
@@ -70,9 +70,9 @@ function trend(rows, level, range, years) {
   return Array.from(buckets.values(), (b) => ({ name: b.name, date: b.date, ...totals(b.rows) }));
 }
 
-export function analyze(data, organizations, org, level, date, years) {
-  const range = period(level, date);
-  const previous = period(level, date, -1);
+export function analyze(data, organizations, org, level, date, years, custom) {
+  const range = custom || period(level, date);
+  const previous = custom ? null : period(level, date, -1);
   const valid = data.filter((r) => r.status !== 'Cancelled' && (org === 'all' || r.organizationId === org));
   const within = (p) => valid.filter((r) => r.date >= p.start && r.date < p.end);
   const current = range ? within(range) : valid;
@@ -94,6 +94,16 @@ export function analyze(data, organizations, org, level, date, years) {
     previous,
     groups,
     summary: compare(current, before),
-    series: trend(current, level, range, years),
+    series: custom
+      ? uniqueMonths(current).map((name) => ({
+          name,
+          date: name + '-01',
+          ...totals(current.filter((r) => r.date.startsWith(name))),
+        }))
+      : trend(current, level, range, years),
   };
+}
+
+function uniqueMonths(rows) {
+  return [...new Set(rows.map((r) => r.date.slice(0, 7)))].sort();
 }

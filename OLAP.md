@@ -8,8 +8,20 @@ Revenue uses the recorded order total after discounts, excluding cancelled order
 
 ## Database prerequisites
 
-The optional Supabase source requires applying supabase/olap.sql after schema.sql and a real Supabase Auth session with a trusted app_metadata.role of super_admin. The existing demo login does not establish this session. The function runs under caller permissions and requires access to orders and order_items. Review existing base-table RLS separately before production. The RPC does not restrict other access paths or persist checkout records.
+The optional Supabase source requires applying supabase/cube.sql after schema.sql and a real Supabase Auth session with a trusted app_metadata.role of super_admin. The existing demo login does not establish this session. The function runs under caller permissions and requires access to orders, order_items and products. Review existing base-table RLS separately before production. The RPC does not restrict other access paths or persist checkout records.
 
-The RPC groups by date, hour, customer and organization, returning a single JSON result. Monitor payload size as sales volume grows. Refresh sales reloads the RPC. Errors never substitute demo orders.
+The dashboard_cube_sales RPC returns a single JSON result containing orders with their category, quantity and price lines. The earlier dashboard_sales RPC is no longer required. Monitor payload size as sales volume grows. Refresh sales reloads the RPC. Errors never substitute demo orders.
 
-Run node --test src/utils/olap.test.js, npm run lint and npm run build to check the implementation.
+Run node --test src/utils/*.test.js, npm run lint and npm run build to check the implementation.
+
+## Interactive operations
+
+Choose an operation card. Switching cards clears organization, category and custom range selections. Reset restores all dates and filters within the chosen data source. Drag the cube to rotate it, inspect cells, or use the 2D view. The cube groups each dimension into at most four bins. The tables retain individual members.
+
+- Roll-up groups the selected dates by Monday-starting weeks, months, years or all time. Groups at the edges can be partial.
+- Drill-down opens a year, month, day and then its order details. Use the period buttons to change scope.
+- Slice extracts one organization, category or year. Select Apply Slice after choosing a member.
+- Dice combines organizations, categories and an optional inclusive date interval. Unchecked dimensions include all values. Custom intervals replace the calendar selection and omit prior-period growth.
+- Pivot changes the row and column dimensions. Rotate axes transposes the matrix. The period sets time granularity.
+
+Revenue is allocated by item value in cents. Lines without a mapped product category appear as Uncategorized. Multi-category orders count once per applicable cell and once overall. Historical demo categories are synthetic. Supabase categories reflect today's product catalog.

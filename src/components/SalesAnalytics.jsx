@@ -1,3 +1,5 @@
+import { OperationCards, Workbench } from './Workbench';
+import { prepare, filterOrders, emptyFilters, inRange } from '../utils/cube';
 import { useMemo, useState, useEffect } from 'react';
 import { BarChart, Bar, Cell, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
@@ -89,7 +91,7 @@ export function SalesAnalytics() {
     let active = true;
     async function load() {
       try {
-        const { data, error } = await supabase.rpc('dashboard_sales');
+        const { data, error } = await supabase.rpc('dashboard_cube_sales');
         if (active) setLive(error || !Array.isArray(data) ? false : data);
       } catch {
         if (active) setLive(false);
@@ -104,7 +106,8 @@ export function SalesAnalytics() {
     () => (source === 'demo' ? historicalOrders(organizations) : []),
     [source, organizations],
   );
-  const rows = source === 'demo' ? demo : source === 'session' ? orders : live;
+  const raw = source === 'demo' ? demo : source === 'session' ? orders : live;
+  const rows = useMemo(() => (Array.isArray(raw) ? prepare(raw, products) : raw), [raw, products]);
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-3 text-sm">
@@ -140,7 +143,7 @@ export function SalesAnalytics() {
       </div>
       {rows === false ? (
         <div role="alert" className={panel}>
-          Sales unavailable. Check the Supabase connection, dashboard_sales function and authorized admin
+          Sales unavailable. Check the Supabase connection, dashboard_cube_sales function and authorized admin
           session. Choose Historical demo to explore sample data.
         </div>
       ) : rows == null ? (
@@ -173,17 +176,44 @@ function Explorer({ rows, organizations }) {
   const [org, setOrg] = useState('all');
   const [level, setLevel] = useState('All time');
   const [metric, setMetric] = useState('revenue');
+  const [version, bump] = useState(0);
+  const [mode, setMode] = useState('Drill-down');
+  const [filters, setFilters] = useState(emptyFilters);
+  const custom = useMemo(
+    () =>
+      filters.start && filters.end
+        ? {
+            start: filters.start,
+            end: new Date(Date.parse(filters.end) + 86400000).toISOString().slice(0, 10),
+            title: filters.start + ' – ' + filters.end,
+          }
+        : null,
+    [filters],
+  );
+  const narrowed = useMemo(() => filterOrders(rows, filters), [rows, filters]);
+  const scope = useMemo(
+    () => (filters.orgs.length ? organizations.filter((o) => filters.orgs.includes(o.id)) : organizations),
+    [filters, organizations],
+  );
   const years = useMemo(() => [...new Set(rows.map((r) => r.date.slice(0, 4)))].sort(), [rows]);
   const { range, previous, summary, series, groups } = useMemo(
-    () => analyze(rows, organizations, org, level, date, years),
-    [rows, organizations, org, level, date, years],
+    () => analyze(narrowed, scope, org, level, date, years, custom),
+    [narrowed, scope, org, level, date, years, custom],
   );
   const top = groups[0];
   const select = (r) => {
+    if (custom) {
+      setFilters({ ...filters, start: '', end: '' });
+      setDate(r.date);
+      setLevel('Month');
+      return;
+    }
     setDate(r.date);
     setLevel(next[level]);
   };
   function reset() {
+    bump((v) => v + 1);
+    setFilters(emptyFilters);
     setDate(latest);
     setOrg('all');
     setLevel('All time');
@@ -191,20 +221,35 @@ function Explorer({ rows, organizations }) {
   }
   return (
     <>
+      <OperationCards
+        mode={mode}
+        change={(m) => {
+          if (m === mode) return;
+          setMode(m);
+          setFilters(emptyFilters);
+          setOrg('all');
+        }}
+      />
       <section className={panel + ' space-y-4'}>
         <div className="flex flex-wrap items-center gap-2">
           {levels.map((l) => (
             <button
               key={l}
-              aria-pressed={level === l}
-              onClick={() => setLevel(l)}
-              className={level === l ? 'admin-primary-button rounded-lg text-sm px-3 py-2' : control}
+              aria-pressed={!custom && level === l}
+              onClick={() => {
+                setFilters({ ...filters, start: '', end: '' });
+                setLevel(l);
+              }}
+              className={
+                !custom && level === l ? 'admin-primary-button rounded-lg text-sm px-3 py-2' : control
+              }
             >
               {l}
             </button>
           ))}
           <select
             aria-label="Organization"
+            disabled={filters.orgs.length > 0}
             className={control + ' max-w-full md:ml-auto'}
             value={org}
             onChange={(e) => setOrg(e.target.value)}
@@ -221,7 +266,7 @@ function Explorer({ rows, organizations }) {
             Reset
           </button>
         </div>
-        {range && (
+        {range && !custom && (
           <div className="flex flex-wrap gap-2 items-center">
             <button
               className={control}
@@ -275,6 +320,32 @@ function Explorer({ rows, organizations }) {
           </span>
         </div>
       </section>
+      <Workbench
+        key={version}
+        {...{
+          mode,
+          rows,
+          organizations,
+          level: custom ? 'Range' : level,
+          range,
+          filters,
+          metric,
+          setMetric,
+          metrics,
+          display,
+          summary,
+          series,
+          select,
+          org,
+          setOrg,
+          date,
+          setDate,
+          setLevel,
+          setFilters,
+          reset,
+        }}
+        current={narrowed.filter((r) => inRange(r, range) && (org === 'all' || org === r.organizationId))}
+      />
       <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
         {Object.entries(metrics).map(([key, name]) => (
           <div key={key} className={panel + ' admin-kpi'}>
@@ -311,8 +382,8 @@ function Explorer({ rows, organizations }) {
             ))}
           </select>
         </div>
-        <Chart data={series} metric={metric} onSelect={next[level] ? select : null} />
-        {next[level] ? (
+        <Chart data={series} metric={metric} onSelect={custom || next[level] ? select : null} />
+        {custom || next[level] ? (
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
             Drill down
             <select
@@ -341,7 +412,12 @@ function Explorer({ rows, organizations }) {
       <div className="grid lg:grid-cols-3 gap-4">
         <section className={panel + ' lg:col-span-2'}>
           <h2 className="font-display font-bold mb-3">Organization comparison · {metrics[metric]}</h2>
-          <Chart data={groups} metric={metric} byOrg onSelect={(o) => setOrg(o.id)} />
+          <Chart
+            data={groups}
+            metric={metric}
+            byOrg
+            onSelect={filters.orgs.length ? null : (o) => setOrg(o.id)}
+          />
         </section>
         <section className={panel}>
           <h2 className="font-display font-bold mb-4">

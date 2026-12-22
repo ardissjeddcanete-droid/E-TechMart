@@ -1,3 +1,4 @@
+import catalog from './categories.json' with { type: 'json' };
 // Deterministic, dashboard-only facts. Never passed to the checkout or database.
 export function historicalOrders(organizations) {
   let seed = 125;
@@ -12,7 +13,10 @@ export function historicalOrders(organizations) {
       const volume = 1 + random(4) + Number(date.slice(0, 4)) - 2024 + (date.slice(5, 7) === '12' ? 3 : 0);
       for (let j = 0; j < volume; j++) {
         const units = 1 + random(3);
+        const categories = catalog.find((g) => g.organizationId === id)?.categories || ['Uncategorized'];
+        const category = categories[(Math.floor(t / 86400000) + j) % categories.length];
         rows.push({
+          items: [{ category, qty: units }],
           organizationId: id,
           date,
           hour: random(24),
