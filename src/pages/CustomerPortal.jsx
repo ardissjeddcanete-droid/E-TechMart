@@ -1,3 +1,4 @@
+import {trackingStatus,trackingSteps} from '../utils/fulfillment';
 import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -54,6 +55,7 @@ export function CustomerPortal() {
     toggleWishlist,
     placeOrder,
     updateOrderStatus,
+    refreshTracking,
   } = useApp();
 
   const [view, setView] = useState('home'); // 'home' | 'details' | 'cart' | 'checkout' | 'confirmation' | 'orders' | 'wishlist' | 'profile'
@@ -243,7 +245,17 @@ export function CustomerPortal() {
     }
   };
 
-  const trackingSteps = ['Pending Approval', 'Approved', 'Packed', 'Shipped', 'Delivered'];
+  const [trackingMessage, setTrackingMessage] = useState('');
+  const showOrders = async () => {
+    setView('orders');
+    setTrackingMessage('Refreshing tracking…');
+    try {
+      await refreshTracking();
+      setTrackingMessage('');
+    } catch {
+      setTrackingMessage('Unable to refresh tracking. Showing the last saved status.');
+    }
+  };
 
   return (
     <div className="app-shell min-h-screen flex flex-col">
@@ -294,7 +306,7 @@ export function CustomerPortal() {
               <Heart className={`w-5 h-5 ${wishlist.length ? 'text-rose-400 fill-rose-400/30' : 'text-slate-300'}`} />
             </button>
             <button
-              onClick={() => setView('orders')}
+              onClick={showOrders}
               className="p-2 rounded-xl hover:bg-slate-800/60 transition"
               title="My Orders"
             >
@@ -1098,7 +1110,7 @@ export function CustomerPortal() {
                 ))}
               </div>
               <div className="pt-2 flex justify-center gap-3">
-                <RippleButton onClick={() => setView('orders')} className="px-5 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-semibold text-sm">
+                <RippleButton onClick={showOrders} className="px-5 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-semibold text-sm">
                   Track Orders
                 </RippleButton>
                 <button onClick={() => setView('home')} className="px-5 py-2.5 rounded-xl glass-card text-sm">
@@ -1112,9 +1124,12 @@ export function CustomerPortal() {
           {view === 'orders' && (
             <motion.div key="orders" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
               <h1 className="text-2xl font-display font-bold">My Orders</h1>
+              <button onClick={showOrders} className="text-sm text-cyan-400">Refresh tracking</button>
+              <span role="status" className="ml-2 text-xs">{trackingMessage}</span>
               <div className="space-y-4">
                 {myOrders.map((o) => {
-                  const stepIdx = Math.max(0, trackingSteps.indexOf(o.status));
+                  const stage = trackingStatus(o);
+                  const stepIdx = trackingSteps.indexOf(stage);
                   const pct = ((stepIdx + 1) / trackingSteps.length) * 100;
                   return (
                     <div key={o.id} className="glass-card rounded-2xl p-5 space-y-4">
@@ -1151,7 +1166,8 @@ export function CustomerPortal() {
                       </div>
 
                       {/* Water-fill Order Tracking Timeline */}
-                      {o.status !== 'Cancelled' ? (
+                      <div className="text-sm font-semibold" data-testid="order-status">{o.fulfillmentStatus === 'Unfulfilled' && stepIdx <= 1 && stepIdx >= 0 ? stage + ' · Unfulfilled' : stage}</div>
+                      {stepIdx >= 0 ? (
                         <div className="pt-2">
                           <div className="h-2 rounded-full bg-slate-800 overflow-hidden">
                             <motion.div
@@ -1161,16 +1177,16 @@ export function CustomerPortal() {
                               className="h-full bg-gradient-to-r from-cyan-400 to-indigo-500"
                             />
                           </div>
-                          <div className="grid grid-cols-4 text-[11px] mt-2 text-center">
+                          <div className="grid grid-cols-3 md:grid-cols-6 gap-2 text-[11px] mt-2 text-center">
                             {trackingSteps.map((s, i) => (
-                              <span key={s} className={i <= stepIdx ? 'text-cyan-300 font-semibold' : 'text-slate-500'}>
+                              <span key={s} aria-current={i===stepIdx?"step":undefined} className={i <= stepIdx ? 'text-cyan-300 font-semibold' : 'text-slate-500'}>
                                 {s}
                               </span>
                             ))}
                           </div>
                         </div>
                       ) : (
-                        <div className="text-xs text-rose-400 font-medium">Order Cancelled</div>
+                        null
                       )}
                     </div>
                   );

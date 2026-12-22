@@ -1,3 +1,5 @@
+import {orderChanges} from '../utils/fulfillment';
+import {readPages} from '../lib/liveData';
 import {loadStore,orderHour} from '../lib/liveData';
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
@@ -579,21 +581,27 @@ export function AppProvider({ children }) {
     return createdOrders;
   };
 
-  const updateOrderStatus = async (orderId, status) => {
-    const target = orders.find((order) => order.id === orderId);
-    if (!target) throw new Error('Transaction not found.');
-    if (isSupabaseConfigured && supabase) {
-      const { error } = await supabase.from('orders').update({ status }).eq('id', orderId);
-      if (error) throw new Error(`Could not update transaction: ${error.message}`);
-    }
-    setOrders((prev) => prev.map((order) => order.id === orderId ? { ...order, status } : order));
-    if (currentUser) addAuditLog(currentUser.name, 'Administrator', target.organizationId, `Updated order ${orderId} status to ${status}`);
-    return true;
+  const updateOrderStatus = (orderId, status) => updateOrderDetails(orderId, { status });
+
+  const refreshTracking = async () => {
+    if (!isSupabaseConfigured || !accountId || role !== 'customer') return;
+    const {data} = await readPages(() => supabase.from('orders')
+      .select('id,status,fulfillment_status,courier,tracking_number,shipped_at,delivered_at', { count: 'exact' })
+      .eq('customer_id',accountId));
+    const latest = new Map(data.map(row => [row.id,row]));
+    setOrders(prev => prev.map(order => {
+      const row = latest.get(order.id);
+      if (!row || order.customerId !== accountId) return order;
+      return {...order,status:row.status,fulfillmentStatus:row.fulfillment_status,
+        courier:row.courier,trackingNumber:row.tracking_number,
+        shippedAt:row.shipped_at,deliveredAt:row.delivered_at};
+    }));
   };
 
-  const updateOrderDetails = async (orderId, changes) => {
+  const updateOrderDetails = async (orderId, input) => {
     const target = orders.find((order) => order.id === orderId);
     if (!target) throw new Error('Transaction not found.');
+    const changes = orderChanges(target,input);
     const allowed = {
       customer_name: changes.customerName,
       payment_method: changes.paymentMethod,
@@ -621,7 +629,7 @@ export function AppProvider({ children }) {
     };
     Object.keys(allowed).forEach((key) => allowed[key] === undefined && delete allowed[key]);
     if (isSupabaseConfigured && supabase) {
-      const { error } = await supabase.from('orders').update(allowed).eq('id', orderId);
+      const { error } = await supabase.from('orders').update(allowed).eq('id', orderId).select('id').single();
       if (error) throw new Error(`Could not save transaction changes: ${error.message}`);
     }
     const updated = {
@@ -775,6 +783,7 @@ export function AppProvider({ children }) {
         orders,
         placeOrder,
         updateOrderStatus,
+        refreshTracking,
         updateOrderDetails,
         suppliers,
         promotions,

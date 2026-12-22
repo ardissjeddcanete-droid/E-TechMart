@@ -1,3 +1,4 @@
+import {fulfillmentStatuses,statusFields} from '../utils/fulfillment';
 import {SalesAnalytics} from '../components/SalesAnalytics';
 import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
@@ -308,10 +309,13 @@ export function AdminPortal() {
   };
 
   const handleManagementUpdate = async (order, changes) => {
+    setTransactionSaving(true);
     try {
       await updateOrderDetails(order.id, changes);
     } catch (error) {
       window.alert(error.message || 'Could not update this order.');
+    } finally {
+      setTransactionSaving(false);
     }
   };
 
@@ -592,7 +596,7 @@ export function AdminPortal() {
                     <td className="p-3"><div className="font-mono text-cyan-300">{o.id}</div><div className="text-slate-500 mt-1">{o.date || 'Date unavailable'}</div></td>
                     <td className="p-3"><div className="font-semibold">{o.customerName || 'Customer'}</div><div className="text-slate-500">{o.phone || 'No contact number'}</div></td>
                     <td className="p-3"><div>{o.courier || 'Not assigned'}</div><div className="font-mono text-slate-500 mt-1">{o.trackingNumber || 'No tracking number'}</div></td>
-                    <td className="p-3"><select value={o.fulfillmentStatus || 'Unfulfilled'} onChange={e => { const value=e.target.value; const now=new Date().toISOString(); handleManagementUpdate(o,{fulfillmentStatus:value,status:value==='Unfulfilled'?o.status:value,shippedAt:value==='Shipped'?now:o.shippedAt,deliveredAt:value==='Delivered'?now:o.deliveredAt}); }} className="px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100">{['Unfulfilled','Processing','Packed','Shipped','Delivered','Cancelled'].map(v=><option key={v}>{v}</option>)}</select></td>
+                    <td className="p-3"><select aria-label={`Fulfillment for ${o.id}`} disabled={transactionSaving} value={o.fulfillmentStatus || 'Unfulfilled'} onChange={e => handleManagementUpdate(o,{fulfillmentStatus:e.target.value})} className="px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100">{fulfillmentStatuses.map(v=><option key={v}>{v}</option>)}</select></td>
                     <td className="p-3 font-semibold">{formatPeso(o.total || 0)}</td>
                     <td className="p-3 text-right"><button onClick={() => openTransactionEditor(o)} className="px-3 py-1.5 rounded-lg bg-cyan-500/15 text-cyan-300">Edit delivery</button></td>
                   </tr>)}
@@ -784,7 +788,7 @@ export function AdminPortal() {
               <label className="text-xs text-slate-400">Payment reference<input value={transactionForm.paymentReference} onChange={e=>setTransactionForm(v=>({...v,paymentReference:e.target.value}))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
               <label className="text-xs text-slate-400 md:col-span-2">Payment proof URL<input type="url" value={transactionForm.paymentProofUrl} onChange={e=>setTransactionForm(v=>({...v,paymentProofUrl:e.target.value}))} placeholder="https://..." className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
               <label className="text-xs text-slate-400 md:col-span-2">Payment notes<textarea rows="2" value={transactionForm.paymentNotes} onChange={e=>setTransactionForm(v=>({...v,paymentNotes:e.target.value}))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
-              <label className="text-xs text-slate-400">Fulfillment status<select value={transactionForm.fulfillmentStatus} onChange={e=>setTransactionForm(v=>({...v,fulfillmentStatus:e.target.value}))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100">{['Unfulfilled','Processing','Packed','Shipped','Delivered','Cancelled'].map(v=><option key={v}>{v}</option>)}</select></label>
+              <label className="text-xs text-slate-400">Fulfillment status<select value={transactionForm.fulfillmentStatus} onChange={e=>setTransactionForm(v=>({...v,...statusFields(selectedTransaction,"fulfillmentStatus",e.target.value)}))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100">{fulfillmentStatuses.map(v=><option key={v}>{v}</option>)}</select></label>
               <label className="text-xs text-slate-400">Courier<input value={transactionForm.courier} onChange={e=>setTransactionForm(v=>({...v,courier:e.target.value}))} placeholder="e.g. J&T Express" className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
               <label className="text-xs text-slate-400 md:col-span-2">Tracking number<input value={transactionForm.trackingNumber} onChange={e=>setTransactionForm(v=>({...v,trackingNumber:e.target.value}))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
               <label className="text-xs text-slate-400">Return status<select value={transactionForm.returnStatus} onChange={e=>setTransactionForm(v=>({...v,returnStatus:e.target.value}))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100">{['None','Requested','Approved','Rejected','Completed'].map(v=><option key={v}>{v}</option>)}</select></label>
@@ -794,7 +798,7 @@ export function AdminPortal() {
               <label className="text-xs text-slate-400">Refund amount (₱)<input type="number" min="0" step="0.01" value={transactionForm.refundAmount} onChange={e=>setTransactionForm(v=>({...v,refundAmount:e.target.value}))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
               <label className="text-xs text-slate-400">Refund reference<input value={transactionForm.refundReference} onChange={e=>setTransactionForm(v=>({...v,refundReference:e.target.value}))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
               <label className="text-xs text-slate-400 md:col-span-2">Admin notes<textarea rows="2" value={transactionForm.adminNotes} onChange={e=>setTransactionForm(v=>({...v,adminNotes:e.target.value}))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100" /></label>
-              <label className="text-xs text-slate-400 md:col-span-2">Transaction status<select value={transactionForm.status} onChange={(e) => setTransactionForm((v) => ({ ...v, status: e.target.value }))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100">{['Pending Approval', 'Approved', 'Processing', 'Packed', 'Shipped', 'Delivered', 'Cancelled', 'Refunded'].map((status) => <option key={status}>{status}</option>)}</select></label>
+              <label className="text-xs text-slate-400 md:col-span-2">Transaction status<select value={transactionForm.status} onChange={(e) => setTransactionForm((v) => ({ ...v, ...statusFields(selectedTransaction,"status",e.target.value) }))} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100">{['Pending Approval', 'Approved', 'Processing', 'Packed', 'Shipped', 'Delivered', 'Cancelled', 'Refunded'].map((status) => <option key={status}>{status}</option>)}</select></label>
             </div>
             {transactionError && <p className="text-xs text-rose-300">{transactionError}</p>}
             <div className="flex justify-end gap-2">
